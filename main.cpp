@@ -109,6 +109,7 @@ void showResults(const std::unique_ptr<Human> &human,
         Vector2 p2ToScreen = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
         Vector2 humanPosToScreen = WorldToScreen(human->pos.x, human->pos.y, scale, offsetX, offsetY);
 
+        // check if any object is selected
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
             if (CheckCollisionPointCircle(mouse, sc, grabRadius))
@@ -118,11 +119,14 @@ void showResults(const std::unique_ptr<Human> &human,
             else if (CheckCollisionPointCircle(mouse, sp2, grabRadius))
                 dragging = DragTarget::RailP2;
         }
+
+        // check if object is released
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
         {
             dragging = DragTarget::None;
         }
 
+        // move object according to mouse position
         if (dragging != DragTarget::None)
         {
             const auto [x, y] = ScreenToWorld(mouse.x, mouse.y, scale, offsetX, offsetY);
@@ -143,6 +147,7 @@ void showResults(const std::unique_ptr<Human> &human,
                 default:
                     break;
             }
+
             // Recalcule les positions ecran avec les nouvelles coordonnees pour un rendu sans decalage
             sp1 = WorldToScreen(rail->p1.x, rail->p1.y, scale, offsetX, offsetY);
             sp2 = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
