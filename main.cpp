@@ -24,7 +24,7 @@ struct Rail
 
 struct Human
 {
-    Point pos;
+    Point pos; // est-ce que je pourrais mettre `Point p1` ici?
     float speed;
 };
 
