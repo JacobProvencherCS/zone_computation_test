@@ -105,9 +105,9 @@ void showResults(const std::unique_ptr<Human> &human,
         const Vector2 mouse = GetMousePosition();
 
         // Positions ecran actuelles (avant deplacement eventuel), utilisees pour detecter un clic
-        Vector2 sp1 = WorldToScreen(rail->p1.x, rail->p1.y, scale, offsetX, offsetY);
-        Vector2 sp2 = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
-        Vector2 sc = WorldToScreen(human->pos.x, human->pos.y, scale, offsetX, offsetY);
+        Vector2 p1ToScreen = WorldToScreen(rail->p1.x, rail->p1.y, scale, offsetX, offsetY);
+        Vector2 p2ToScreen = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
+        Vector2 humanPosToScreen = WorldToScreen(human->pos.x, human->pos.y, scale, offsetX, offsetY);
 
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
