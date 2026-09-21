@@ -29,7 +29,7 @@ struct Human
 };
 
 std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                         const std::unique_ptr<Human> &p_human)
+                                                      const std::unique_ptr<Human> &p_human)
 {
     std::vector<std::pair<float, float> > result;
 
@@ -112,11 +112,11 @@ void showResults(const std::unique_ptr<Human> &human,
         // check if any object is selected
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            if (CheckCollisionPointCircle(mouse, sc, grabRadius))
+            if (CheckCollisionPointCircle(mouse, humanPosToScreen, grabRadius))
                 dragging = DragTarget::HumanPos;
-            else if (CheckCollisionPointCircle(mouse, sp1, grabRadius))
+            else if (CheckCollisionPointCircle(mouse, p1ToScreen, grabRadius))
                 dragging = DragTarget::RailP1;
-            else if (CheckCollisionPointCircle(mouse, sp2, grabRadius))
+            else if (CheckCollisionPointCircle(mouse, p2ToScreen, grabRadius))
                 dragging = DragTarget::RailP2;
         }
 
@@ -149,9 +149,9 @@ void showResults(const std::unique_ptr<Human> &human,
             }
 
             // Recalcule les positions ecran avec les nouvelles coordonnees pour un rendu sans decalage
-            sp1 = WorldToScreen(rail->p1.x, rail->p1.y, scale, offsetX, offsetY);
-            sp2 = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
-            sc = WorldToScreen(human->pos.x, human->pos.y, scale, offsetX, offsetY);
+            p1ToScreen = WorldToScreen(rail->p1.x, rail->p1.y, scale, offsetX, offsetY);
+            p2ToScreen = WorldToScreen(rail->p2.x, rail->p2.y, scale, offsetX, offsetY);
+            humanPosToScreen = WorldToScreen(human->pos.x, human->pos.y, scale, offsetX, offsetY);
         }
 
         // Zone de danger et intersections recalculees a chaque frame (les points peuvent bouger)
@@ -164,17 +164,18 @@ void showResults(const std::unique_ptr<Human> &human,
         // Segment du robot (p1 -> p2)
         const Color p1Color = dragging == DragTarget::RailP1 ? ORANGE : BLUE;
         const Color p2Color = dragging == DragTarget::RailP2 ? ORANGE : BLUE;
-        DrawLineEx(sp1, sp2, 4.0f, DARKBLUE);
-        DrawCircleV(sp1, 6, p1Color);
-        DrawCircleV(sp2, 6, p2Color);
-        DrawText("p1", static_cast<int>(sp1.x) + 10, static_cast<int>(sp1.y) - 10, 18, BLUE);
-        DrawText("p2", static_cast<int>(sp2.x) + 10, static_cast<int>(sp2.y) - 10, 18, BLUE);
+        DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
+        DrawCircleV(p1ToScreen, 6, p1Color);
+        DrawCircleV(p2ToScreen, 6, p2Color);
+        DrawText("p1", static_cast<int>(p1ToScreen.x) + 10, static_cast<int>(p1ToScreen.y) - 10, 18, BLUE);
+        DrawText("p2", static_cast<int>(p2ToScreen.x) + 10, static_cast<int>(p2ToScreen.y) - 10, 18, BLUE);
 
         // Cercle de danger autour de l'humain
         const Color humanColor = dragging == DragTarget::HumanPos ? ORANGE : MAROON;
-        DrawCircleLines(static_cast<int>(sc.x), static_cast<int>(sc.y), r * scale, RED);
-        DrawCircleV(sc, 6, humanColor);
-        DrawText("humain", static_cast<int>(sc.x) + 10, static_cast<int>(sc.y) - 10, 18, MAROON);
+        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), r * scale, RED);
+        DrawCircleV(humanPosToScreen, 6, humanColor);
+        DrawText("humain", static_cast<int>(humanPosToScreen.x) + 10, static_cast<int>(humanPosToScreen.y) - 10, 18,
+                 MAROON);
 
         // Points d'intersection
         for (const auto &[fst, snd]: intersectionsRouges)
@@ -212,7 +213,7 @@ int main()
     constexpr float facteur{5.9};
 
     auto robotRouge = std::make_unique<Robot>(Robot{portee, tempsArret});
-    auto robotJaune = std::make_unique<Robot>(Robot{portee, tempsArret*facteur});
+    auto robotJaune = std::make_unique<Robot>(Robot{portee, tempsArret * facteur});
 
     const auto rail = std::make_unique<Rail>(Rail{railPos1, railPos2, std::move(robotRouge)});
     const auto human = std::make_unique<Human>(Human{humanPos, humanSpeed});

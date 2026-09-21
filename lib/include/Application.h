@@ -1,0 +1,50 @@
+#ifndef ZONE_COMPUTATION_TEST_APPLICATION_H
+#define ZONE_COMPUTATION_TEST_APPLICATION_H
+
+#include <raylib.h>
+#include <vector>
+#include "Rail.h"
+#include "Human.h"
+
+namespace Collarobotion
+{
+    class Application
+    {
+    public:
+        Application(int p_screenWidth, int p_screenHeight);
+        ~Application() = default;
+
+        std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+                                                              const std::unique_ptr<Human> &p_human);
+
+        void showResults(const std::vector<std::unique_ptr<Human> > &p_humans,
+                         const std::vector<std::unique_ptr<Rail> > &p_rails) const;
+
+        Vector2 worldToScreen(float wx, float wy, float scale, float offsetX, float offsetY);
+        Vector2 screenToWorld(float sx, float sy, float scale, float offsetX, float offsetY);
+
+        [[nodiscard]] std::vector<Point *> getPoints() const;
+        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> *p_points);
+
+        void drawEntities() const;
+        void drawHumans() const;
+        void drawRails() const;
+        void drawIntersectionPoints() const;
+
+        void operator()();
+
+    private:
+        float m_scale{80.f};
+        int m_screenWidth{};
+        int m_screenHeight{};
+        float m_offsetX{}; // = screenWidth / 2.0f - 150.0f
+        float m_offsetY{}; // = screenHeight / 2.0f + 50.0f
+        float m_grabRadius{12.0f};
+        int m_dotRadius{6};
+        std::vector<std::unique_ptr<Rail> > m_rails;
+        std::vector<std::unique_ptr<Human> > m_humans;
+    };
+}
+
+
+#endif //ZONE_COMPUTATION_TEST_APPLICATION_H
