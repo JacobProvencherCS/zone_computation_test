@@ -17,14 +17,13 @@ namespace Collarobotion
         std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail> &p_rail,
                                                               const std::unique_ptr<Human> &p_human);
 
-        void showResults(const std::vector<std::unique_ptr<Human> > &p_humans,
-                         const std::vector<std::unique_ptr<Rail> > &p_rails) const;
+        void showResults() const;
 
-        Vector2 worldToScreen(float wx, float wy, float scale, float offsetX, float offsetY) const ;
-        Vector2 screenToWorld(float sx, float sy, float scale, float offsetX, float offsetY) const ;
+        Vector2 worldToScreen(float wx, float wy, float scale, float offsetX, float offsetY) const;
+        Vector2 screenToWorld(float sx, float sy, float scale, float offsetX, float offsetY) const;
 
         [[nodiscard]] std::vector<Point *> getPoints() const;
-        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> *p_points);
+        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points) const;
 
         void drawEntities() const;
         void drawHumans() const;

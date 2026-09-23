@@ -29,14 +29,15 @@ struct Human
 };
 
 std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                      const std::unique_ptr<Human> &p_human)
+                                                      const std::unique_ptr<Human> &p_human,
+                                                      const bool unBool)
 {
     std::vector<std::pair<float, float> > result;
 
     const Point c{p_human->pos.x, p_human->pos.y};
     const Point p1{p_rail->p1.x, p_rail->p1.y};
     const Point p2{p_rail->p2.x, p_rail->p2.y};
-    const float r = p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee;
+    const float r = p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * unBool;
 
     const float Dx = p2.x - p1.x;
     const float Dy = p2.y - p1.y;
@@ -97,6 +98,7 @@ void showResults(const std::unique_ptr<Human> &human,
     const float offsetX = screenWidth / 2.0f - 150.0f;
     const float offsetY = screenHeight / 2.0f + 50.0f;
     constexpr float grabRadius = 12.0f;
+    const float facteurMutliplicatif{2.0f};
 
     auto dragging = DragTarget::None;
 
@@ -157,7 +159,14 @@ void showResults(const std::unique_ptr<Human> &human,
         // Zone de danger et intersections recalculees a chaque frame (les points peuvent bouger)
         const float rTotal = human->speed * rail->robot->tempsArret + rail->robot->portee;
         const float rHuman = human->speed * rail->robot->tempsArret;
-        const auto intersectionPoints = getZoneInterval(rail, human);
+        const auto redIntersectionPoints = getZoneInterval(rail, human, true);
+
+        auto robotJauneFrame = std::make_unique<Robot>(Robot{
+            rail->robot->portee,
+            rail->robot->tempsArret * facteurMutliplicatif
+        });
+        auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
+        const auto yellowIntersectionPoints = getZoneInterval(railJaune, human, false);
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
@@ -173,19 +182,19 @@ void showResults(const std::unique_ptr<Human> &human,
 
         // Cercle de danger autour de l'humain
         const Color humanColor = dragging == DragTarget::HumanPos ? ORANGE : MAROON;
-        const float facteurMutliplicatif{2.0f};
-        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
-        //                 BLUE);
+        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
+                        BLUE);
         DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale,
                         RED);
-        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale * facteurMutliplicatif,
+        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y),
+                        rHuman * scale * facteurMutliplicatif,
                         ORANGE);
         DrawCircleV(humanPosToScreen, 6, humanColor);
         DrawText("humain", static_cast<int>(humanPosToScreen.x) + 10, static_cast<int>(humanPosToScreen.y) - 10, 18,
                  MAROON);
 
         // Points d'intersection
-        for (const auto &[fst, snd]: intersectionPoints)
+        for (const auto &[fst, snd]: redIntersectionPoints)
         {
             const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
             DrawCircleV(sPt, 7, RED);
@@ -194,9 +203,16 @@ void showResults(const std::unique_ptr<Human> &human,
                      static_cast<int>(sPt.x) + 10, static_cast<int>(sPt.y) + 10, 16, MAROON);
         }
 
+        for (const auto &[fst, snd]: yellowIntersectionPoints)
+        {
+            const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
+            DrawCircleV(sPt, 7, YELLOW);
+            // DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, YELLOW);
+            DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                     static_cast<int>(sPt.x) + 10, static_cast<int>(sPt.y) + 10, 16, BLACK);
+        }
+
         DrawText(TextFormat("Rayon de danger r = %.2f", rTotal), 20, 20, 20, BLACK);
-        DrawText(TextFormat("Nb intersections: %d", static_cast<int>(intersectionPoints.size())), 20, 45, 20, BLACK);
-        DrawText("Cliquez-glissez p1, p2 ou le point humain pour les deplacer", 20, screenHeight - 30, 18, GRAY);
 
         EndDrawing();
     }
