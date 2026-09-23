@@ -157,7 +157,7 @@ void showResults(const std::unique_ptr<Human> &human,
         // Zone de danger et intersections recalculees a chaque frame (les points peuvent bouger)
         const float rTotal = human->speed * rail->robot->tempsArret + rail->robot->portee;
         const float rHuman = human->speed * rail->robot->tempsArret;
-        const auto intersectionsRouges = getZoneInterval(rail, human);
+        const auto intersectionPoints = getZoneInterval(rail, human);
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
@@ -173,15 +173,19 @@ void showResults(const std::unique_ptr<Human> &human,
 
         // Cercle de danger autour de l'humain
         const Color humanColor = dragging == DragTarget::HumanPos ? ORANGE : MAROON;
-        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), r * scale, RED);
+        const float facteurMutliplicatif{2.0f};
+        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
+        //                 BLUE);
         DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale,
                         RED);
+        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale * facteurMutliplicatif,
+                        ORANGE);
         DrawCircleV(humanPosToScreen, 6, humanColor);
         DrawText("humain", static_cast<int>(humanPosToScreen.x) + 10, static_cast<int>(humanPosToScreen.y) - 10, 18,
                  MAROON);
 
         // Points d'intersection
-        for (const auto &[fst, snd]: intersectionsRouges)
+        for (const auto &[fst, snd]: intersectionPoints)
         {
             const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
             DrawCircleV(sPt, 7, RED);
@@ -191,7 +195,7 @@ void showResults(const std::unique_ptr<Human> &human,
         }
 
         DrawText(TextFormat("Rayon de danger r = %.2f", rTotal), 20, 20, 20, BLACK);
-        DrawText(TextFormat("Nb intersections: %d", static_cast<int>(intersectionsRouges.size())), 20, 45, 20, BLACK);
+        DrawText(TextFormat("Nb intersections: %d", static_cast<int>(intersectionPoints.size())), 20, 45, 20, BLACK);
         DrawText("Cliquez-glissez p1, p2 ou le point humain pour les deplacer", 20, screenHeight - 30, 18, GRAY);
 
         EndDrawing();
