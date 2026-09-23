@@ -174,7 +174,9 @@ void showResults(const std::unique_ptr<Human> &human,
         // Segment du robot (p1 -> p2)
         const Color p1Color = dragging == DragTarget::RailP1 ? ORANGE : BLUE;
         const Color p2Color = dragging == DragTarget::RailP2 ? ORANGE : BLUE;
-        DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
+
+        DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE); // todo : DrawLineEx in the "Points d'intersection" section
+
         DrawCircleV(p1ToScreen, 6, p1Color);
         DrawCircleV(p2ToScreen, 6, p2Color);
         DrawText("p1", static_cast<int>(p1ToScreen.x) + 10, static_cast<int>(p1ToScreen.y) - 10, 18, BLUE);
@@ -182,13 +184,13 @@ void showResults(const std::unique_ptr<Human> &human,
 
         // Cercle de danger autour de l'humain
         const Color humanColor = dragging == DragTarget::HumanPos ? ORANGE : MAROON;
-        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
-                        BLUE);
+        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
+        //                 BLUE);
         DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale,
                         RED);
-        DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y),
-                        rHuman * scale * facteurMutliplicatif,
-                        ORANGE);
+        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y),
+        //                 rHuman * scale * facteurMutliplicatif,
+        //                 ORANGE);
         DrawCircleV(humanPosToScreen, 6, humanColor);
         DrawText("humain", static_cast<int>(humanPosToScreen.x) + 10, static_cast<int>(humanPosToScreen.y) - 10, 18,
                  MAROON);
@@ -207,7 +209,6 @@ void showResults(const std::unique_ptr<Human> &human,
         {
             const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
             DrawCircleV(sPt, 7, YELLOW);
-            // DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, YELLOW);
             DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
                      static_cast<int>(sPt.x) + 10, static_cast<int>(sPt.y) + 10, 16, BLACK);
         }
