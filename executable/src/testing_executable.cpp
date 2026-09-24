@@ -2,6 +2,7 @@
 #include <cmath>
 #include <vector>
 #include <memory>
+#include <algorithm>
 
 struct Point
 {
@@ -53,8 +54,11 @@ std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail
     if (disc < 0) return result;
 
     const float sq = std::sqrt(disc);
-    const float t1 = (-B + sq) / (2 * A);
-    const float t2 = (-B - sq) / (2 * A);
+    float t1 = (-B + sq) / (2 * A);
+    float t2 = (-B - sq) / (2 * A);
+
+    t1 = std::clamp(t1, 0.0f, 1.0f);
+    t2 = std::clamp(t2, 0.0f, 1.0f);
 
     for (const float t: {t1, t2})
     {
@@ -175,7 +179,7 @@ void showResults(const std::unique_ptr<Human> &human,
         const Color p1Color = dragging == DragTarget::RailP1 ? ORANGE : BLUE;
         const Color p2Color = dragging == DragTarget::RailP2 ? ORANGE : BLUE;
 
-        DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE); // todo : DrawLineEx in the "Points d'intersection" section
+        DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
 
         DrawCircleV(p1ToScreen, 6, p1Color);
         DrawCircleV(p2ToScreen, 6, p2Color);
@@ -184,10 +188,10 @@ void showResults(const std::unique_ptr<Human> &human,
 
         // Cercle de danger autour de l'humain
         const Color humanColor = dragging == DragTarget::HumanPos ? ORANGE : MAROON;
-        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
-        //                 BLUE);
         DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rHuman * scale,
                         RED);
+        // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y), rTotal * scale,
+        //                 BLUE);
         // DrawCircleLines(static_cast<int>(humanPosToScreen.x), static_cast<int>(humanPosToScreen.y),
         //                 rHuman * scale * facteurMutliplicatif,
         //                 ORANGE);
@@ -196,21 +200,21 @@ void showResults(const std::unique_ptr<Human> &human,
                  MAROON);
 
         // Points d'intersection
-        for (const auto &[fst, snd]: redIntersectionPoints)
-        {
-            const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
-            DrawCircleV(sPt, 7, RED);
-            DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, RED);
-            DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                     static_cast<int>(sPt.x) + 10, static_cast<int>(sPt.y) + 10, 16, MAROON);
-        }
-
         for (const auto &[fst, snd]: yellowIntersectionPoints)
         {
             const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
             DrawCircleV(sPt, 7, YELLOW);
             DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
                      static_cast<int>(sPt.x) + 10, static_cast<int>(sPt.y) + 10, 16, BLACK);
+        }
+
+        for (const auto &[fst, snd]: redIntersectionPoints)
+        {
+            const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
+            DrawCircleV(sPt, 7, RED);
+            // DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, RED);
+            DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                     static_cast<int>(sPt.x) + 20, static_cast<int>(sPt.y) - 20, 16, MAROON);
         }
 
         DrawText(TextFormat("Rayon de danger r = %.2f", rTotal), 20, 20, 20, BLACK);
