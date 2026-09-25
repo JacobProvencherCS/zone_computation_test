@@ -11,14 +11,20 @@ int main()
     constexpr float portee{1.0f};
     constexpr float tempsArret{1.0f};
     constexpr float humanSpeed{2};
-    constexpr float facteurMultiplicatif{2.0f};
 
     auto robot = std::make_unique<Robot>(Robot{portee, tempsArret});
-    auto rail = std::make_unique<Rail>(Rail{railPos1, railPos2, std::move(robot)});
-    auto human = std::make_unique<Human>(Human{humanPos, humanSpeed});
 
-    app.addRail(std::move(rail));
-    app.addHuman(std::move(human));
+    auto rail1 = std::make_unique<Rail>(Rail{railPos1, railPos2, std::move(robot)});
+    auto rail2 = std::make_unique<Rail>(Rail{railPos1, railPos2, std::move(robot)});
+
+    auto human1 = std::make_unique<Human>(Human{humanPos, humanSpeed});
+    auto human2 = std::make_unique<Human>(Human{humanPos, humanSpeed});
+
+    app.addRail(std::move(rail1));
+    // app.addRail(std::move(rail2));  // todo : ajouter un deuxieme rail fait planter le programme, pourquoi?
+
+    app.addHuman(std::move(human1));
+    app.addHuman(std::move(human2));
 
     app();
 

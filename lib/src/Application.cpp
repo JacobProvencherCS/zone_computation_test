@@ -2,12 +2,16 @@
 #include <cmath>
 #include "Application.h"
 
-/* todo : implement all methods (using what I already handwritten) */
+// todo : si deux zones rouges se chevauchent, comment les merge ensemble pour ne former qu'une seule zone definit par deux points seulement?
+// todo : au fond, est-ce que le probleme se reduit a trouver comment reconnaitre lorsque deux zones se chevauchent?
 
 namespace Collarobotion
 {
-    Application::Application(const int p_screenWidth, const int p_screenHeight) : m_screenWidth(p_screenWidth),
-        m_screenHeight(p_screenHeight)
+    Application::Application(const int p_screenWidth,
+                             const int p_screenHeight,
+                             const float p_facteurMultiplicatif) : m_screenWidth(p_screenWidth),
+                                                                   m_screenHeight(p_screenHeight),
+                                                                   m_facteurMultiplicatif(p_facteurMultiplicatif)
     {
         InitWindow(p_screenWidth, p_screenHeight, "Zone de danger - segment robot / cercle humain");
         SetTargetFPS(60);
@@ -98,8 +102,8 @@ namespace Collarobotion
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
-        drawHumans();
         drawRails();
+        drawHumans();
         drawIntersectionPoints();
 
         EndDrawing();
@@ -115,19 +119,23 @@ namespace Collarobotion
                 const float rHuman = human->speed * rail->robot->tempsArret;
                 const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
                 DrawCircleV(humansPosToScreen, m_dotRadius, humanColor);
-                DrawText("human", static_cast<int>(humansPosToScreen.x) + 10,
+                DrawText("human",
+                         static_cast<int>(humansPosToScreen.x) + 10,
                          static_cast<int>(humansPosToScreen.y) - 10,
-                         18, humanColor);
-
-                DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
-                                rHuman * m_scale,
-                                RED);
-                // DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
+                         18,
+                         humanColor);
+                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                //                 static_cast<int>(humansPosToScreen.y),
+                //                 rHuman * m_scale,
+                //                 RED);
+                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                //                 static_cast<int>(humansPosToScreen.y),
                 //                 rTotal * m_scale,
                 //                 BLUE);
-                DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
-                                rHuman * m_scale * m_facteurMultiplicatif,
-                                ORANGE);
+                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                //                 static_cast<int>(humansPosToScreen.y),
+                //                 rHuman * m_scale * m_facteurMultiplicatif,
+                //                 ORANGE);
             }
     }
 
@@ -156,25 +164,33 @@ namespace Collarobotion
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, RED);
-                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd), static_cast<int>(pointToScreen.x) + 10,
-                             static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
-                    DrawCircleLines(static_cast<int>(pointToScreen.x), static_cast<int>(pointToScreen.y),
-                                    rail->robot->portee * m_scale, RED);
+                    // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                    //          static_cast<int>(pointToScreen.x) + 10,
+                    //          static_cast<int>(pointToScreen.y) + 10,
+                    //          16,
+                    //          MAROON);
+                    // DrawCircleLines(static_cast<int>(pointToScreen.x),
+                    //                 static_cast<int>(pointToScreen.y),
+                    //                 rail->robot->portee * m_scale,
+                    //                 RED);
                 }
 
                 // Yellow Points
-                auto robotJauneFrame = std::make_unique<Robot>(Robot{
-                    rail->robot->portee,
-                    rail->robot->tempsArret * m_facteurMultiplicatif
-                });
-                auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
-                for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
-                {
-                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
-                    DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
-                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd), static_cast<int>(pointToScreen.x) + 10,
-                             static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
-                }
+                // auto robotJauneFrame = std::make_unique<Robot>(Robot{
+                //     rail->robot->portee,
+                //     rail->robot->tempsArret * m_facteurMultiplicatif
+                // });
+                // auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
+                // for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
+                // {
+                //     const Vector2 pointToScreen{worldToScreen(fst, snd)};
+                //     DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
+                //     // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                //     //          static_cast<int>(pointToScreen.x) + 10,
+                //     //          static_cast<int>(pointToScreen.y) + 10,
+                //     //          16,
+                //     //          MAROON);
+                // }
             }
     }
 

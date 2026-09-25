@@ -11,7 +11,7 @@ namespace Collarobotion
     class Application
     {
     public:
-        Application(int p_screenWidth, int p_screenHeight);
+        Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif=2.0f);
         ~Application() = default;
 
         std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
@@ -44,10 +44,10 @@ namespace Collarobotion
         float m_offsetY{m_screenHeight / 2.0f + 50.0f};
         float m_grabRadius{12.0f};
         int m_dotRadius{6};
-        float m_facteurMultiplicatif{2.0f};
+        float m_facteurMultiplicatif;
         std::vector<std::unique_ptr<Rail> > m_rails;
         std::vector<std::unique_ptr<Human> > m_humans;
-        Point *m_draggedPoint;
+        Point *m_draggedPoint{nullptr};
     };
 }
 
