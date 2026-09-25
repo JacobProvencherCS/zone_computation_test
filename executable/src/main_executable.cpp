@@ -98,7 +98,7 @@ int main()
             const Vector2 exitPt  = Lerp(lineStart, lineEnd, tExit);
 
             DrawLineEx(lineStart, enterPt, 4.0f, BLUE);  // portion avant le cercle
-            DrawLineEx(enterPt, exitPt, 4.0f, RED);      // portion dans le cercle
+            DrawLineEx(enterPt, exitPt, 4.0f, YELLOW);      // portion dans le cercle
             DrawLineEx(exitPt, lineEnd, 4.0f, BLUE);     // portion apres le cercle
         }
 

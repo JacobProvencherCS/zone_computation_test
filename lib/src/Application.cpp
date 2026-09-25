@@ -13,12 +13,12 @@ namespace Collarobotion
         SetTargetFPS(60);
     }
 
-    void Application::operator()() const
+    void Application::operator()()
     {
         showResults();
     }
 
-    void Application::showResults() const
+    void Application::showResults()
     {
         while (!WindowShouldClose())
         {
@@ -67,18 +67,29 @@ namespace Collarobotion
         m_humans.push_back(std::move(p_human));
     }
 
-    void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points) const
+    void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points)
     {
-        for (Point *p: p_points)
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            const Vector2 pointToScreen{worldToScreen(p->x, p->y)};
-            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            for (Point *p: p_points)
+            {
+                const Vector2 pointToScreen{worldToScreen(p->x, p->y)};
                 if (CheckCollisionPointCircle(p_mouse, pointToScreen, m_grabRadius))
                 {
-                    const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
-                    p->x = x;
-                    p->y = y;
+                    m_draggedPoint = p;
+                    break;
                 }
+            }
+        }
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+        {
+            m_draggedPoint = nullptr;
+        }
+        if (m_draggedPoint != nullptr && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        {
+            const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
+            m_draggedPoint->x = x;
+            m_draggedPoint->y = y;
         }
     }
 
@@ -97,13 +108,27 @@ namespace Collarobotion
     void Application::drawHumans() const
     {
         constexpr auto humanColor{ORANGE};
-        for (auto &human: m_humans)
-        {
-            const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
-            DrawCircleV(humansPosToScreen, m_dotRadius, humanColor);
-            DrawText("human", static_cast<int>(humansPosToScreen.x) + 10, static_cast<int>(humansPosToScreen.y) - 10,
-                     18, humanColor);
-        }
+        for (auto &rail: m_rails)
+            for (auto &human: m_humans)
+            {
+                const float rTotal = human->speed * rail->robot->tempsArret + rail->robot->portee;
+                const float rHuman = human->speed * rail->robot->tempsArret;
+                const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
+                DrawCircleV(humansPosToScreen, m_dotRadius, humanColor);
+                DrawText("human", static_cast<int>(humansPosToScreen.x) + 10,
+                         static_cast<int>(humansPosToScreen.y) - 10,
+                         18, humanColor);
+
+                DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
+                                rHuman * m_scale,
+                                RED);
+                // DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
+                //                 rTotal * m_scale,
+                //                 BLUE);
+                DrawCircleLines(static_cast<int>(humansPosToScreen.x), static_cast<int>(humansPosToScreen.y),
+                                rHuman * m_scale * m_facteurMultiplicatif,
+                                ORANGE);
+            }
     }
 
     void Application::drawRails() const
@@ -126,14 +151,18 @@ namespace Collarobotion
         for (auto &rail: m_rails)
             for (auto &human: m_humans)
             {
+                // Red Points
                 for (const auto &[fst, snd]: getZoneInterval(rail, human, true))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, RED);
                     DrawText(TextFormat("(%.2f, %.2f)", fst, snd), static_cast<int>(pointToScreen.x) + 10,
                              static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
+                    DrawCircleLines(static_cast<int>(pointToScreen.x), static_cast<int>(pointToScreen.y),
+                                    rail->robot->portee * m_scale, RED);
                 }
 
+                // Yellow Points
                 auto robotJauneFrame = std::make_unique<Robot>(Robot{
                     rail->robot->portee,
                     rail->robot->tempsArret * m_facteurMultiplicatif
@@ -150,8 +179,8 @@ namespace Collarobotion
     }
 
     std::vector<Vector2> Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                                       const std::unique_ptr<Human> &p_human,
-                                                                       bool p_bool) const
+                                                      const std::unique_ptr<Human> &p_human,
+                                                      bool p_bool) const
     {
         std::vector<Vector2> result;
 

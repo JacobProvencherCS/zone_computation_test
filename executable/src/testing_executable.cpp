@@ -212,7 +212,7 @@ void showResults(const std::unique_ptr<Human> &human,
         {
             const Vector2 sPt = WorldToScreen(fst, snd, scale, offsetX, offsetY);
             DrawCircleV(sPt, 7, RED);
-            // DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, RED);
+            DrawCircleLines(static_cast<int>(sPt.x), static_cast<int>(sPt.y), rail->robot->portee * scale, RED);
             DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
                      static_cast<int>(sPt.x) + 20, static_cast<int>(sPt.y) - 20, 16, MAROON);
         }

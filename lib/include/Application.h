@@ -18,13 +18,13 @@ namespace Collarobotion
                                                               const std::unique_ptr<Human> &p_human,
                                                               bool p_bool) const;
 
-        void showResults() const;
+        void showResults();
 
         [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
         [[nodiscard]] std::vector<Point *> getPoints() const;
-        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points) const;
+        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points);
 
         void drawEntities() const;
         void drawHumans() const;
@@ -34,7 +34,7 @@ namespace Collarobotion
         void addRail(std::unique_ptr<Rail> p_rail);
         void addHuman(std::unique_ptr<Human> p_human);
 
-        void operator()() const;
+        void operator()();
 
     private:
         float m_scale{80.f};
@@ -47,6 +47,7 @@ namespace Collarobotion
         float m_facteurMultiplicatif{2.0f};
         std::vector<std::unique_ptr<Rail> > m_rails;
         std::vector<std::unique_ptr<Human> > m_humans;
+        Point *m_draggedPoint;
     };
 }
 
