@@ -4,6 +4,7 @@ set(
         EXECUTABLES
         testing_executable
         main_executable
+        executable1
 )
 
 foreach (exe IN LISTS EXECUTABLES)

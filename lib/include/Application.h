@@ -15,12 +15,13 @@ namespace Collarobotion
         ~Application() = default;
 
         std::vector<std::pair<float, float> > getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                              const std::unique_ptr<Human> &p_human);
+                                                              const std::unique_ptr<Human> &p_human,
+                                                              bool p_bool) const;
 
         void showResults() const;
 
-        Vector2 worldToScreen(float wx, float wy, float scale, float offsetX, float offsetY) const;
-        Vector2 screenToWorld(float sx, float sy, float scale, float offsetX, float offsetY) const;
+        [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
+        [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
         [[nodiscard]] std::vector<Point *> getPoints() const;
         void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points) const;
@@ -30,14 +31,17 @@ namespace Collarobotion
         void drawRails() const;
         void drawIntersectionPoints() const;
 
+        void addRail(std::unique_ptr<Rail> p_rail);
+        void addHuman(std::unique_ptr<Human> p_human);
+
         void operator()() const;
 
     private:
         float m_scale{80.f};
         int m_screenWidth{};
         int m_screenHeight{};
-        float m_offsetX; // = screenWidth / 2.0f - 150.0f
-        float m_offsetY; // = screenHeight / 2.0f + 50.0f
+        float m_offsetX{m_screenWidth / 2.0f - 150.0f};
+        float m_offsetY{m_screenHeight / 2.0f + 50.0f};
         float m_grabRadius{12.0f};
         int m_dotRadius{6};
         std::vector<std::unique_ptr<Rail> > m_rails;

@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cmath>
 #include "Application.h"
 
 /* todo : implement all methods (using what I already handwritten) */
@@ -11,7 +13,10 @@ namespace Collarobotion
         SetTargetFPS(60);
     }
 
-    void Application::operator()() const {}
+    void Application::operator()() const
+    {
+        showResults();
+    }
 
     void Application::showResults() const
     {
@@ -25,14 +30,14 @@ namespace Collarobotion
         CloseWindow();
     }
 
-    Vector2 Application::worldToScreen(float wx, float wy, float scale, float offsetX, float offsetY) const
+    Vector2 Application::worldToScreen(const float wx, const float wy) const
     {
-        return {1, 2};
+        return {m_offsetX + wx * m_scale, m_offsetY - wy * m_scale};
     }
 
-    Vector2 Application::screenToWorld(float sx, float sy, float scale, float offsetX, float offsetY) const
+    Vector2 Application::screenToWorld(const float sx, const float sy) const
     {
-        return {1, 2};
+        return {(sx - m_offsetX) / m_scale, (m_offsetY - sy) / m_scale};
     }
 
     std::vector<Point *> Application::getPoints() const
@@ -52,16 +57,26 @@ namespace Collarobotion
         return points;
     }
 
-    void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points) const
+    void Application::addRail(std::unique_ptr<Rail> p_rail)
+    {
+        m_rails.push_back(std::move(p_rail));
+    }
+
+    void Application::addHuman(std::unique_ptr<Human> p_human)
+    {
+        m_humans.push_back(std::move(p_human));
+    }
+
+    void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points) const
     {
         for (Point *p: p_points)
         {
-            const Vector2 pointToScreen{worldToScreen(p->x, p->y, m_scale, m_offsetX, m_offsetY)};
+            const Vector2 pointToScreen{worldToScreen(p->x, p->y)};
             if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
             {
                 if (CheckCollisionPointCircle(p_mouse, pointToScreen, m_grabRadius))
                 {
-                    const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y, m_scale, m_offsetX, m_offsetY);
+                    const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
                     p->x = x;
                     p->y = y;
                 }
@@ -69,11 +84,108 @@ namespace Collarobotion
         }
     }
 
-    void Application::drawEntities() const {}
+    void Application::drawEntities() const
+    {
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
 
-    void Application::drawHumans() const {}
+        drawHumans();
+        drawRails();
+        drawIntersectionPoints();
 
-    void Application::drawRails() const {}
+        EndDrawing();
+    }
 
-    void Application::drawIntersectionPoints() const {}
+    void Application::drawHumans() const
+    {
+        constexpr auto humanColor{ORANGE};
+        for (auto &human: m_humans)
+        {
+            const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
+            DrawCircleV(humansPosToScreen, m_dotRadius, humanColor);
+            DrawText("human", static_cast<int>(humansPosToScreen.x) + 10, static_cast<int>(humansPosToScreen.y) - 10,
+                     18, humanColor);
+        }
+    }
+
+    void Application::drawRails() const
+    {
+        constexpr auto railColor{BLUE};
+        for (auto &rail: m_rails)
+        {
+            const Vector2 p1ToScreen{worldToScreen(rail->p1.x, rail->p1.y)};
+            const Vector2 p2ToScreen{worldToScreen(rail->p2.x, rail->p2.y)};
+            DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
+            DrawCircleV(p1ToScreen, m_dotRadius, railColor);
+            DrawCircleV(p2ToScreen, m_dotRadius, railColor);
+            DrawText("p1", static_cast<int>(p1ToScreen.x) + 10, static_cast<int>(p1ToScreen.y) - 10, 18, railColor);
+            DrawText("p2", static_cast<int>(p2ToScreen.x) + 10, static_cast<int>(p2ToScreen.y) - 10, 18, railColor);
+        }
+    }
+
+    void Application::drawIntersectionPoints() const
+    {
+        for (auto &rail: m_rails)
+            for (auto &human: m_humans)
+            {
+                for (const auto &[fst, snd]: getZoneInterval(rail, human, true))
+                {
+                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
+                    DrawCircleV(pointToScreen, m_dotRadius, RED);
+                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd), static_cast<int>(pointToScreen.x) + 10,
+                             static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
+                }
+
+                for (const auto &[fst, snd]: getZoneInterval(rail, human, false))
+                {
+                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
+                    DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
+                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd), static_cast<int>(pointToScreen.x) + 10,
+                             static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
+                }
+            }
+    }
+
+    std::vector<std::pair<float, float> > Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+                                                                       const std::unique_ptr<Human> &p_human,
+                                                                       bool p_bool) const
+    {
+        std::vector<std::pair<float, float> > result;
+
+        const Point c{p_human->pos.x, p_human->pos.y};
+        const Point p1{p_rail->p1.x, p_rail->p1.y};
+        const Point p2{p_rail->p2.x, p_rail->p2.y};
+        const float r = p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * p_bool;
+
+        const float Dx = p2.x - p1.x;
+        const float Dy = p2.y - p1.y;
+        const float Fx = p1.x - c.x;
+        const float Fy = p1.y - c.y;
+
+        const float A = Dx * Dx + Dy * Dy;
+        const float B = 2 * (Fx * Dx + Fy * Dy);
+        const float C = Fx * Fx + Fy * Fy - r * r;
+
+        const float disc = B * B - 4 * A * C;
+
+        if (disc < 0) return result;
+
+        const float sq = std::sqrt(disc);
+        float t1 = (-B + sq) / (2 * A);
+        float t2 = (-B - sq) / (2 * A);
+
+        t1 = std::clamp(t1, 0.0f, 1.0f);
+        t2 = std::clamp(t2, 0.0f, 1.0f);
+
+        for (const float t: {t1, t2})
+        {
+            if (t >= 0 && t <= 1)
+            {
+                float x = Dx * t + p1.x;
+                float y = Dy * t + p1.y;
+                result.emplace_back(x, y);
+            }
+        }
+        return result;
+    }
 }
