@@ -5,6 +5,9 @@
 // todo : si deux zones rouges se chevauchent, comment les merge ensemble pour ne former qu'une seule zone definit par deux points seulement?
 // todo : au fond, est-ce que le probleme se reduit a trouver comment reconnaitre lorsque deux zones se chevauchent?
 
+// TODO : Write a function `isOverlapping` that accepts two coordinates and returns true if coordinates overlap, false otherwise.
+// TODO : L'idee est que si les points overlappent, alors on utilisera les points de debut et fin {(p1), p2, p3, (p4)}
+
 namespace Collarobotion
 {
     Application::Application(const int p_screenWidth,
@@ -203,7 +206,7 @@ namespace Collarobotion
         const Point c{p_human->pos.x, p_human->pos.y};
         const Point p1{p_rail->p1.x, p_rail->p1.y};
         const Point p2{p_rail->p2.x, p_rail->p2.y};
-        const float r{p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * p_bool};
+        const float r{p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * static_cast<float>(p_bool)};
 
         const float Dx{p2.x - p1.x};
         const float Dy{p2.y - p1.y};
@@ -214,11 +217,11 @@ namespace Collarobotion
         const float B{2 * (Fx * Dx + Fy * Dy)};
         const float C{Fx * Fx + Fy * Fy - r * r};
 
-        const float disc{B * B - 4 * A * C};
+        const float discriminant{B * B - 4 * A * C};
 
-        if (disc < 0) return result;
+        if (discriminant < 0) return result;
 
-        const float sq{std::sqrt(disc)};
+        const float sq{std::sqrt(discriminant)};
         float t1{(-B + sq) / (2 * A)};
         float t2{(-B - sq) / (2 * A)};
 
@@ -227,12 +230,9 @@ namespace Collarobotion
 
         for (const float t: {t1, t2})
         {
-            if (t >= 0 && t <= 1)
-            {
-                float x{Dx * t + p1.x};
-                float y{Dy * t + p1.y};
-                result.emplace_back(x, y);
-            }
+            float x{Dx * t + p1.x};
+            float y{Dy * t + p1.y};
+            result.emplace_back(x, y);
         }
         return result;
     }
