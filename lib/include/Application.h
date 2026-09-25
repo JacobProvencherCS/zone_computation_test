@@ -14,9 +14,9 @@ namespace Collarobotion
         Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif=2.0f);
         ~Application() = default;
 
-        std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                              const std::unique_ptr<Human> &p_human,
-                                                              bool p_bool) const;
+        static std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+                                                    const std::unique_ptr<Human> &p_human,
+                                                    bool p_bool);
 
         void showResults();
 

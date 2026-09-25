@@ -103,8 +103,8 @@ namespace Collarobotion
         ClearBackground(RAYWHITE);
 
         drawRails();
-        drawHumans();
         drawIntersectionPoints();
+        drawHumans();
 
         EndDrawing();
     }
@@ -196,7 +196,7 @@ namespace Collarobotion
 
     std::vector<Vector2> Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
                                                       const std::unique_ptr<Human> &p_human,
-                                                      bool p_bool) const
+                                                      const bool p_bool)
     {
         std::vector<Vector2> result;
 
