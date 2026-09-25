@@ -73,14 +73,12 @@ namespace Collarobotion
         {
             const Vector2 pointToScreen{worldToScreen(p->x, p->y)};
             if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-            {
                 if (CheckCollisionPointCircle(p_mouse, pointToScreen, m_grabRadius))
                 {
                     const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
                     p->x = x;
                     p->y = y;
                 }
-            }
         }
     }
 
@@ -136,7 +134,12 @@ namespace Collarobotion
                              static_cast<int>(pointToScreen.y) + 10, 16, MAROON);
                 }
 
-                for (const auto &[fst, snd]: getZoneInterval(rail, human, false))
+                auto robotJauneFrame = std::make_unique<Robot>(Robot{
+                    rail->robot->portee,
+                    rail->robot->tempsArret * m_facteurMultiplicatif
+                });
+                auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
+                for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
@@ -146,33 +149,33 @@ namespace Collarobotion
             }
     }
 
-    std::vector<std::pair<float, float> > Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+    std::vector<Vector2> Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
                                                                        const std::unique_ptr<Human> &p_human,
                                                                        bool p_bool) const
     {
-        std::vector<std::pair<float, float> > result;
+        std::vector<Vector2> result;
 
         const Point c{p_human->pos.x, p_human->pos.y};
         const Point p1{p_rail->p1.x, p_rail->p1.y};
         const Point p2{p_rail->p2.x, p_rail->p2.y};
-        const float r = p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * p_bool;
+        const float r{p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * p_bool};
 
-        const float Dx = p2.x - p1.x;
-        const float Dy = p2.y - p1.y;
-        const float Fx = p1.x - c.x;
-        const float Fy = p1.y - c.y;
+        const float Dx{p2.x - p1.x};
+        const float Dy{p2.y - p1.y};
+        const float Fx{p1.x - c.x};
+        const float Fy{p1.y - c.y};
 
-        const float A = Dx * Dx + Dy * Dy;
-        const float B = 2 * (Fx * Dx + Fy * Dy);
-        const float C = Fx * Fx + Fy * Fy - r * r;
+        const float A{Dx * Dx + Dy * Dy};
+        const float B{2 * (Fx * Dx + Fy * Dy)};
+        const float C{Fx * Fx + Fy * Fy - r * r};
 
-        const float disc = B * B - 4 * A * C;
+        const float disc{B * B - 4 * A * C};
 
         if (disc < 0) return result;
 
-        const float sq = std::sqrt(disc);
-        float t1 = (-B + sq) / (2 * A);
-        float t2 = (-B - sq) / (2 * A);
+        const float sq{std::sqrt(disc)};
+        float t1{(-B + sq) / (2 * A)};
+        float t2{(-B - sq) / (2 * A)};
 
         t1 = std::clamp(t1, 0.0f, 1.0f);
         t2 = std::clamp(t2, 0.0f, 1.0f);
@@ -181,8 +184,8 @@ namespace Collarobotion
         {
             if (t >= 0 && t <= 1)
             {
-                float x = Dx * t + p1.x;
-                float y = Dy * t + p1.y;
+                float x{Dx * t + p1.x};
+                float y{Dy * t + p1.y};
                 result.emplace_back(x, y);
             }
         }
