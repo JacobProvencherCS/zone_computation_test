@@ -167,11 +167,11 @@ namespace Collarobotion
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, RED);
-                    // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                    //          static_cast<int>(pointToScreen.x) + 10,
-                    //          static_cast<int>(pointToScreen.y) + 10,
-                    //          16,
-                    //          MAROON);
+                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                             static_cast<int>(pointToScreen.x) + 10,
+                             static_cast<int>(pointToScreen.y) + 10,
+                             16,
+                             MAROON);
                     // DrawCircleLines(static_cast<int>(pointToScreen.x),
                     //                 static_cast<int>(pointToScreen.y),
                     //                 rail->robot->portee * m_scale,
@@ -179,21 +179,21 @@ namespace Collarobotion
                 }
 
                 // Yellow Points
-                // auto robotJauneFrame = std::make_unique<Robot>(Robot{
-                //     rail->robot->portee,
-                //     rail->robot->tempsArret * m_facteurMultiplicatif
-                // });
-                // auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
-                // for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
-                // {
-                //     const Vector2 pointToScreen{worldToScreen(fst, snd)};
-                //     DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
-                //     // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                //     //          static_cast<int>(pointToScreen.x) + 10,
-                //     //          static_cast<int>(pointToScreen.y) + 10,
-                //     //          16,
-                //     //          MAROON);
-                // }
+                auto robotJauneFrame = std::make_unique<Robot>(Robot{
+                    rail->robot->portee,
+                    rail->robot->tempsArret * m_facteurMultiplicatif
+                });
+                auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
+                for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
+                {
+                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
+                    // DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
+                    // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                    //          static_cast<int>(pointToScreen.x) + 10,
+                    //          static_cast<int>(pointToScreen.y) + 10,
+                    //          16,
+                    //          MAROON);
+                }
             }
     }
 
