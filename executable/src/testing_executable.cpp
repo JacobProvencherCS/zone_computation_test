@@ -3,7 +3,7 @@
 #include <raylib.h>
 #include <vector>
 #include <memory>
-#include <>
+#include <Eigen/Dense>
 
 
 int main()
@@ -26,12 +26,9 @@ int main()
         end.y -= y;
     }
 
-    for (auto &[start, end]: intervals)
-    {
-        std::cout << start.x << start.y << end.x << end.y << std::endl;
-    }
+    const Eigen::Vector2d v(2.0, 5.0);
 
-
+    std::cout << v << std::endl;
 
 
     return 0;
