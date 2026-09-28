@@ -127,18 +127,18 @@ namespace Collarobotion
                          static_cast<int>(humansPosToScreen.y) - 10,
                          18,
                          humanColor);
-                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                //                 static_cast<int>(humansPosToScreen.y),
-                //                 rHuman * m_scale,
-                //                 RED);
+                DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                                static_cast<int>(humansPosToScreen.y),
+                                rHuman * m_scale,
+                                RED);
                 // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
                 //                 static_cast<int>(humansPosToScreen.y),
                 //                 rTotal * m_scale,
-                //                 BLUE);
-                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                //                 static_cast<int>(humansPosToScreen.y),
-                //                 rHuman * m_scale * m_facteurMultiplicatif,
-                //                 ORANGE);
+                // BLUE);
+                DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                                static_cast<int>(humansPosToScreen.y),
+                                rHuman * m_scale * m_facteurMultiplicatif,
+                                ORANGE);
             }
     }
 
@@ -163,7 +163,7 @@ namespace Collarobotion
             for (auto &human: m_humans)
             {
                 // Red Points
-                for (const auto &[fst, snd]: getZoneInterval(rail, human, true))
+                for (const auto &[fst, snd]: getZoneInterval(rail, human, false, true))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, RED);
@@ -172,41 +172,41 @@ namespace Collarobotion
                              static_cast<int>(pointToScreen.y) + 10,
                              16,
                              MAROON);
-                    // DrawCircleLines(static_cast<int>(pointToScreen.x),
-                    //                 static_cast<int>(pointToScreen.y),
-                    //                 rail->robot->portee * m_scale,
-                    //                 RED);
+                    DrawCircleLines(static_cast<int>(pointToScreen.x),
+                                    static_cast<int>(pointToScreen.y),
+                                    rail->robot->portee * m_scale,
+                                    RED);
                 }
 
                 // Yellow Points
-                auto robotJauneFrame = std::make_unique<Robot>(Robot{
-                    rail->robot->portee,
-                    rail->robot->tempsArret * m_facteurMultiplicatif
-                });
-                auto railJaune = std::make_unique<Rail>(Rail{rail->p1, rail->p2, std::move(robotJauneFrame)});
-                for (const auto &[fst, snd]: getZoneInterval(railJaune, human, false))
+                for (const auto &[fst, snd]: getZoneInterval(rail, human, true, false))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
-                    // DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
-                    // DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                    //          static_cast<int>(pointToScreen.x) + 10,
-                    //          static_cast<int>(pointToScreen.y) + 10,
-                    //          16,
-                    //          MAROON);
+                    DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
+                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
+                             static_cast<int>(pointToScreen.x) + 10,
+                             static_cast<int>(pointToScreen.y) + 10,
+                             16,
+                             MAROON);
                 }
             }
     }
 
     std::vector<Vector2> Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
                                                       const std::unique_ptr<Human> &p_human,
-                                                      const bool p_bool)
+                                                      const bool p_forYellowZone,
+                                                      const bool p_inclurePortee) const
     {
         std::vector<Vector2> result;
 
         const Point c{p_human->pos.x, p_human->pos.y};
         const Point p1{p_rail->p1.x, p_rail->p1.y};
         const Point p2{p_rail->p2.x, p_rail->p2.y};
-        const float r{p_human->speed * p_rail->robot->tempsArret + p_rail->robot->portee * static_cast<float>(p_bool)};
+        const float r{
+            p_human->speed * p_rail->robot->tempsArret * (p_forYellowZone ? m_facteurMultiplicatif : 1) // distance
+            +
+            p_rail->robot->portee * static_cast<float>(p_inclurePortee) // portee du robot
+        };
 
         const float Dx{p2.x - p1.x};
         const float Dy{p2.y - p1.y};

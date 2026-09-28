@@ -11,12 +11,13 @@ namespace Collarobotion
     class Application
     {
     public:
-        Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif=2.0f);
+        Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
         ~Application() = default;
 
-        static std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                    const std::unique_ptr<Human> &p_human,
-                                                    bool p_bool);
+        [[nodiscard]] std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+                                                           const std::unique_ptr<Human> &p_human,
+                                                           bool p_forYellowZone,
+                                                           bool p_inclurePortee) const;
 
         void showResults();
 
@@ -24,7 +25,7 @@ namespace Collarobotion
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
         [[nodiscard]] std::vector<Point *> getPoints() const;
-        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *>& p_points);
+        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points);
 
         void drawEntities() const;
         void drawHumans() const;

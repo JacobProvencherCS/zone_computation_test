@@ -18,13 +18,14 @@ int main()
     auto rail2 = std::make_unique<Rail>(Rail{railPos1, railPos2, std::move(robot)});
 
     auto human1 = std::make_unique<Human>(Human{humanPos, humanSpeed});
-    auto human2 = std::make_unique<Human>(Human{humanPos, humanSpeed});
 
     app.addRail(std::move(rail1));
+    app.addHuman(std::move(human1));
+
     // app.addRail(std::move(rail2));  // todo : ajouter un deuxieme rail fait planter le programme, pourquoi?
 
-    app.addHuman(std::move(human1));
-    app.addHuman(std::move(human2));
+    // auto human2 = std::make_unique<Human>(Human{humanPos, humanSpeed});
+    // app.addHuman(std::move(human2));
 
     app();
 
