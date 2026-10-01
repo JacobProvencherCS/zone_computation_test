@@ -13,19 +13,50 @@ std::vector<Interval> mergeIntervals(std::vector<Interval> intervals);
 
 int main()
 {
-    std::vector<std::pair<Vector2, Vector2> > intervals = {
-        {Vector2(5, 6), Vector2(6, 7)},
-        {Vector2(0, 1), Vector2(1, 2)},
-        {Vector2(0.5f, 1.5f), Vector2(2, 3)}
+
+    // std::vector<std::pair<Vector2, Vector2> > intervals = {
+    //     {Vector2(5, 6), Vector2(6, 7)},
+    //     {Vector2(0, 1), Vector2(1, 2)},
+    //     {Vector2(0.5f, 1.5f), Vector2(2, 3)}
+    // };
+
+    // std::vector<std::pair<Vector2, Vector2>> intervals = {
+    //     {Vector2(0, 0),     Vector2(2, 4)},
+    //     {Vector2(1, 2),     Vector2(3, 6)},
+    //     {Vector2(2.5f, 5),  Vector2(4, 8)}
+    // };
+
+    // std::vector<std::pair<Vector2, Vector2>> intervals = {
+    //     {Vector2(4, 4), Vector2(8, 8)},
+    //     {Vector2(0, 0), Vector2(4, 4)},   // touche le précédent en un seul point (4,4)
+    //     {Vector2(2, 2), Vector2(3, 3)},   // entièrement contenu dans le 2e
+    //     {Vector2(7, 7), Vector2(10, 10)}  // chevauche le 1er
+    // };
+
+    // std::vector<std::pair<Vector2, Vector2>> intervals = {
+    //     {Vector2(0, 3),    Vector2(2, 3)},
+    //     {Vector2(1, 3),    Vector2(4, 3)},
+    //     {Vector2(-1, 3),   Vector2(0.5f, 3)}
+    // };
+
+    std::vector<std::pair<Vector2, Vector2>> intervals = {
+        {Vector2(3, 3), Vector2(0, 0)},
+        {Vector2(2, 2), Vector2(5, 5)}
     };
+
+    auto lexLess = [](const Vector2 &a, const Vector2 &b)
+    {
+        return a.x < b.x || (a.x == b.x && a.y < b.y);
+    };
+
+    for (auto &[start, end] : intervals)
+        if (lexLess(end, start)) std::swap(start, end);
 
     for (auto &[start, end]: intervals)
     {
-        std::cout << "(" << start.x << ", " << start.y << ")" << std::endl;
-        std::cout << "(" << end.x << ", " << end.y << ")" << std::endl;
-        std::cout << std::endl;
+        std::cout << "(" << start.x << "," << start.y << ")" << "-" << "(" << end.x << "," << end.y << ")" << std::endl;
     }
-    std::cout << "==================================" << std::endl;
+    // std::cout << "==================================" << std::endl;
 
     const auto [x, y] = intervals[0].first;
     const float theta = std::atan2(intervals[0].second.y - y,
@@ -58,11 +89,11 @@ int main()
         }
     );
 
-    for (auto &[start, end]: eigenIntervals)
-    {
-        std::cout << "(" << start.x() << ", " << start.y() << ")" << std::endl;
-        std::cout << "(" << end.x() << ", " << end.y() << ")" << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[start, end]: eigenIntervals)
+    // {
+    //     std::cout << "(" << start.x() << "," << start.y() << ")" << "-"  << "(" << end.x() << "," << end.y() << ")" << std::endl;
+    // }
 
     for (auto &[start, end]: eigenIntervals)
     {
@@ -70,12 +101,12 @@ int main()
         end = rot * end;
     }
 
-    std::cout << std::endl;
-    for (auto &[start, end]: eigenIntervals)
-    {
-        std::cout << "(" << start.x() << ", " << start.y() << ")" << std::endl;
-        std::cout << "(" << end.x() << ", " << end.y() << ")" << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[start, end]: eigenIntervals)
+    // {
+    //     std::cout << "(" << start.x() << ", " << start.y() << ")" << std::endl;
+    //     std::cout << "(" << end.x() << ", " << end.y() << ")" << std::endl;
+    // }
 
     std::vector<std::pair<float, float> > intervals_1d;
     intervals_1d.reserve(eigenIntervals.size());
@@ -92,19 +123,19 @@ int main()
         }
     );
 
-    std::cout << std::endl;
-    for (auto &[first, second]: intervals_1d)
-    {
-        std::cout << first << " " << second << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[first, second]: intervals_1d)
+    // {
+    //     std::cout << first << " " << second << std::endl;
+    // }
 
     intervals_1d = mergeIntervals(intervals_1d);
 
-    std::cout << std::endl;
-    for (auto &[first, second]: intervals_1d)
-    {
-        std::cout << first << " " << second << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[first, second]: intervals_1d)
+    // {
+    //     std::cout << first << " " << second << std::endl;
+    // }
 
     eigenIntervals.clear();
     std::ranges::transform(
@@ -119,17 +150,17 @@ int main()
         }
     );
 
-    std::cout << std::endl;
-    for (auto &[start, end]: eigenIntervals)
-    {
-        std::cout << "(" << start.x() << ", " << start.y() << ")" << std::endl;
-        std::cout << "(" << end.x() << ", " << end.y() << ")" << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[start, end]: eigenIntervals)
+    // {
+    //     std::cout << "(" << start.x() << ", " << start.y() << ")" << std::endl;
+    //     std::cout << "(" << end.x() << ", " << end.y() << ")" << std::endl;
+    // }
 
     for (auto &[start, end]: eigenIntervals)
     {
-        start = rot.inverse() * start;
-        end = rot.inverse() * end;
+        start = rot.transpose() * start;
+        end = rot.transpose() * end;
     }
 
     intervals.clear();
@@ -145,12 +176,12 @@ int main()
         }
     );
 
-    std::cout << std::endl;
-    for (auto &[start, end]: intervals)
-    {
-        std::cout << "(" << start.x << ", " << start.y << ")" << std::endl;
-        std::cout << "(" << end.x << ", " << end.y << ")" << std::endl;
-    }
+    // std::cout << std::endl;
+    // for (auto &[start, end]: intervals)
+    // {
+    //     std::cout << "(" << start.x << ", " << start.y << ")" << std::endl;
+    //     std::cout << "(" << end.x << ", " << end.y << ")" << std::endl;
+    // }
 
     for (auto &[start, end]: intervals)
     {
@@ -163,9 +194,7 @@ int main()
     std::cout << "==================================" << std::endl;
     for (auto &[start, end]: intervals)
     {
-        std::cout << "(" << start.x << ", " << start.y << ")" << std::endl;
-        std::cout << "(" << end.x << ", " << end.y << ")" << std::endl;
-        std::cout << std::endl;
+        std::cout << "(" << start.x << "," << start.y << ")" << "-" << "(" << end.x << "," << end.y << ")" << std::endl;
     }
 
     return 0;
@@ -174,10 +203,6 @@ int main()
 std::vector<Interval> mergeIntervals(std::vector<Interval> intervals)
 {
     if (intervals.empty()) return {};
-
-    // Normalize so first <= second
-    for (auto &[lo, hi]: intervals)
-        if (lo > hi) std::swap(lo, hi);
 
     std::ranges::sort(intervals.begin(), intervals.end());
 
