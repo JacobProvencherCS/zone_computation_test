@@ -1,112 +1,170 @@
-#include <raylib.h>
-#include <cmath>
+#include "raylib.h"
+#include "raymath.h"
 #include <algorithm>
+#include <cmath>
 
-// Retourne les parametres t (sur [0,1]) ou le segment start->end croise le cercle.
-// Si aucune intersection, renvoie {-1, -1}.
-static void GetLineCircleClip(Vector2 start, Vector2 end, Vector2 center, float radius,
-                              float &tEnter, float &tExit)
-{
-    const float dx = end.x - start.x;
-    const float dy = end.y - start.y;
-    const float fx = start.x - center.x;
-    const float fy = start.y - center.y;
+struct SecurityNode {
+    Vector2 center;
+    float criticalRadius; // Inner Red Circle
+    float bufferRadius;   // Outer Yellow Circle
+    bool isDragging;
+};
 
-    const float a = dx * dx + dy * dy;
-    const float b = 2 * (fx * dx + fy * dy);
-    const float c = fx * fx + fy * fy - radius * radius;
+struct LineEndpoint {
+    Vector2 pos;
+    float radius;
+    bool isDragging;
+};
 
-    const float disc = b * b - 4 * a * c;
+// Check if a line segment overlaps with a circle and return interval [t1, t2] along the line segment [0, 1]
+bool GetCircleSegmentIntersection(Vector2 lineStart, Vector2 lineEnd, Vector2 circleCenter, float radius, float& t1, float& t2) {
+    Vector2 d = Vector2Subtract(lineEnd, lineStart);
+    Vector2 f = Vector2Subtract(lineStart, circleCenter);
 
-    if (disc < 0)
-    {
-        tEnter = -1;
-        tExit = -1;
-        return;
-    }
+    float a = Vector2DotProduct(d, d);
+    if (a < 0.00001f) return false;
 
-    const float sq = std::sqrt(disc);
-    float t1 = (-b - sq) / (2 * a);
-    float t2 = (-b + sq) / (2 * a);
+    float b = 2.0f * Vector2DotProduct(f, d);
+    float c = Vector2DotProduct(f, f) - radius * radius;
 
-    // Coupe l'intervalle a la portion du segment reellement dedans le cercle
-    tEnter = std::clamp(t1, 0.0f, 1.0f);
-    tExit  = std::clamp(t2, 0.0f, 1.0f);
+    float discriminant = b * b - 4.0f * a * c;
+    if (discriminant < 0) return false;
 
-    // Si le cercle ne touche pas du tout le segment (les deux clamps tombent au meme bord)
-    if (t2 < 0 || t1 > 1)
-    {
-        tEnter = -1;
-        tExit = -1;
-    }
+    discriminant = sqrtf(discriminant);
+    t1 = (-b - discriminant) / (2.0f * a);
+    t2 = (-b + discriminant) / (2.0f * a);
+
+    if (t2 < 0.0f || t1 > 1.0f) return false;
+
+    t1 = std::clamp(t1, 0.0f, 1.0f);
+    t2 = std::clamp(t2, 0.0f, 1.0f);
+
+    return t1 < t2;
 }
 
-static Vector2 Lerp(Vector2 a, Vector2 b, float t)
-{
-    return {a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t};
-}
+int main() {
+    const int screenWidth = 900;
+    const int screenHeight = 700;
 
-int main()
-{
-    constexpr int screenWidth = 900;
-    constexpr int screenHeight = 700;
-
-    InitWindow(screenWidth, screenHeight, "Ligne coloree selon le cercle");
+    InitWindow(screenWidth, screenHeight, "Raylib - Concentric Security Zones");
     SetTargetFPS(60);
 
-    const Vector2 lineStart = {100, 350};
-    const Vector2 lineEnd   = {700, 350};
+    // Dynamic 2D Line Endpoints
+    LineEndpoint p1 = { { 150.0f, 500.0f }, 12.0f, false };
+    LineEndpoint p2 = { { 750.0f, 200.0f }, 12.0f, false };
 
-    Vector2 circleCenter = {300, 350};
-    constexpr float circleRadius = 80.0f;
-    constexpr float grabRadius = 15.0f;
+    // Concentric Nodes: Critical (Inner) & Buffer (Outer)
+    SecurityNode c1 = { { 300.0f, 400.0f }, 45.0f, 85.0f, false };
+    SecurityNode c2 = { { 550.0f, 300.0f }, 55.0f, 95.0f, false };
 
-    bool dragging = false;
+    while (!WindowShouldClose()) {
+        Vector2 mousePos = GetMousePosition();
 
-    while (!WindowShouldClose())
-    {
-        const Vector2 mouse = GetMousePosition();
-
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointCircle(mouse, circleCenter, grabRadius))
-        {
-            dragging = true;
+        // --- Interaction Logic ---
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            // Check Line Handles First
+            if (CheckCollisionPointCircle(mousePos, p1.pos, p1.radius)) {
+                p1.isDragging = true;
+            } else if (CheckCollisionPointCircle(mousePos, p2.pos, p2.radius)) {
+                p2.isDragging = true;
+            }
+            // Check Circle Nodes (Buffer boundary area)
+            else if (CheckCollisionPointCircle(mousePos, c1.center, c1.bufferRadius)) {
+                c1.isDragging = true;
+            } else if (CheckCollisionPointCircle(mousePos, c2.center, c2.bufferRadius)) {
+                c2.isDragging = true;
+            }
         }
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-        {
-            dragging = false;
-        }
-        if (dragging)
-        {
-            circleCenter = mouse;
+
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+            p1.isDragging = false;
+            p2.isDragging = false;
+            c1.isDragging = false;
+            c2.isDragging = false;
         }
 
-        float tEnter, tExit;
-        GetLineCircleClip(lineStart, lineEnd, circleCenter, circleRadius, tEnter, tExit);
+        if (p1.isDragging) p1.pos = mousePos;
+        if (p2.isDragging) p2.pos = mousePos;
+        if (c1.isDragging) c1.center = mousePos;
+        if (c2.isDragging) c2.center = mousePos;
 
+        // --- Overlap Checks ---
+        bool bufferOverlap = CheckCollisionCircles(c1.center, c1.bufferRadius, c2.center, c2.bufferRadius);
+        bool criticalOverlap = CheckCollisionCircles(c1.center, c1.criticalRadius, c2.center, c2.criticalRadius);
+
+        // --- Line Intersections ---
+        float t1_buf_a = 0, t1_buf_b = 0, t2_buf_a = 0, t2_buf_b = 0;
+        bool hit1_buf = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.bufferRadius, t1_buf_a, t1_buf_b);
+        bool hit2_buf = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.bufferRadius, t2_buf_a, t2_buf_b);
+
+        float t1_crit_a = 0, t1_crit_b = 0, t2_crit_a = 0, t2_crit_b = 0;
+        bool hit1_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.criticalRadius, t1_crit_a, t1_crit_b);
+        bool hit2_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.criticalRadius, t2_crit_a, t2_crit_b);
+
+        // --- Drawing ---
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
-        if (tEnter < 0)
-        {
-            // Pas d'intersection : toute la ligne est de la meme couleur
-            DrawLineEx(lineStart, lineEnd, 4.0f, BLUE);
+        // 1. Draw Outer Buffer Zone Outlines (Always Gold/Yellow)
+        DrawCircleLinesV(c1.center, c1.bufferRadius, GOLD);
+        DrawCircleLinesV(c2.center, c2.bufferRadius, GOLD);
+
+        // 2. Draw Inner Critical Zone Outlines (Always Red)
+        DrawCircleLinesV(c1.center, c1.criticalRadius, RED);
+        DrawCircleLinesV(c2.center, c2.criticalRadius, RED);
+
+        // 3. Draw Center Points
+        DrawCircleV(c1.center, 3.0f, DARKGRAY);
+        DrawCircleV(c2.center, 3.0f, DARKGRAY);
+
+        // 4. Base Line
+        DrawLineEx(p1.pos, p2.pos, 3.0f, LIGHTGRAY);
+
+        // 5. Line Highlight: Security Buffer Zone (Always Gold Line)
+        if (hit1_buf) {
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_buf_a), Vector2Lerp(p1.pos, p2.pos, t1_buf_b), 6.0f, GOLD);
         }
-        else
-        {
-            const Vector2 enterPt = Lerp(lineStart, lineEnd, tEnter);
-            const Vector2 exitPt  = Lerp(lineStart, lineEnd, tExit);
-
-            DrawLineEx(lineStart, enterPt, 4.0f, BLUE);  // portion avant le cercle
-            DrawLineEx(enterPt, exitPt, 4.0f, YELLOW);      // portion dans le cercle
-            DrawLineEx(exitPt, lineEnd, 4.0f, BLUE);     // portion apres le cercle
+        if (hit2_buf) {
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_buf_a), Vector2Lerp(p1.pos, p2.pos, t2_buf_b), 6.0f, GOLD);
         }
 
-        DrawCircleLines(static_cast<int>(circleCenter.x), static_cast<int>(circleCenter.y),
-                        circleRadius, dragging ? ORANGE : DARKGRAY);
-        DrawCircleV(circleCenter, 5, dragging ? ORANGE : DARKGRAY);
+        // Buffer Zone Union Highlight along the line (Kept Gold)
+        if (hit1_buf && hit2_buf && (std::max(t1_buf_a, t2_buf_a) <= std::min(t1_buf_b, t2_buf_b))) {
+            float minT = std::min(t1_buf_a, t2_buf_a);
+            float maxT = std::max(t1_buf_b, t2_buf_b);
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, minT), Vector2Lerp(p1.pos, p2.pos, maxT), 6.0f, GOLD);
+        }
 
-        DrawText("Cliquez-glissez le cercle par son centre", 20, 20, 18, GRAY);
+        // 6. Line Highlight: Critical Zone (Always Red Line)
+        if (hit1_crit) {
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_crit_a), Vector2Lerp(p1.pos, p2.pos, t1_crit_b), 9.0f, RED);
+        }
+        if (hit2_crit) {
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_crit_a), Vector2Lerp(p1.pos, p2.pos, t2_crit_b), 9.0f, RED);
+        }
+
+        // Critical Zone Union Highlight along the line (Kept Red)
+        if (hit1_crit && hit2_crit && (std::max(t1_crit_a, t2_crit_a) <= std::min(t1_crit_b, t2_crit_b))) {
+            float minT = std::min(t1_crit_a, t2_crit_a);
+            float maxT = std::max(t1_crit_b, t2_crit_b);
+            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, minT), Vector2Lerp(p1.pos, p2.pos, maxT), 9.0f, RED);
+        }
+
+        // 7. Line Endpoint Handles
+        DrawCircleV(p1.pos, p1.radius, p1.isDragging ? YELLOW : WHITE);
+        DrawCircleLinesV(p1.pos, p1.radius, DARKGRAY);
+
+        DrawCircleV(p2.pos, p2.radius, p2.isDragging ? YELLOW : WHITE);
+        DrawCircleLinesV(p2.pos, p2.radius, DARKGRAY);
+
+        // UI / Info
+        DrawText("CRITICAL ZONE (Red Circle Outline)", 20, 20, 16, RED);
+        DrawText("SECURITY BUFFER ZONE (Yellow Circle Outline)", 20, 42, 16, GOLD);
+        if (criticalOverlap) {
+            DrawText("Status: CRITICAL ZONES OVERLAPPING", 20, 68, 16, RED);
+        } else if (bufferOverlap) {
+            DrawText("Status: BUFFER ZONES OVERLAPPING", 20, 68, 16, GOLD);
+        }
 
         EndDrawing();
     }
