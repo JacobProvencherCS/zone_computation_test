@@ -4,25 +4,30 @@
 #include <cmath>
 #include <vector>
 
-struct SecurityNode {
+struct SecurityNode
+{
     Vector2 center;
     float criticalRadius; // Inner Red Circle
     float bufferRadius;   // Outer Yellow Circle
     bool isDragging;
 };
 
-struct LineEndpoint {
+struct LineEndpoint
+{
     Vector2 pos;
     float radius;
     bool isDragging;
 };
 
-struct SegmentInterval {
+struct SegmentInterval
+{
     float t1, t2;
 };
 
 // Check if a line segment overlaps with a circle and return interval [t1, t2] along line segment [0, 1]
-bool GetCircleSegmentIntersection(Vector2 lineStart, Vector2 lineEnd, Vector2 circleCenter, float radius, float& t1, float& t2) {
+bool GetCircleSegmentIntersection(Vector2 lineStart, Vector2 lineEnd, Vector2 circleCenter, float radius, float &t1,
+                                  float &t2)
+{
     Vector2 d = Vector2Subtract(lineEnd, lineStart);
     Vector2 f = Vector2Subtract(lineStart, circleCenter);
 
@@ -48,25 +53,29 @@ bool GetCircleSegmentIntersection(Vector2 lineStart, Vector2 lineEnd, Vector2 ci
 }
 
 // Normalizes an angle into [0, 360) range
-float NormalizeAngleDeg(float angle) {
+float NormalizeAngleDeg(float angle)
+{
     while (angle < 0.0f) angle += 360.0f;
     while (angle >= 360.0f) angle -= 360.0f;
     return angle;
 }
 
 // Renders the outer union boundary outline of two circles
-void DrawCircleUnionOutline(Vector2 c1, float r1, Vector2 c2, float r2, Color color, float lineThickness = 2.0f) {
+void DrawCircleUnionOutline(Vector2 c1, float r1, Vector2 c2, float r2, Color color, float lineThickness = 2.0f)
+{
     float d = Vector2Distance(c1, c2);
 
-    if (d >= r1 + r2) {
+    if (d >= r1 + r2)
+    {
         DrawCircleLinesV(c1, r1, color);
         DrawCircleLinesV(c2, r2, color);
         return;
     }
 
-    if (d <= std::abs(r1 - r2)) {
+    if (d <= std::abs(r1 - r2))
+    {
         if (r1 >= r2) DrawCircleLinesV(c1, r1, color);
-        else          DrawCircleLinesV(c2, r2, color);
+        else DrawCircleLinesV(c2, r2, color);
         return;
     }
 
@@ -74,11 +83,11 @@ void DrawCircleUnionOutline(Vector2 c1, float r1, Vector2 c2, float r2, Color co
 
     float alpha1 = acosf((r1 * r1 + d * d - r2 * r2) / (2.0f * r1 * d)) * RAD2DEG;
     float c1_startAngle = NormalizeAngleDeg(baseAngle + alpha1);
-    float c1_endAngle   = NormalizeAngleDeg(baseAngle - alpha1 + 360.0f);
+    float c1_endAngle = NormalizeAngleDeg(baseAngle - alpha1 + 360.0f);
 
     float alpha2 = acosf((r2 * r2 + d * d - r1 * r1) / (2.0f * r2 * d)) * RAD2DEG;
     float c2_startAngle = NormalizeAngleDeg(baseAngle + 180.0f + alpha2);
-    float c2_endAngle   = NormalizeAngleDeg(baseAngle + 180.0f - alpha2 + 360.0f);
+    float c2_endAngle = NormalizeAngleDeg(baseAngle + 180.0f - alpha2 + 360.0f);
 
     if (c1_startAngle > c1_endAngle) c1_endAngle += 360.0f;
     if (c2_startAngle > c2_endAngle) c2_endAngle += 360.0f;
@@ -87,36 +96,44 @@ void DrawCircleUnionOutline(Vector2 c1, float r1, Vector2 c2, float r2, Color co
     DrawRing(c2, r2 - lineThickness, r2, c2_startAngle, c2_endAngle, 64, color);
 }
 
-int main() {
+int main()
+{
     const int screenWidth = 900;
     const int screenHeight = 700;
 
     InitWindow(screenWidth, screenHeight, "Raylib - Green Uncovered Line Segments");
     SetTargetFPS(60);
 
-    LineEndpoint p1 = { { 150.0f, 500.0f }, 12.0f, false };
-    LineEndpoint p2 = { { 750.0f, 200.0f }, 12.0f, false };
+    LineEndpoint p1 = {{150.0f, 500.0f}, 12.0f, false};
+    LineEndpoint p2 = {{750.0f, 200.0f}, 12.0f, false};
 
-    SecurityNode c1 = { { 300.0f, 400.0f }, 45.0f, 85.0f, false };
-    SecurityNode c2 = { { 550.0f, 300.0f }, 55.0f, 95.0f, false };
+    SecurityNode c1 = {{300.0f, 400.0f}, 45.0f, 85.0f, false};
+    SecurityNode c2 = {{550.0f, 300.0f}, 55.0f, 95.0f, false};
 
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose())
+    {
         Vector2 mousePos = GetMousePosition();
 
         // --- Interaction Logic ---
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-            if (CheckCollisionPointCircle(mousePos, p1.pos, p1.radius)) {
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        {
+            if (CheckCollisionPointCircle(mousePos, p1.pos, p1.radius))
+            {
                 p1.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, p2.pos, p2.radius)) {
+            } else if (CheckCollisionPointCircle(mousePos, p2.pos, p2.radius))
+            {
                 p2.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, c1.center, c1.bufferRadius)) {
+            } else if (CheckCollisionPointCircle(mousePos, c1.center, c1.bufferRadius))
+            {
                 c1.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, c2.center, c2.bufferRadius)) {
+            } else if (CheckCollisionPointCircle(mousePos, c2.center, c2.bufferRadius))
+            {
                 c2.isDragging = true;
             }
         }
 
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+        {
             p1.isDragging = false;
             p2.isDragging = false;
             c1.isDragging = false;
@@ -134,24 +151,31 @@ int main() {
         bool hit2_buf = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.bufferRadius, t2_buf_a, t2_buf_b);
 
         float t1_crit_a = 0, t1_crit_b = 0, t2_crit_a = 0, t2_crit_b = 0;
-        bool hit1_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.criticalRadius, t1_crit_a, t1_crit_b);
-        bool hit2_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.criticalRadius, t2_crit_a, t2_crit_b);
+        bool hit1_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.criticalRadius, t1_crit_a,
+                                                      t1_crit_b);
+        bool hit2_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.criticalRadius, t2_crit_a,
+                                                      t2_crit_b);
 
         // Collect all buffer intervals (yellow covers buffer + critical)
         std::vector<SegmentInterval> coveredIntervals;
-        if (hit1_buf) coveredIntervals.push_back({ t1_buf_a, t1_buf_b });
-        if (hit2_buf) coveredIntervals.push_back({ t2_buf_a, t2_buf_b });
+        if (hit1_buf) coveredIntervals.push_back({t1_buf_a, t1_buf_b});
+        if (hit2_buf) coveredIntervals.push_back({t2_buf_a, t2_buf_b});
 
         // Merge overlapping covered intervals
-        std::sort(coveredIntervals.begin(), coveredIntervals.end(), [](const SegmentInterval& a, const SegmentInterval& b) {
-            return a.t1 < b.t1;
-        });
+        std::sort(coveredIntervals.begin(), coveredIntervals.end(),
+                  [](const SegmentInterval &a, const SegmentInterval &b)
+                  {
+                      return a.t1 < b.t1;
+                  });
 
         std::vector<SegmentInterval> mergedCovered;
-        for (const auto& interval : coveredIntervals) {
-            if (mergedCovered.empty() || mergedCovered.back().t2 < interval.t1) {
+        for (const auto &interval: coveredIntervals)
+        {
+            if (mergedCovered.empty() || mergedCovered.back().t2 < interval.t1)
+            {
                 mergedCovered.push_back(interval);
-            } else {
+            } else
+            {
                 mergedCovered.back().t2 = std::max(mergedCovered.back().t2, interval.t2);
             }
         }
@@ -159,14 +183,17 @@ int main() {
         // Calculate green uncovered intervals along [0.0, 1.0]
         std::vector<SegmentInterval> greenIntervals;
         float currentT = 0.0f;
-        for (const auto& interval : mergedCovered) {
-            if (interval.t1 > currentT) {
-                greenIntervals.push_back({ currentT, interval.t1 });
+        for (const auto &interval: mergedCovered)
+        {
+            if (interval.t1 > currentT)
+            {
+                greenIntervals.push_back({currentT, interval.t1});
             }
             currentT = std::max(currentT, interval.t2);
         }
-        if (currentT < 1.0f) {
-            greenIntervals.push_back({ currentT, 1.0f });
+        if (currentT < 1.0f)
+        {
+            greenIntervals.push_back({currentT, 1.0f});
         }
 
         // --- Drawing ---
@@ -184,25 +211,30 @@ int main() {
         DrawCircleV(c2.center, 3.0f, DARKGRAY);
 
         // 4. Draw Green Uncovered Line Portions
-        for (const auto& seg : greenIntervals) {
+        for (const auto &seg: greenIntervals)
+        {
             Vector2 start = Vector2Lerp(p1.pos, p2.pos, seg.t1);
-            Vector2 end   = Vector2Lerp(p1.pos, p2.pos, seg.t2);
+            Vector2 end = Vector2Lerp(p1.pos, p2.pos, seg.t2);
             DrawLineEx(start, end, 6.0f, GREEN);
         }
 
         // 5. Line Highlight: Security Buffer Zone (Gold Line)
-        if (hit1_buf) {
+        if (hit1_buf)
+        {
             DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_buf_a), Vector2Lerp(p1.pos, p2.pos, t1_buf_b), 6.0f, GOLD);
         }
-        if (hit2_buf) {
+        if (hit2_buf)
+        {
             DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_buf_a), Vector2Lerp(p1.pos, p2.pos, t2_buf_b), 6.0f, GOLD);
         }
 
         // 6. Line Highlight: Critical Zone (Red Line)
-        if (hit1_crit) {
+        if (hit1_crit)
+        {
             DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_crit_a), Vector2Lerp(p1.pos, p2.pos, t1_crit_b), 9.0f, RED);
         }
-        if (hit2_crit) {
+        if (hit2_crit)
+        {
             DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_crit_a), Vector2Lerp(p1.pos, p2.pos, t2_crit_b), 9.0f, RED);
         }
 

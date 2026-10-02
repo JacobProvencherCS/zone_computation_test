@@ -24,8 +24,8 @@ int main()
 
     // app.addRail(std::move(rail2));  // todo : ajouter un deuxieme rail fait planter le programme, pourquoi?
 
-    // auto human2 = std::make_unique<Human>(Human{humanPos, humanSpeed});
-    // app.addHuman(std::move(human2));
+    auto human2 = std::make_unique<Human>(Human{humanPos, humanSpeed});
+    app.addHuman(std::move(human2));
 
     app();
 

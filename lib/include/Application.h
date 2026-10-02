@@ -14,7 +14,7 @@ namespace Collarobotion
         Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
         ~Application() = default;
 
-        [[nodiscard]] std::vector<Vector2> getZoneInterval(const std::unique_ptr<Rail> &p_rail,
+        [[nodiscard]] std::vector<Vector2> getCircleSegmentIntersectionPoints(const std::unique_ptr<Rail> &p_rail,
                                                            const std::unique_ptr<Human> &p_human,
                                                            bool p_forYellowZone,
                                                            bool p_inclurePortee) const;

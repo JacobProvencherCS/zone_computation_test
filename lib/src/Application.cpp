@@ -127,18 +127,21 @@ namespace Collarobotion
                          static_cast<int>(humansPosToScreen.y) - 10,
                          18,
                          humanColor);
+
                 DrawCircleLines(static_cast<int>(humansPosToScreen.x),
                                 static_cast<int>(humansPosToScreen.y),
                                 rHuman * m_scale,
                                 RED);
+
                 // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
                 //                 static_cast<int>(humansPosToScreen.y),
                 //                 rTotal * m_scale,
                 // BLUE);
-                DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                                static_cast<int>(humansPosToScreen.y),
-                                rHuman * m_scale * m_facteurMultiplicatif,
-                                ORANGE);
+
+                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
+                //                 static_cast<int>(humansPosToScreen.y),
+                //                 rHuman * m_scale * m_facteurMultiplicatif,
+                //                 ORANGE);
             }
     }
 
@@ -163,7 +166,11 @@ namespace Collarobotion
             for (auto &human: m_humans)
             {
                 // Red Points
-                for (const auto &[fst, snd]: getZoneInterval(rail, human, false, true))
+                // todo : should display only points returned by merged2dIntervals(getCircleSegmentIntersectionPoints(rail, human, false, false) for all humans against rail))
+                // todo : should display only points returned by merged2dIntervals(redZones = {{Vector2, Vector2}, {Vector2, Vector2}})
+                // todo : I think getCircleSegmentIntersectionPoints should return std::pair<Vector2, Vector2>, right?
+                // todo : should display only points returned by merged2dIntervals(redZones = {getCircleSegmentIntersectionPoints(...), getCircleSegmentIntersectionPoints(...)})
+                for (const auto &[fst, snd]: getCircleSegmentIntersectionPoints(rail, human, false, false))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, RED);
@@ -172,14 +179,15 @@ namespace Collarobotion
                              static_cast<int>(pointToScreen.y) + 10,
                              16,
                              MAROON);
-                    DrawCircleLines(static_cast<int>(pointToScreen.x),
-                                    static_cast<int>(pointToScreen.y),
-                                    rail->robot->portee * m_scale,
-                                    RED);
+
+                    // DrawCircleLines(static_cast<int>(pointToScreen.x),
+                    //                 static_cast<int>(pointToScreen.y),
+                    //                 rail->robot->portee * m_scale,
+                    //                 RED);
                 }
 
                 // Yellow Points
-                for (const auto &[fst, snd]: getZoneInterval(rail, human, true, false))
+                for (const auto &[fst, snd]: getCircleSegmentIntersectionPoints(rail, human, true, false))
                 {
                     const Vector2 pointToScreen{worldToScreen(fst, snd)};
                     DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
@@ -192,10 +200,10 @@ namespace Collarobotion
             }
     }
 
-    std::vector<Vector2> Application::getZoneInterval(const std::unique_ptr<Rail> &p_rail,
-                                                      const std::unique_ptr<Human> &p_human,
-                                                      const bool p_forYellowZone,
-                                                      const bool p_inclurePortee) const
+    std::vector<Vector2> Application::getCircleSegmentIntersectionPoints(const std::unique_ptr<Rail> &p_rail,
+                                                                         const std::unique_ptr<Human> &p_human,
+                                                                         const bool p_forYellowZone,
+                                                                         const bool p_inclurePortee) const
     {
         std::vector<Vector2> result;
 
@@ -234,6 +242,7 @@ namespace Collarobotion
             float y{Dy * t + p1.y};
             result.emplace_back(x, y);
         }
+
         return result;
     }
 }
