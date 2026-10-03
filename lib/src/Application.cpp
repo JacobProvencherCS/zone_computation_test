@@ -25,7 +25,7 @@ namespace Collarobotion
         while (!WindowShouldClose())
         {
             const Vector2 mouse{GetMousePosition()};
-            std::vector points{getPoints()};
+            std::vector points{getObjectPoints()};
             updateMovedPoints(mouse, points);
             drawEntities();
         }
@@ -42,7 +42,7 @@ namespace Collarobotion
         return {(sx - m_offsetX) / m_scale, (m_offsetY - sy) / m_scale};
     }
 
-    std::vector<Point *> Application::getPoints() const
+    std::vector<Point *> Application::getObjectPoints() const
     {
         std::vector<Point *> points{};
 
@@ -51,10 +51,9 @@ namespace Collarobotion
             points.push_back(&rail->p1);
             points.push_back(&rail->p2);
         }
+
         for (auto &human: m_humans)
-        {
             points.push_back(&human->pos);
-        }
 
         return points;
     }
@@ -72,21 +71,16 @@ namespace Collarobotion
     void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points)
     {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-        {
             for (Point *p: p_points)
-            {
-                const Vector2 pointToScreen{worldToScreen(p->x, p->y)};
-                if (CheckCollisionPointCircle(p_mouse, pointToScreen, m_grabRadius))
+                if (CheckCollisionPointCircle(p_mouse, worldToScreen(p->x, p->y), m_grabRadius))
                 {
                     m_draggedPoint = p;
                     break;
                 }
-            }
-        }
+
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-        {
             m_draggedPoint = nullptr;
-        }
+
         if (m_draggedPoint != nullptr && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
         {
             const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
@@ -148,11 +142,10 @@ namespace Collarobotion
     void Application::drawIntersectionPoints() const
     {
         for (auto &rail: m_rails)
-        {
-            for (const auto colors = {Red, Yellow}; const auto color: colors)
+            for (const auto color: {Red, Yellow})
             {
-                auto intersectionPoints = getAllIntersectionPoints(rail, color);
-                for (const auto &interval: merge2dIntervals(intersectionPoints))
+                for (auto intersectionPoints = getAllIntersectionPoints(rail, color);
+                     const auto &interval: merge2dIntervals(intersectionPoints))
                     for (const auto &[x, y]: interval)
                     {
                         const Vector2 pointToScreen{worldToScreen(x, y)};
@@ -160,7 +153,6 @@ namespace Collarobotion
                                     color == Red ? RED : YELLOW);
                     }
             }
-        }
     }
 
     std::vector<Vector2> Application::getCircleSegmentIntersectionPoints(
@@ -212,24 +204,25 @@ namespace Collarobotion
     }
 
     std::vector<std::vector<Vector2> > Application::getAllIntersectionPoints(
-        const std::unique_ptr<Rail> &p_rail, const ZoneColor p_color) const
+        const std::unique_ptr<Rail> &p_rail,
+        const ZoneColor p_color
+    ) const
     {
         std::vector<std::vector<Vector2> > result;
+
         for (const auto &human: m_humans)
-        {
             result.push_back(getCircleSegmentIntersectionPoints(p_rail, human, p_color, false));
-        }
+
         return result;
     }
 
     std::vector<std::vector<float> > Application::merge1dIntervals(std::vector<std::vector<float> > p_intervals)
     {
-        // front()/back() on an empty vector is UB, so drop malformed intervals
         std::erase_if(p_intervals, [](const auto &interval) { return interval.size() < 2; });
 
         if (p_intervals.empty()) return {};
 
-        std::ranges::sort(p_intervals); // lexicographic: by start, then by end
+        std::ranges::sort(p_intervals);
 
         std::vector<std::vector<float> > result;
         result.push_back(p_intervals.front());
@@ -257,7 +250,8 @@ namespace Collarobotion
 
         // Normalize so start <= end
         for (auto &interval: p_intervals)
-            if (lexLess(interval.back(), interval.front())) std::swap(interval.front(), interval.back());
+            if (lexLess(interval.back(), interval.front()))
+                std::swap(interval.front(), interval.back());
 
 
         const auto [x, y] = p_intervals.front().front();

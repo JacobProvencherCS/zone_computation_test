@@ -3,7 +3,7 @@
 
 int main()
 {
-    Collarobotion::Application app(900, 700);
+    Collarobotion::Application app(1280, 720);
 
     constexpr Point railPos1{0, 3};
     constexpr Point railPos2{5, 2};
@@ -23,7 +23,7 @@ int main()
     app.addRail(std::move(rail1));
     app.addHuman(std::move(human1));
 
-    // app.addRail(std::move(rail2));  // todo : ajouter un deuxieme rail fait planter le programme, pourquoi?
+    // app.addRail(std::move(rail2));
 
     auto human2 = std::make_unique<Human>(Human{humanPos2, humanSpeed});
     app.addHuman(std::move(human2));

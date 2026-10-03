@@ -31,7 +31,7 @@ namespace Collarobotion
         [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
-        [[nodiscard]] std::vector<Point *> getPoints() const;
+        [[nodiscard]] std::vector<Point *> getObjectPoints() const;
         void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points);
 
         void drawEntities() const;
@@ -53,6 +53,7 @@ namespace Collarobotion
         float m_offsetY{static_cast<float>(m_screenHeight) / 2.0f + 50.0f};
         float m_grabRadius{12.0f};
         int m_dotRadius{6};
+
         float m_facteurMultiplicatif;
         std::vector<std::unique_ptr<Rail> > m_rails;
         std::vector<std::unique_ptr<Human> > m_humans;
