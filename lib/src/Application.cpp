@@ -144,10 +144,9 @@ namespace Collarobotion
         for (auto &rail: m_rails)
             for (const auto color: {Red, Yellow})
             {
-                // for (auto intersectionPoints = getAllIntersectionPoints(rail, color);
-                     // const auto &interval: merge2dIntervals(intersectionPoints))
-                    const Color drawColor = color == Red ? RED : YELLOW;
-                    for (const auto &[x, y]: merge2dIntervals(getAllIntersectionPoints(rail, color)))
+                for (auto intersectionPoints = getAllIntersectionPoints(rail, color);
+                     const auto &interval: merge2dIntervals(intersectionPoints))
+                    for (const auto &[x, y]: interval)
                     {
                         const Vector2 pointToScreen{worldToScreen(x, y)};
                         DrawCircleV(pointToScreen, static_cast<float>(m_dotRadius), drawColor);
