@@ -1,12 +1,7 @@
+#include <Eigen/Dense>
 #include <algorithm>
 #include <cmath>
 #include "Application.h"
-
-// todo : si deux zones rouges se chevauchent, comment les merge ensemble pour ne former qu'une seule zone definit par deux points seulement?
-// todo : au fond, est-ce que le probleme se reduit a trouver comment reconnaitre lorsque deux zones se chevauchent?
-
-// TODO : Write a function `isOverlapping` that accepts two coordinates and returns true if coordinates overlap, false otherwise.
-// TODO : L'idee est que si les points overlappent, alors on utilisera les points de debut et fin {(p1), p2, p3, (p4)}
 
 namespace Collarobotion
 {
@@ -121,7 +116,7 @@ namespace Collarobotion
                 const float rTotal = human->speed * rail->robot->tempsArret + rail->robot->portee;
                 const float rHuman = human->speed * rail->robot->tempsArret;
                 const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
-                DrawCircleV(humansPosToScreen, m_dotRadius, humanColor);
+                DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), humanColor);
                 DrawText("human",
                          static_cast<int>(humansPosToScreen.x) + 10,
                          static_cast<int>(humansPosToScreen.y) - 10,
@@ -132,16 +127,6 @@ namespace Collarobotion
                                 static_cast<int>(humansPosToScreen.y),
                                 rHuman * m_scale,
                                 RED);
-
-                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                //                 static_cast<int>(humansPosToScreen.y),
-                //                 rTotal * m_scale,
-                // BLUE);
-
-                // DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                //                 static_cast<int>(humansPosToScreen.y),
-                //                 rHuman * m_scale * m_facteurMultiplicatif,
-                //                 ORANGE);
             }
     }
 
@@ -153,8 +138,8 @@ namespace Collarobotion
             const Vector2 p1ToScreen{worldToScreen(rail->p1.x, rail->p1.y)};
             const Vector2 p2ToScreen{worldToScreen(rail->p2.x, rail->p2.y)};
             DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
-            DrawCircleV(p1ToScreen, m_dotRadius, railColor);
-            DrawCircleV(p2ToScreen, m_dotRadius, railColor);
+            DrawCircleV(p1ToScreen, static_cast<float>(m_dotRadius), railColor);
+            DrawCircleV(p2ToScreen, static_cast<float>(m_dotRadius), railColor);
             DrawText("p1", static_cast<int>(p1ToScreen.x) + 10, static_cast<int>(p1ToScreen.y) - 10, 18, railColor);
             DrawText("p2", static_cast<int>(p2ToScreen.x) + 10, static_cast<int>(p2ToScreen.y) - 10, 18, railColor);
         }
@@ -163,47 +148,27 @@ namespace Collarobotion
     void Application::drawIntersectionPoints() const
     {
         for (auto &rail: m_rails)
-            for (auto &human: m_humans)
+        {
+            for (const auto colors = {Red, Yellow}; const auto color: colors)
             {
-                // Red Points
-                // todo : should display only points returned by merged2dIntervals(getCircleSegmentIntersectionPoints(rail, human, false, false) for all humans against rail))
-                // todo : should display only points returned by merged2dIntervals(redZones = {{Vector2, Vector2}, {Vector2, Vector2}})
-                // todo : I think getCircleSegmentIntersectionPoints should return std::pair<Vector2, Vector2>, right?
-                // todo : should display only points returned by merged2dIntervals(redZones = {getCircleSegmentIntersectionPoints(...), getCircleSegmentIntersectionPoints(...)})
-                for (const auto &[fst, snd]: getCircleSegmentIntersectionPoints(rail, human, false, false))
-                {
-                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
-                    DrawCircleV(pointToScreen, m_dotRadius, RED);
-                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                             static_cast<int>(pointToScreen.x) + 10,
-                             static_cast<int>(pointToScreen.y) + 10,
-                             16,
-                             MAROON);
-
-                    // DrawCircleLines(static_cast<int>(pointToScreen.x),
-                    //                 static_cast<int>(pointToScreen.y),
-                    //                 rail->robot->portee * m_scale,
-                    //                 RED);
-                }
-
-                // Yellow Points
-                for (const auto &[fst, snd]: getCircleSegmentIntersectionPoints(rail, human, true, false))
-                {
-                    const Vector2 pointToScreen{worldToScreen(fst, snd)};
-                    DrawCircleV(pointToScreen, m_dotRadius, YELLOW);
-                    DrawText(TextFormat("(%.2f, %.2f)", fst, snd),
-                             static_cast<int>(pointToScreen.x) + 10,
-                             static_cast<int>(pointToScreen.y) + 10,
-                             16,
-                             MAROON);
-                }
+                auto intersectionPoints = getAllIntersectionPoints(rail, color);
+                for (const auto &interval: merge2dIntervals(intersectionPoints))
+                    for (const auto &[x, y]: interval)
+                    {
+                        const Vector2 pointToScreen{worldToScreen(x, y)};
+                        DrawCircleV(pointToScreen, static_cast<float>(m_dotRadius),
+                                    color == Red ? RED : YELLOW);
+                    }
             }
+        }
     }
 
-    std::vector<Vector2> Application::getCircleSegmentIntersectionPoints(const std::unique_ptr<Rail> &p_rail,
-                                                                         const std::unique_ptr<Human> &p_human,
-                                                                         const bool p_forYellowZone,
-                                                                         const bool p_inclurePortee) const
+    std::vector<Vector2> Application::getCircleSegmentIntersectionPoints(
+        const std::unique_ptr<Rail> &p_rail,
+        const std::unique_ptr<Human> &p_human,
+        const ZoneColor p_color,
+        const bool p_inclurePortee
+    ) const
     {
         std::vector<Vector2> result;
 
@@ -211,7 +176,7 @@ namespace Collarobotion
         const Point p1{p_rail->p1.x, p_rail->p1.y};
         const Point p2{p_rail->p2.x, p_rail->p2.y};
         const float r{
-            p_human->speed * p_rail->robot->tempsArret * (p_forYellowZone ? m_facteurMultiplicatif : 1) // distance
+            p_human->speed * p_rail->robot->tempsArret * (p_color == Red ? 1 : m_facteurMultiplicatif) // distance
             +
             p_rail->robot->portee * static_cast<float>(p_inclurePortee) // portee du robot
         };
@@ -244,5 +209,157 @@ namespace Collarobotion
         }
 
         return result;
+    }
+
+    std::vector<std::vector<Vector2> > Application::getAllIntersectionPoints(
+        const std::unique_ptr<Rail> &p_rail, const ZoneColor p_color) const
+    {
+        std::vector<std::vector<Vector2> > result;
+        for (const auto &human: m_humans)
+        {
+            result.push_back(getCircleSegmentIntersectionPoints(p_rail, human, p_color, false));
+        }
+        return result;
+    }
+
+    std::vector<std::vector<float> > Application::merge1dIntervals(std::vector<std::vector<float> > p_intervals)
+    {
+        // front()/back() on an empty vector is UB, so drop malformed intervals
+        std::erase_if(p_intervals, [](const auto &interval) { return interval.size() < 2; });
+
+        if (p_intervals.empty()) return {};
+
+        std::ranges::sort(p_intervals); // lexicographic: by start, then by end
+
+        std::vector<std::vector<float> > result;
+        result.push_back(p_intervals.front());
+
+        for (std::size_t i = 1; i < p_intervals.size(); ++i)
+        {
+            auto &last = result.back();
+
+            if (const auto &current = p_intervals[i]; current.front() <= last.back()) // overlaps or touches
+                last.back() = std::max(last.back(), current.back());
+            else
+                result.push_back(current); // is a separate interval
+        }
+
+        return result;
+    }
+
+    std::vector<std::vector<Vector2> > Application::merge2dIntervals(
+        std::vector<std::vector<Vector2> > &p_intervals)
+    {
+        auto lexLess = [](const Vector2 &a, const Vector2 &b)
+        {
+            return a.x < b.x || (a.x == b.x && a.y < b.y);
+        };
+
+        // Normalize so start <= end
+        for (auto &interval: p_intervals)
+            if (lexLess(interval.back(), interval.front())) std::swap(interval.front(), interval.back());
+
+
+        const auto [x, y] = p_intervals.front().front();
+        const float theta = std::atan2(p_intervals.front().back().y - y,
+                                       p_intervals.front().back().x - x);
+        const Eigen::Matrix2d rot{
+            {std::cos(theta), std::sin(theta)},
+            {-std::sin(theta), std::cos(theta)}
+        };
+
+        for (auto &interval: p_intervals)
+        {
+            interval.front().x -= x;
+            interval.front().y -= y;
+            interval.back().x -= x;
+            interval.back().y -= y;
+        }
+
+        std::vector<std::vector<Eigen::Vector2d> > eigenIntervals;
+        eigenIntervals.reserve(p_intervals.size());
+
+        std::ranges::transform(
+            p_intervals,
+            std::back_inserter(eigenIntervals),
+            [](const std::vector<Vector2> &interval)
+            {
+                return std::vector{
+                    Eigen::Vector2d(interval.front().x, interval.front().y),
+                    Eigen::Vector2d(interval.back().x, interval.back().y)
+                };
+            }
+        );
+
+        for (auto &interval: eigenIntervals)
+        {
+            interval.front() = rot * interval.front();
+            interval.back() = rot * interval.back();
+        }
+
+        std::vector<std::vector<float> > intervals_1d;
+        intervals_1d.reserve(eigenIntervals.size());
+
+        std::ranges::transform(
+            eigenIntervals,
+            std::back_inserter(intervals_1d),
+            [](const std::vector<Eigen::Vector2d> &eigenInterval)
+            {
+                return std::vector{
+                    static_cast<float>(eigenInterval.front().x()),
+                    static_cast<float>(eigenInterval.back().x())
+                };
+            }
+        );
+
+        intervals_1d = merge1dIntervals(intervals_1d);
+
+        eigenIntervals.clear();
+        std::ranges::transform(
+            intervals_1d,
+            std::back_inserter(eigenIntervals),
+            [](const std::vector<float> &interval_1d)
+            {
+                return std::vector{
+                    Eigen::Vector2d(interval_1d.front(), 0.0),
+                    Eigen::Vector2d(interval_1d.back(), 0.0)
+                };
+            }
+        );
+
+        for (auto &interval: eigenIntervals)
+        {
+            interval.front() = rot.transpose() * interval.front();
+            interval.back() = rot.transpose() * interval.back();
+        }
+
+        p_intervals.clear();
+        std::ranges::transform(
+            eigenIntervals,
+            std::back_inserter(p_intervals),
+            [](const std::vector<Eigen::Vector2d> &eigenInterval)
+            {
+                return std::vector{
+                    Vector2{
+                        static_cast<float>(eigenInterval.front().x()),
+                        static_cast<float>(eigenInterval.front().y())
+                    },
+                    Vector2{
+                        static_cast<float>(eigenInterval.back().x()),
+                        static_cast<float>(eigenInterval.back().y())
+                    }
+                };
+            }
+        );
+
+        for (auto &interval: p_intervals)
+        {
+            interval.front().x += x;
+            interval.front().y += y;
+            interval.back().x += x;
+            interval.back().y += y;
+        }
+
+        return p_intervals;
     }
 }

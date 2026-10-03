@@ -8,6 +8,8 @@
 
 namespace Collarobotion
 {
+    enum ZoneColor { Red, Yellow, Green };
+
     class Application
     {
     public:
@@ -15,12 +17,17 @@ namespace Collarobotion
         ~Application() = default;
 
         [[nodiscard]] std::vector<Vector2> getCircleSegmentIntersectionPoints(const std::unique_ptr<Rail> &p_rail,
-                                                           const std::unique_ptr<Human> &p_human,
-                                                           bool p_forYellowZone,
-                                                           bool p_inclurePortee) const;
+                                                                              const std::unique_ptr<Human> &p_human,
+                                                                              ZoneColor p_color,
+                                                                              bool p_inclurePortee) const;
 
-        void showResults();
+        [[nodiscard]] std::vector<std::vector<Vector2> > getAllIntersectionPoints(
+            const std::unique_ptr<Rail> &p_rail,
+            ZoneColor p_color
+        ) const;
 
+        static std::vector<std::vector<float> > merge1dIntervals(std::vector<std::vector<float> > p_intervals);
+        static std::vector<std::vector<Vector2> > merge2dIntervals(std::vector<std::vector<Vector2> > &p_intervals);
         [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
@@ -35,14 +42,15 @@ namespace Collarobotion
         void addRail(std::unique_ptr<Rail> p_rail);
         void addHuman(std::unique_ptr<Human> p_human);
 
+        void showResults();
         void operator()();
 
     private:
         float m_scale{80.f};
         int m_screenWidth{};
         int m_screenHeight{};
-        float m_offsetX{m_screenWidth / 2.0f - 150.0f};
-        float m_offsetY{m_screenHeight / 2.0f + 50.0f};
+        float m_offsetX{static_cast<float>(m_screenWidth) / 2.0f - 150.0f};
+        float m_offsetY{static_cast<float>(m_screenHeight) / 2.0f + 50.0f};
         float m_grabRadius{12.0f};
         int m_dotRadius{6};
         float m_facteurMultiplicatif;
