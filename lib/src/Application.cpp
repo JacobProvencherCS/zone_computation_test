@@ -216,6 +216,7 @@ namespace Collarobotion
         return result;
     }
 
+    // todo : argument could be a reference so I don't need to create a copy for the return.
     std::vector<std::vector<float> > Application::merge1dIntervals(std::vector<std::vector<float> > p_intervals)
     {
         std::erase_if(p_intervals, [](const auto &interval) { return interval.size() < 2; });
