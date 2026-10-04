@@ -3,6 +3,7 @@
 
 #include <raylib.h>
 #include <vector>
+#include <optional>
 #include "Rail.h"
 #include "Human.h"
 
@@ -16,18 +17,16 @@ namespace Collarobotion
         Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
         ~Application() = default;
 
-        [[nodiscard]] std::vector<Vector2> getCircleSegmentIntersectionPoints(const std::unique_ptr<Rail> &p_rail,
-                                                                              const std::unique_ptr<Human> &p_human,
-                                                                              ZoneColor p_color,
-                                                                              bool p_inclurePortee) const;
-
-        [[nodiscard]] std::vector<std::vector<Vector2> > getAllIntersectionPoints(
+        [[nodiscard]] std::optional<std::pair<float, float> > getCircleSegmentInterval(
             const std::unique_ptr<Rail> &p_rail,
-            ZoneColor p_color
+            const std::unique_ptr<Human> &p_human,
+            ZoneColor p_color,
+            bool p_inclurePortee
         ) const;
 
-        static std::vector<std::vector<float> > merge1dIntervals(std::vector<std::vector<float> > p_intervals);
-        static std::vector<std::vector<Vector2> > merge2dIntervals(std::vector<std::vector<Vector2> > &p_intervals);
+        static std::vector<std::pair<float, float> >
+        merge1dIntervals(std::vector<std::pair<float, float> > p_intervals);
+
         [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
@@ -37,7 +36,7 @@ namespace Collarobotion
         void drawEntities() const;
         void drawHumans() const;
         void drawRails() const;
-        void drawIntersectionPoints() const;
+        void drawSecurityZones() const;
 
         void addRail(std::unique_ptr<Rail> p_rail);
         void addHuman(std::unique_ptr<Human> p_human);

@@ -1,6 +1,7 @@
 #include <Eigen/Dense>
 #include <algorithm>
 #include <cmath>
+
 #include "Application.h"
 
 namespace Collarobotion
@@ -95,7 +96,7 @@ namespace Collarobotion
         ClearBackground(RAYWHITE);
 
         drawRails();
-        drawIntersectionPoints();
+        drawSecurityZones();
         drawHumans();
 
         EndDrawing();
@@ -103,7 +104,7 @@ namespace Collarobotion
 
     void Application::drawHumans() const
     {
-        constexpr auto humanColor{ORANGE};
+        constexpr auto humanColor{BLUE};
         for (auto &rail: m_rails)
             for (auto &human: m_humans)
             {
@@ -126,234 +127,132 @@ namespace Collarobotion
 
     void Application::drawRails() const
     {
-        constexpr auto railColor{BLUE};
+        constexpr auto railColor{BLACK};
         for (auto &rail: m_rails)
         {
-            const Vector2 p1ToScreen{worldToScreen(rail->p1.x, rail->p1.y)};
-            const Vector2 p2ToScreen{worldToScreen(rail->p2.x, rail->p2.y)};
-            DrawLineEx(p1ToScreen, p2ToScreen, 4.0f, DARKBLUE);
-            DrawCircleV(p1ToScreen, static_cast<float>(m_dotRadius), railColor);
-            DrawCircleV(p2ToScreen, static_cast<float>(m_dotRadius), railColor);
-            DrawText("p1", static_cast<int>(p1ToScreen.x) + 10, static_cast<int>(p1ToScreen.y) - 10, 18, railColor);
-            DrawText("p2", static_cast<int>(p2ToScreen.x) + 10, static_cast<int>(p2ToScreen.y) - 10, 18, railColor);
+            const Vector2 p1{worldToScreen(rail->p1.x, rail->p1.y)};
+            const Vector2 p2{worldToScreen(rail->p2.x, rail->p2.y)};
+
+            const float dx = p2.x - p1.x;
+            const float dy = p2.y - p1.y;
+            const float length = std::sqrt(dx * dx + dy * dy);
+            const float angle = std::atan2(dy, dx) * (180.0f / PI);
+            constexpr float thickness = 40.0f;
+            const Rectangle rect{p1.x, p1.y, thickness, length};
+            constexpr Vector2 origin{thickness / 2.0f, 0.0f};
+            DrawRectanglePro(rect, origin, angle - 90.0f, GREEN);
+
+            DrawCircleV(p1, static_cast<float>(m_dotRadius), railColor);
+            DrawCircleV(p2, static_cast<float>(m_dotRadius), railColor);
         }
     }
 
-    void Application::drawIntersectionPoints() const
+    void Application::drawSecurityZones() const
     {
         for (auto &rail: m_rails)
-            for (const auto color: {Red, Yellow})
+        {
+            if (!rail || !rail->robot)
+                continue;
+
+            for (const auto color: {Yellow, Red})
             {
-                for (auto intersectionPoints = getAllIntersectionPoints(rail, color);
-                     const auto &interval: merge2dIntervals(intersectionPoints))
-                    for (const auto &[x, y]: interval)
-                    {
-                        const Vector2 pointToScreen{worldToScreen(x, y)};
-                        DrawCircleV(pointToScreen, static_cast<float>(m_dotRadius), drawColor);
-                    }
+                std::vector<std::pair<float, float> > intervals;
+                for (const auto &human: m_humans)
+                    if (const auto interval = getCircleSegmentInterval(rail, human, color, true))
+                        intervals.push_back(*interval);
+                for (const auto &[tLo, tHi]: merge1dIntervals(std::move(intervals)))
+                {
+                    const auto [p1x, p1y] = worldToScreen(rail->p1.x + (rail->p2.x - rail->p1.x) * tLo,
+                                                          rail->p1.y + (rail->p2.y - rail->p1.y) * tLo);
+                    const auto [p2x, p2y] = worldToScreen(rail->p1.x + (rail->p2.x - rail->p1.x) * tHi,
+                                                          rail->p1.y + (rail->p2.y - rail->p1.y) * tHi);
+                    const float dx = p2x - p1x;
+                    const float dy = p2y - p1y;
+                    const float length = std::sqrt(dx * dx + dy * dy);
+
+                    if (length < 1e-4f)
+                        continue;
+
+                    const float angle = std::atan2(dy, dx) * (180.0f / PI);
+                    constexpr float thickness = 40.0f;
+                    const Rectangle rect{p1x, p1y, thickness, length};
+                    constexpr Vector2 origin{thickness / 2.0f, 0.0f};
+                    DrawRectanglePro(rect, origin, angle - 90.0f, color == Red ? RED : YELLOW);
+                }
             }
+        }
     }
 
-    std::vector<Vector2> Application::getCircleSegmentIntersectionPoints(
+    std::optional<std::pair<float, float> > Application::getCircleSegmentInterval(
         const std::unique_ptr<Rail> &p_rail,
         const std::unique_ptr<Human> &p_human,
         const ZoneColor p_color,
-        const bool p_inclurePortee
-    ) const
+        const bool p_inclurePortee)
+    const
     {
         std::vector<Vector2> result;
 
-        const Point c{p_human->pos.x, p_human->pos.y};
-        const Point p1{p_rail->p1.x, p_rail->p1.y};
-        const Point p2{p_rail->p2.x, p_rail->p2.y};
+        const auto &[cx, cy]{p_human->pos};
+        const auto &[p1x, p1y]{p_rail->p1};
+        const auto &[p2x, p2y]{p_rail->p2};
+
         const float r{
             p_human->speed * p_rail->robot->tempsArret * (p_color == Red ? 1 : m_facteurMultiplicatif) // distance
             +
             p_rail->robot->portee * static_cast<float>(p_inclurePortee) // portee du robot
         };
 
-        const float Dx{p2.x - p1.x};
-        const float Dy{p2.y - p1.y};
-        const float Fx{p1.x - c.x};
-        const float Fy{p1.y - c.y};
+        const float Dx{p2x - p1x};
+        const float Dy{p2y - p1y};
+        const float Fx{p1x - cx};
+        const float Fy{p1y - cy};
 
         const float A{Dx * Dx + Dy * Dy};
+
+        if (A < 1e-9f) return std::nullopt;
+
         const float B{2 * (Fx * Dx + Fy * Dy)};
         const float C{Fx * Fx + Fy * Fy - r * r};
 
         const float discriminant{B * B - 4 * A * C};
 
-        if (discriminant < 0) return result;
+        if (discriminant < 0) return std::nullopt;
 
         const float sq{std::sqrt(discriminant)};
-        float t1{(-B + sq) / (2 * A)};
-        float t2{(-B - sq) / (2 * A)};
 
-        t1 = std::clamp(t1, 0.0f, 1.0f);
-        t2 = std::clamp(t2, 0.0f, 1.0f);
+        const float tLo{(-B - sq) / (2 * A)};
+        const float tHi{(-B + sq) / (2 * A)};
 
-        for (const float t: {t1, t2})
-        {
-            float x{Dx * t + p1.x};
-            float y{Dy * t + p1.y};
-            result.emplace_back(x, y);
-        }
+        if (0.f > tHi || tLo > 1.f) return std::nullopt;
 
-        return result;
+        return std::pair{std::max(tLo, 0.f), std::min(tHi, 1.f)};
     }
 
-    std::vector<std::vector<Vector2> > Application::getAllIntersectionPoints(
-        const std::unique_ptr<Rail> &p_rail,
-        const ZoneColor p_color
-    ) const
+    // Use std::pair<float, float> instead of std::vector<float> to guarantee 2 bounds
+    std::vector<std::pair<float, float> > Application::merge1dIntervals(
+        std::vector<std::pair<float, float> > p_intervals)
     {
-        std::vector<std::vector<Vector2> > result;
-
-        for (const auto &human: m_humans)
-            result.push_back(getCircleSegmentIntersectionPoints(p_rail, human, p_color, false));
-
-        return result;
-    }
-
-    // todo : argument could be a reference so I don't need to create a copy for the return.
-    std::vector<std::vector<float> > Application::merge1dIntervals(std::vector<std::vector<float> > p_intervals)
-    {
-        std::erase_if(p_intervals, [](const auto &interval) { return interval.size() < 2; });
-
         if (p_intervals.empty()) return {};
 
-        std::ranges::sort(p_intervals);
-
-        std::vector<std::vector<float> > result;
-        result.push_back(p_intervals.front());
-
-        for (std::size_t i = 1; i < p_intervals.size(); ++i)
+        // Sort intervals by starting boundary (tLo)
+        std::ranges::sort(p_intervals, [](const auto &a, const auto &b)
         {
-            auto &last = result.back();
+            return a.first < b.first;
+        });
 
-            if (const auto &current = p_intervals[i]; current.front() <= last.back()) // overlaps or touches
-                last.back() = std::max(last.back(), current.back());
+        std::vector<std::pair<float, float> > merged;
+        merged.push_back(p_intervals.front());
+
+        for (size_t i = 1; i < p_intervals.size(); ++i)
+        {
+            auto &[fst, snd] = merged.back();
+
+            if (const auto &current = p_intervals[i]; current.first <= snd) // Overlaps or touches
+                snd = std::max(snd, current.second);
             else
-                result.push_back(current); // is a separate interval
+                merged.push_back(current);
         }
 
-        return result;
-    }
-
-    std::vector<std::vector<Vector2> > Application::merge2dIntervals(
-        std::vector<std::vector<Vector2> > &p_intervals)
-    {
-        auto lexLess = [](const Vector2 &a, const Vector2 &b)
-        {
-            return a.x < b.x || (a.x == b.x && a.y < b.y);
-        };
-
-        // Normalize so start <= end
-        for (auto &interval: p_intervals)
-            if (lexLess(interval.back(), interval.front()))
-                std::swap(interval.front(), interval.back());
-
-
-        const auto [x, y] = p_intervals.front().front();
-        const float theta = std::atan2(p_intervals.front().back().y - y,
-                                       p_intervals.front().back().x - x);
-        const Eigen::Matrix2d rot{
-            {std::cos(theta), std::sin(theta)},
-            {-std::sin(theta), std::cos(theta)}
-        };
-
-        for (auto &interval: p_intervals)
-        {
-            interval.front().x -= x;
-            interval.front().y -= y;
-            interval.back().x -= x;
-            interval.back().y -= y;
-        }
-
-        std::vector<std::vector<Eigen::Vector2d> > eigenIntervals;
-        eigenIntervals.reserve(p_intervals.size());
-
-        std::ranges::transform(
-            p_intervals,
-            std::back_inserter(eigenIntervals),
-            [](const std::vector<Vector2> &interval)
-            {
-                return std::vector{
-                    Eigen::Vector2d(interval.front().x, interval.front().y),
-                    Eigen::Vector2d(interval.back().x, interval.back().y)
-                };
-            }
-        );
-
-        for (auto &interval: eigenIntervals)
-        {
-            interval.front() = rot * interval.front();
-            interval.back() = rot * interval.back();
-        }
-
-        std::vector<std::vector<float> > intervals_1d;
-        intervals_1d.reserve(eigenIntervals.size());
-
-        std::ranges::transform(
-            eigenIntervals,
-            std::back_inserter(intervals_1d),
-            [](const std::vector<Eigen::Vector2d> &eigenInterval)
-            {
-                return std::vector{
-                    static_cast<float>(eigenInterval.front().x()),
-                    static_cast<float>(eigenInterval.back().x())
-                };
-            }
-        );
-
-        intervals_1d = merge1dIntervals(intervals_1d);
-
-        eigenIntervals.clear();
-        std::ranges::transform(
-            intervals_1d,
-            std::back_inserter(eigenIntervals),
-            [](const std::vector<float> &interval_1d)
-            {
-                return std::vector{
-                    Eigen::Vector2d(interval_1d.front(), 0.0),
-                    Eigen::Vector2d(interval_1d.back(), 0.0)
-                };
-            }
-        );
-
-        for (auto &interval: eigenIntervals)
-        {
-            interval.front() = rot.transpose() * interval.front();
-            interval.back() = rot.transpose() * interval.back();
-        }
-
-        p_intervals.clear();
-        std::ranges::transform(
-            eigenIntervals,
-            std::back_inserter(p_intervals),
-            [](const std::vector<Eigen::Vector2d> &eigenInterval)
-            {
-                return std::vector{
-                    Vector2{
-                        static_cast<float>(eigenInterval.front().x()),
-                        static_cast<float>(eigenInterval.front().y())
-                    },
-                    Vector2{
-                        static_cast<float>(eigenInterval.back().x()),
-                        static_cast<float>(eigenInterval.back().y())
-                    }
-                };
-            }
-        );
-
-        for (auto &interval: p_intervals)
-        {
-            interval.front().x += x;
-            interval.front().y += y;
-            interval.back().x += x;
-            interval.back().y += y;
-        }
-
-        return p_intervals;
+        return merged;
     }
 }
