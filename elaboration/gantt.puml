@@ -1,12 +1,79 @@
 @startgantt
-'https://plantuml.com/gantt-diagram
+language fr
+Project starts 2026-09-20
+printscale daily
 
-[Prototype design] lasts 13 days and is colored in Lavender/LightBlue
-[Test prototype] lasts 9 days and is colored in Coral/Green and starts 3 days after [Prototype design]'s end
-[Write tests] lasts 5 days and ends at [Prototype design]'s end
-[Hire tests writers] lasts 6 days and ends at [Write tests]'s start
-[Init and write tests report] is colored in Coral/Green
-[Init and write tests report] starts 1 day before [Test prototype]'s start and ends at [Test prototype]'s end
+<style>
+ganttDiagram {
+  task {
+    BackGroundColor Gray
+    LineColor DimGray
+  }
+  milestone {
+    BackGroundColor Red
+    LineColor DarkRed
+  }
+}
+</style>
 
+' Iteration bands (odd iterations shaded as column delimiters)
+2026-09-20 to 2026-10-03 are colored in AliceBlue
+2026-10-18 to 2026-10-31 are colored in AliceBlue
+2026-11-22 to 2026-12-05 are colored in AliceBlue
+today is colored in Yellow
+saturday are colored in LightGray
+sunday are colored in LightGray
+
+' Iterations
+[Itération 1] starts 2026-09-20 and ends 2026-10-03
+[Itération 2] starts 2026-10-04 and ends 2026-10-17
+[Itération 3] starts 2026-10-18 and ends 2026-10-31
+[Itération 4] starts 2026-11-01 and ends 2026-11-21
+[Itération 5] starts 2026-11-22 and ends 2026-12-05
+[Itération 6] starts 2026-12-06 and ends 2026-12-19
+[Itération 1] is colored in LightSkyBlue/SteelBlue
+[Itération 2] is colored in LightSkyBlue/SteelBlue
+[Itération 3] is colored in LightSkyBlue/SteelBlue
+[Itération 4] is colored in LightSkyBlue/SteelBlue
+[Itération 5] is colored in LightSkyBlue/SteelBlue
+[Itération 6] is colored in LightSkyBlue/SteelBlue
+
+
+-- Cas d'utilisation --
+[Livrable 1] happens on 2026-09-22
+
+[Ajouter un humain] starts 2026-10-11 and ends 2026-10-17
+[Ajouter un robot sur rail] starts 2026-10-11 and ends 2026-10-17
+[Créer pièce rectangulaire] starts 2026-10-11 and ends 2026-10-17
+[Livrable 2] happens on 2026-10-13
+
+[Créer pièce irrégulière] starts 2026-10-11 and ends 2026-10-24
+[Ajouter zone de travail] starts 2026-10-25 and ends 2026-10-31
+[Quitter] starts 2026-10-18 and ends 2026-10-24
+[Créer un projet] starts 2026-10-18 and ends 2026-10-24
+[Sauvegarder un fichier] starts 2026-10-25 and ends 2026-10-31
+[Charger un fichier] starts 2026-10-25 and ends 2026-10-31
+[Livrable 3] happens on 2026-11-03
+
+[Supprimer humain] starts 2026-11-01 and ends 2026-11-07
+[Supprimer robot sur rail] starts 2026-11-01 and ends 2026-11-07
+[Supprimer pièce] starts 2026-11-01 and ends 2026-11-14
+[Supprimer zone de travail] starts 2026-11-01 and ends 2026-11-07
+[Undo] starts 2026-11-08 and ends 2026-11-14
+[Redo] starts 2026-11-08 and ends 2026-11-14
+[Éditer humain] starts 2026-11-15 and ends 2026-11-21
+[Éditer robot sur rail] starts 2026-11-15 and ends 2026-11-21
+[Livrable 4] happens on 2026-11-24
+
+[Éditer pièce rectangulaire] starts 2026-11-15 and ends 2026-11-28
+[Éditer pièce irrégulière] starts 2026-11-22 and ends 2026-12-05
+[Éditer zone de travail] starts 2026-11-15 and ends 2026-11-21
+[Passer de système métrique à système impériale] starts 2026-11-29 and ends 2026-12-05
+[Modifier facteur multiplicatif] starts 2026-11-29 and ends 2026-12-05
+
+[Exporter un fichier] starts 2026-12-06 and ends 2026-12-12
+[Zoom/dezoom] starts 2026-12-13 and ends 2026-12-19
+[Livrable 5 - code + démo] happens on 2026-12-15
+[Livrable 5 - rapport finale] happens on 2026-12-15
 
 @endgantt
