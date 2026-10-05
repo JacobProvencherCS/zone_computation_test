@@ -41,38 +41,37 @@ sunday are colored in LightGray
 
 -- Cas d'utilisation --
 [Livrable 1] happens on 2026-09-22
-
-[Ajouter un humain] starts 2026-10-11 and ends 2026-10-17
-[Ajouter un robot sur rail] starts 2026-10-11 and ends 2026-10-17
-[Créer pièce rectangulaire] starts 2026-10-11 and ends 2026-10-17
 [Livrable 2] happens on 2026-10-13
 
-[Créer pièce irrégulière] starts 2026-10-11 and ends 2026-10-24
-[Ajouter zone de travail] starts 2026-10-25 and ends 2026-10-31
-[Quitter] starts 2026-10-18 and ends 2026-10-24
-[Créer un projet] starts 2026-10-18 and ends 2026-10-24
-[Sauvegarder un fichier] starts 2026-10-25 and ends 2026-10-31
-[Charger un fichier] starts 2026-10-25 and ends 2026-10-31
+[Créer pièce rectangulaire] starts 2026-10-18 and ends 2026-10-24
+[Créer pièce irrégulière] starts 2026-10-18 and ends 2026-10-24
+[Ajouter un humain] starts 2026-10-18 and ends 2026-10-24
+[Ajouter un robot sur rail] starts 2026-10-18 and ends 2026-10-24
+[Ajouter zone de travail] starts 2026-10-18 and ends 2026-10-24
+[Supprimer humain] starts 2026-10-25 and ends 2026-10-31
+[Supprimer robot sur rail] starts 2026-10-25 and ends 2026-10-31
+[Supprimer pièce] starts 2026-10-25 and ends 2026-10-31
+[Supprimer zone de travail] starts 2026-10-25 and ends 2026-10-31
+[Zoom/dezoom] starts 2026-10-25 and ends 2026-10-31
 [Livrable 3] happens on 2026-11-03
 
-[Supprimer humain] starts 2026-11-01 and ends 2026-11-07
-[Supprimer robot sur rail] starts 2026-11-01 and ends 2026-11-07
-[Supprimer pièce] starts 2026-11-01 and ends 2026-11-14
-[Supprimer zone de travail] starts 2026-11-01 and ends 2026-11-07
-[Undo] starts 2026-11-08 and ends 2026-11-14
-[Redo] starts 2026-11-08 and ends 2026-11-14
-[Éditer humain] starts 2026-11-15 and ends 2026-11-21
-[Éditer robot sur rail] starts 2026-11-15 and ends 2026-11-21
+[Éditer humain] starts 2026-11-06 and ends 2026-11-13
+[Éditer robot sur rail] starts 2026-11-06 and ends 2026-11-13
+[Éditer pièce rectangulaire] starts 2026-11-06 and ends 2026-11-13
+[Éditer zone de travail] starts 2026-11-06 and ends 2026-11-13
+[Éditer pièce irrégulière] starts 2026-11-06 and ends 2026-11-13
+[Modifier facteur multiplicatif] starts 2026-11-11 and ends 2026-11-15
+[Undo] starts 2026-11-13 and ends 2026-11-20
+[Redo] starts 2026-11-13 and ends 2026-11-20
 [Livrable 4] happens on 2026-11-24
 
-[Éditer pièce rectangulaire] starts 2026-11-15 and ends 2026-11-28
-[Éditer pièce irrégulière] starts 2026-11-22 and ends 2026-12-05
-[Éditer zone de travail] starts 2026-11-15 and ends 2026-11-21
-[Passer de système métrique à système impériale] starts 2026-11-29 and ends 2026-12-05
-[Modifier facteur multiplicatif] starts 2026-11-29 and ends 2026-12-05
+[Passer de système métriqee à système impériale] starts 2026-11-27 and ends 2026-12-01
+[Créer un projet] starts 2026-11-27 and ends 2026-12-05
+[Exporter un fichier] starts 2026-12-02 and ends 2026-12-06
+[Quitter] starts 2026-12-05 and ends 2026-12-11
+[Sauvegarder un fichier] starts 2026-12-05 and ends 2026-12-11
+[Charger un fichier] starts 2026-12-05 and ends 2026-12-11
 
-[Exporter un fichier] starts 2026-12-06 and ends 2026-12-12
-[Zoom/dezoom] starts 2026-12-13 and ends 2026-12-19
 [Livrable 5 - code + démo] happens on 2026-12-15
 [Livrable 5 - rapport finale] happens on 2026-12-15
 
