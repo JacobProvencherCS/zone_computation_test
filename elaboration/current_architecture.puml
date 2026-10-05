@@ -1,0 +1,65 @@
+@startuml
+
+
+class Application {
+
++ Application()
++ getCircleSegmentInterval()
++ merge1dIntervals()
++ worldToScreen()
++ screenToWorld()
++ getObjectPoints()
++ upateMovedPoints()
++ drawEntities()
++ drawHumans()
++ drawRails()
++ drawSecurityZones()
++ addRail()
++ addHuman()
++ showResults()
++ operator()()
+
+- scale = 80.0f
+- screenHeight
+- screenWidth
+- offsetX
+- offsetY
+- grabRadius
+- dotRadius
+- facteurMultiplicatif
+- rails : List<Rail>
+- humans : List<Human>
+- draggedPoint : Point
+
+}
+
+struct Human {
+pos : Point
+speed : float
+}
+
+struct Point {
+pos : Point
+speed : float
+}
+
+struct Rail {
+p1 : Point
+p2 : Point
+robot : Robot
+}
+
+struct Robot {
+portee : float
+tempsArret : float
+}
+
+enum ZoneColor {
+Red
+Yellow
+Green
+}
+
+
+
+@enduml

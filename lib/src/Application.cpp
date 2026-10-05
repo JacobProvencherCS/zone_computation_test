@@ -26,7 +26,6 @@ namespace Collarobotion
         while (!WindowShouldClose())
         {
             const Vector2 mouse{GetMousePosition()};
-            // std::vector points{};
             updateMovedPoints(mouse, getObjectPoints());
             drawEntities();
         }
@@ -105,24 +104,16 @@ namespace Collarobotion
     void Application::drawHumans() const
     {
         constexpr auto humanColor{BLUE};
-        for (auto &rail: m_rails)
-            for (auto &human: m_humans)
-            {
-                const float rTotal = human->speed * rail->robot->tempsArret + rail->robot->portee;
-                const float rHuman = human->speed * rail->robot->tempsArret;
-                const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
-                DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), humanColor);
-                DrawText("human",
-                         static_cast<int>(humansPosToScreen.x) + 10,
-                         static_cast<int>(humansPosToScreen.y) - 10,
-                         18,
-                         humanColor);
-
-                DrawCircleLines(static_cast<int>(humansPosToScreen.x),
-                                static_cast<int>(humansPosToScreen.y),
-                                rHuman * m_scale,
-                                RED);
-            }
+        for (auto &human: m_humans)
+        {
+            const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
+            DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), humanColor);
+            DrawText("human",
+                     static_cast<int>(humansPosToScreen.x) + 10,
+                     static_cast<int>(humansPosToScreen.y) - 10,
+                     18,
+                     humanColor);
+        }
     }
 
     void Application::drawRails() const
@@ -228,7 +219,6 @@ namespace Collarobotion
         return std::pair{std::max(tLo, 0.f), std::min(tHi, 1.f)};
     }
 
-    // Use std::pair<float, float> instead of std::vector<float> to guarantee 2 bounds
     std::vector<std::pair<float, float> > Application::merge1dIntervals(
         std::vector<std::pair<float, float> > p_intervals)
     {

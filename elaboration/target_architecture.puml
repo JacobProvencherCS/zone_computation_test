@@ -1,0 +1,166 @@
+@startuml
+
+' Global orientation change
+'left to right direction
+
+' Interfaces & Enums
+enum Couleur {
+  ROUGE
+  JAUNE
+  VERT
+}
+
+interface ICommand {
+  + execute(): void
+  + undo(): void
+}
+
+interface IEntityVisitor {
+  + visit(human: Human): void
+  + visit(robotSurRail: RobotSurRail): void
+  + visit(zoneDeTravail: ZoneDeTravail): void
+  + visit(piece: Piece): void
+}
+
+interface IEntityReadOnly {
+  + getPosition(): Point
+  + accept(visitor: IEntityVisitor): void
+}
+
+' Point Helper Class
+class Point {
+  - x: double
+  - y: double
+  + getX(): double
+  + getY(): double
+  + setX(): void
+  + setY(): void
+}
+
+' Command / Undo-Redo
+class UndoRedoManager {
+  - undoStack: List<ICommand>
+  - redoStack: List<ICommand>
+  + executeCommand(): void
+  + undo(): void
+  + redo(): void
+}
+
+class EditPropertyCommand<T> {
+  - getter: Function<T()>
+  - setter: Function<void(T)>
+  - oldValue: T
+  - newValue: T
+  + execute(): void
+  + undo(): void
+}
+
+' Controller & UI
+class Controller {
+  - entities: List<Entity>
+  + operator()()
+  + showResults()
+  + getEntities(): List<IEntityReadOnly>
+  + addEntity(): void
+  + deleteEntity(): void
+  + updateMovedPoints(): void
+}
+
+class MainWindow {
+}
+
+class Afficheur {
+  - drawer: IEntityDrawerVisitor
+  + operator()()
+  + drawEntities(): void
+  + drawSecurityZones(): void
+}
+
+' Visitors
+class EntityDrawerVisitor {
+  + visit(human: Human): void
+  + visit(robotSurRail: RobotSurRail): void
+  + visit(zoneDeTravail: ZoneDeTravail): void
+  + visit(piece: Piece): void
+}
+
+' Domain Entities
+abstract class Entity {
+  - position: Point
+  + getPosition(): Point
+  + setPosition(): void
+}
+
+class ZoneDeTravail {
+  - largeur: double
+  - longueur: double
+  + accept(visitor: IEntityVisitor): void
+}
+
+class RobotSurRail {
+  - portee: double
+  - tempsArret: double
+  - longueur: double
+  - orientation: double
+  - zonesDeSecurite: List<ZoneDeSecurite>
+  + accept(visitor: IEntityVisitor): void
+}
+
+class Human {
+  - vitesse: double
+  + accept(visitor: IEntityVisitor): void
+}
+
+abstract class Piece {
+}
+
+class Rectangulaire {
+  - largeur: double
+  - longueur: double
+  + accept(visitor: IEntityVisitor): void
+}
+
+class Irregulière {
+  - coins: List<Point>
+  + accept(visitor: IEntityVisitor): void
+}
+
+class ZoneDeSecurite {
+  - interval: pair<double, double>
+  - couleur: Couleur
+}
+
+' Relationships & Realizations
+
+' Realizations
+ICommand <|.. EditPropertyCommand
+IEntityVisitor <|.. EntityDrawerVisitor
+IEntityReadOnly <|.. Entity
+
+' Inheritances
+Entity <|-- ZoneDeTravail
+Entity <|-- RobotSurRail
+Entity <|-- Human
+Entity <|-- Piece
+Piece <|-- Rectangulaire
+Piece <|-- Irregulière
+
+' Associations / Dependencies / Compositions
+UndoRedoManager "1" o-- "*" ICommand : contains
+EditPropertyCommand ..> Controller : modifies
+
+MainWindow --> Controller
+Controller --> Afficheur
+Afficheur --> EntityDrawerVisitor
+
+Controller "1" *-- "*" Entity : owns
+Entity "1" *-- "1" Point : position
+
+RobotSurRail "1" *-- "*" ZoneDeSecurite : zonesDeSecurite
+ZoneDeSecurite "1" --> "1" Couleur : couleur
+Irregulière "1" *-- "*" Point : coins
+
+IEntityReadOnly ..> IEntityVisitor : accepts
+
+
+@enduml
