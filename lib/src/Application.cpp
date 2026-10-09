@@ -16,6 +16,11 @@ namespace Collarobotion
         SetTargetFPS(60);
     }
 
+    Application::~Application()
+    {
+        CloseWindow();
+    }
+
     void Application::operator()()
     {
         showResults();
@@ -26,10 +31,19 @@ namespace Collarobotion
         while (!WindowShouldClose())
         {
             const Vector2 mouse{GetMousePosition()};
-            updateMovedPoints(mouse, getObjectPoints());
+            updateMovedEntities(mouse, getEntities());
             drawEntities();
         }
-        CloseWindow();
+    }
+
+    Vector2 Application::worldToScreen(const Point &p_point) const
+    {
+        return {m_offsetX + p_point.getX() * m_scale, m_offsetY - p_point.getY() * m_scale};
+    }
+
+    Vector2 Application::screenToWorld(const Point &p_point) const
+    {
+        return {(p_point.getX() - m_offsetX) / m_scale, (m_offsetY - p_point.getY()) / m_scale};
     }
 
     Vector2 Application::worldToScreen(const float wx, const float wy) const
@@ -42,23 +56,24 @@ namespace Collarobotion
         return {(sx - m_offsetX) / m_scale, (m_offsetY - sy) / m_scale};
     }
 
-    std::vector<Point *> Application::getObjectPoints() const
+    std::vector<Entity *> Application::getEntities() const
     {
-        std::vector<Point *> points{};
+        std::vector<Entity *> points{};
 
         for (auto &rail: m_rails)
         {
-            points.push_back(&rail->p1);
-            points.push_back(&rail->p2);
+            points.push_back(rail.get());
         }
 
         for (auto &human: m_humans)
-            points.push_back(&human->pos);
+        {
+            points.push_back(human.get());
+        }
 
         return points;
     }
 
-    void Application::addRail(std::unique_ptr<Rail> p_rail)
+    void Application::addRail(std::unique_ptr<RobotSurRail> p_rail)
     {
         m_rails.push_back(std::move(p_rail));
     }
@@ -68,24 +83,26 @@ namespace Collarobotion
         m_humans.push_back(std::move(p_human));
     }
 
-    void Application::updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points)
+    void Application::updateMovedEntities(const Vector2 &p_mouse, const std::vector<Entity *> &p_entities)
     {
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-            for (Point *p: p_points)
-                if (CheckCollisionPointCircle(p_mouse, worldToScreen(p->x, p->y), m_grabRadius))
+            for (Entity *entity: p_entities)
+                if (CheckCollisionPointCircle(p_mouse,
+                                              worldToScreen(entity->getPosition()),
+                                              m_grabRadius))
                 {
-                    m_draggedPoint = p;
+                    m_draggedEntity = entity;
                     break;
                 }
 
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-            m_draggedPoint = nullptr;
+            m_draggedEntity = nullptr;
 
-        if (m_draggedPoint != nullptr && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        if (m_draggedEntity != nullptr && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
         {
             const auto [x, y] = screenToWorld(p_mouse.x, p_mouse.y);
-            m_draggedPoint->x = x;
-            m_draggedPoint->y = y;
+            m_draggedEntity->setX(x);
+            m_draggedEntity->setY(y);
         }
     }
 
@@ -106,7 +123,7 @@ namespace Collarobotion
         constexpr auto humanColor{BLUE};
         for (auto &human: m_humans)
         {
-            const Vector2 humansPosToScreen{worldToScreen(human->pos.x, human->pos.y)};
+            const Vector2 humansPosToScreen{worldToScreen(human->getPosition().getX(), human->getPosition().getY())};
             DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), humanColor);
             DrawText("human",
                      static_cast<int>(humansPosToScreen.x) + 10,
@@ -118,11 +135,12 @@ namespace Collarobotion
 
     void Application::drawRails() const
     {
-        constexpr auto railColor{BLACK};
+        constexpr auto railPointColor{BLACK};
         for (auto &rail: m_rails)
         {
-            const Vector2 p1{worldToScreen(rail->p1.x, rail->p1.y)};
-            const Vector2 p2{worldToScreen(rail->p2.x, rail->p2.y)};
+            const auto &[fst, snd] = rail->getExtremityPositions();
+            const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
+            const Vector2 p2{worldToScreen(snd.getX(), snd.getY())};
 
             const float dx = p2.x - p1.x;
             const float dy = p2.y - p1.y;
@@ -133,8 +151,8 @@ namespace Collarobotion
             constexpr Vector2 origin{thickness / 2.0f, 0.0f};
             DrawRectanglePro(rect, origin, angle - 90.0f, GREEN);
 
-            DrawCircleV(p1, static_cast<float>(m_dotRadius), railColor);
-            DrawCircleV(p2, static_cast<float>(m_dotRadius), railColor);
+            DrawCircleV(p1, static_cast<float>(m_dotRadius), railPointColor);
+            DrawCircleV(p2, static_cast<float>(m_dotRadius), railPointColor);
         }
     }
 
@@ -142,10 +160,10 @@ namespace Collarobotion
     {
         for (auto &rail: m_rails)
         {
-            if (!rail || !rail->robot)
+            if (!rail)
                 continue;
 
-            for (const auto color: {Yellow, Red})
+            for (const auto color: {Yellow, Red}) // the color order is important : paint yellows, then reds !
             {
                 std::vector<std::pair<float, float> > intervals;
                 for (const auto &human: m_humans)
@@ -153,10 +171,11 @@ namespace Collarobotion
                         intervals.push_back(*interval);
                 for (const auto &[tLo, tHi]: merge1dIntervals(std::move(intervals)))
                 {
-                    const auto [p1x, p1y] = worldToScreen(rail->p1.x + (rail->p2.x - rail->p1.x) * tLo,
-                                                          rail->p1.y + (rail->p2.y - rail->p1.y) * tLo);
-                    const auto [p2x, p2y] = worldToScreen(rail->p1.x + (rail->p2.x - rail->p1.x) * tHi,
-                                                          rail->p1.y + (rail->p2.y - rail->p1.y) * tHi);
+                    const auto &[fst, snd] = rail->getExtremityPositions();
+                    const auto [p1x, p1y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tLo),
+                                                          std::lerp(fst.getY(), snd.getY(), tLo));
+                    const auto [p2x, p2y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tHi),
+                                                          std::lerp(fst.getY(), snd.getY(), tHi));
                     const float dx = p2x - p1x;
                     const float dy = p2y - p1y;
                     const float length = std::sqrt(dx * dx + dy * dy);
@@ -171,32 +190,31 @@ namespace Collarobotion
                     DrawRectanglePro(rect, origin, angle - 90.0f, color == Red ? RED : YELLOW);
                 }
             }
+            const auto &point = worldToScreen(rail->getPosition());
+            DrawCircleV(point, static_cast<float>(m_dotRadius), BLACK);
         }
     }
 
     std::optional<std::pair<float, float> > Application::getCircleSegmentInterval(
-        const std::unique_ptr<Rail> &p_rail,
+        const std::unique_ptr<RobotSurRail> &p_rail,
         const std::unique_ptr<Human> &p_human,
         const ZoneColor p_color,
         const bool p_inclurePortee)
     const
     {
-        std::vector<Vector2> result;
-
-        const auto &[cx, cy]{p_human->pos};
-        const auto &[p1x, p1y]{p_rail->p1};
-        const auto &[p2x, p2y]{p_rail->p2};
+        const Point &c = p_human->getPosition();
+        const auto &[p1, p2] = p_rail->getExtremityPositions();
 
         const float r{
-            p_human->speed * p_rail->robot->tempsArret * (p_color == Red ? 1 : m_facteurMultiplicatif) // distance
+            p_human->getSpeed() * p_rail->getTempsArret() * (p_color == Red ? 1 : m_facteurMultiplicatif) // distance
             +
-            p_rail->robot->portee * static_cast<float>(p_inclurePortee) // portee du robot
+            p_rail->getPortee() * static_cast<float>(p_inclurePortee) // portee du robot
         };
 
-        const float Dx{p2x - p1x};
-        const float Dy{p2y - p1y};
-        const float Fx{p1x - cx};
-        const float Fy{p1y - cy};
+        const float Dx{p2.getX() - p1.getX()};
+        const float Dy{p2.getY() - p1.getY()};
+        const float Fx{p1.getX() - c.getX()};
+        const float Fy{p1.getY() - c.getY()};
 
         const float A{Dx * Dx + Dy * Dy};
 
@@ -225,10 +243,7 @@ namespace Collarobotion
         if (p_intervals.empty()) return {};
 
         // Sort intervals by starting boundary (tLo)
-        std::ranges::sort(p_intervals, [](const auto &a, const auto &b)
-        {
-            return a.first < b.first;
-        });
+        std::ranges::sort(p_intervals, [](const auto &a, const auto &b) { return a.first < b.first; });
 
         std::vector<std::pair<float, float> > merged;
         merged.push_back(p_intervals.front());

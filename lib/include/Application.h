@@ -4,7 +4,7 @@
 #include <raylib.h>
 #include <vector>
 #include <optional>
-#include "Rail.h"
+#include "RobotSurRail.h"
 #include "Human.h"
 
 namespace Collarobotion
@@ -15,10 +15,10 @@ namespace Collarobotion
     {
     public:
         Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
-        ~Application() = default;
+        ~Application();
 
         [[nodiscard]] std::optional<std::pair<float, float> > getCircleSegmentInterval(
-            const std::unique_ptr<Rail> &p_rail,
+            const std::unique_ptr<RobotSurRail> &p_rail,
             const std::unique_ptr<Human> &p_human,
             ZoneColor p_color,
             bool p_inclurePortee
@@ -27,18 +27,21 @@ namespace Collarobotion
         static std::vector<std::pair<float, float> >
         merge1dIntervals(std::vector<std::pair<float, float> > p_intervals);
 
+        [[nodiscard]] Vector2 worldToScreen(const Point &p_point) const;
+        [[nodiscard]] Vector2 screenToWorld(const Point &p_point) const;
+
         [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
         [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
 
-        [[nodiscard]] std::vector<Point *> getObjectPoints() const;
-        void updateMovedPoints(const Vector2 &p_mouse, const std::vector<Point *> &p_points);
+        [[nodiscard]] std::vector<Entity *> getEntities() const;
+        void updateMovedEntities(const Vector2 &p_mouse, const std::vector<Entity *> &p_entities);
 
         void drawEntities() const;
         void drawHumans() const;
         void drawRails() const;
         void drawSecurityZones() const;
 
-        void addRail(std::unique_ptr<Rail> p_rail);
+        void addRail(std::unique_ptr<RobotSurRail> p_rail);
         void addHuman(std::unique_ptr<Human> p_human);
 
         void showResults();
@@ -54,9 +57,9 @@ namespace Collarobotion
         int m_dotRadius{6};
 
         float m_facteurMultiplicatif;
-        std::vector<std::unique_ptr<Rail> > m_rails;
+        std::vector<std::unique_ptr<RobotSurRail> > m_rails;
         std::vector<std::unique_ptr<Human> > m_humans;
-        Point *m_draggedPoint{nullptr};
+        Entity *m_draggedEntity{nullptr};
     };
 }
 
