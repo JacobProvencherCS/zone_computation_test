@@ -1,65 +1,112 @@
 @startuml
+skinparam classAttributeIconSize 0
 
+namespace Collarobotion {
+    enum ZoneColor {
+        Red
+        Yellow
+        Green
+    }
 
-class Application {
+    class Application {
+        - m_scale: float
+        - m_screenWidth: int
+        - m_screenHeight: int
+        - m_offsetX: float
+        - m_offsetY: float
+        - m_grabRadius: float
+        - m_dotRadius: int
+        - m_facteurMultiplicatif: float
 
-    + Application()
-    + getCircleSegmentInterval()
-    + merge1dIntervals()
-    + worldToScreen()
-    + screenToWorld()
-    + getObjectPoints()
-    + upateMovedPoints()
-    + drawEntities()
-    + drawHumans()
-    + drawRails()
-    + drawSecurityZones()
-    + addRail()
-    + addHuman()
-    + showResults()
-    + operator()()
+        - m_rails: std::vector<std::unique_ptr<RobotSurRail>>
+        - m_humans: std::vector<std::unique_ptr<Human>>
+        - m_draggedEntity: Entity*
+        --
+        + Application(int, int, float)
+        + ~Application()
 
-    - scale = 80.0f
-    - screenHeight
-    - screenWidth
-    - offsetX
-    - offsetY
-    - grabRadius
-    - dotRadius
-    - facteurMultiplicatif
-    - rails : List<Rail>
-    - humans : List<Human>
-    - draggedPoint : Point
+        + getCircleSegmentInterval(...) : std::optional<std::pair<float, float>>
+        + merge1dIntervals(std::vector<std::pair<float, float>>) : std::vector<std::pair<float, float>>
 
+        + worldToScreen(Point) : Vector2
+        + screenToWorld(Point) : Vector2
+        + worldToScreen(float, float) : Vector2
+        + screenToWorld(float, float) : Vector2
+
+        + getEntities() : std::vector<Entity*>
+        + updateMovedEntities(Vector2, std::vector<Entity*>) : void
+
+        + drawEntities() : void
+        + drawHumans() : void
+        + drawRails() : void
+        + drawSecurityZones() : void
+
+        + addRail(std::unique_ptr<RobotSurRail>) : void
+        + addHuman(std::unique_ptr<Human>) : void
+
+        + showResults() : void
+        + operator()() : void
+    }
 }
 
-struct Human {
-    pos : Point
-    speed : float
+class Entity {
+    - m_point: Point
+    --
+    + Entity(const Point&)
+    + Entity(float, float)
+
+    + getPosition() : const Point&
+
+    + setPosition(const Point&) : void
+    + setPosition(float, float) : void
+    + setX(float) : void
+    + setY(float) : void
 }
 
-struct Point {
-    x : float
-    y : float
+class Human {
+    - m_speed: float
+    --
+    + Human(float, float, float)
+    + Human(const Point&, float)
+    + getSpeed() : const float&
+    + setSpeed(float) : void
 }
 
-struct Rail {
-    p1 : Point
-    p2 : Point
-    robot : Robot
+class Point {
+    - m_x: float
+    - m_y: float
+    --
+    + Point(float, float)
+    + explicit operator Vector2() : const
+    + getX() : const float&
+    + getY() : const float&
+    + setX(float) : void
+    + setY(float) : void
 }
 
-struct Robot {
-    portee : float
-    tempsArret : float
+class RobotSurRail {
+    - m_longueur: float
+    - m_orientation: float
+    - m_portee: float
+    - m_tempsArret: float
+    --
+    + RobotSurRail(const Point&, float, float, float, float)
+    + getLongueur() : const float&
+    + getOrientation() : const float&
+    + getPortee() : const float&
+    + getTempsArret() : const float&
+    + getExtremityPositions() : std::pair<Point, Point>
+    + setLongueur(float) : void
+    + setOrientation(float) : void
+    + setPortee(float) : void
+    + setTempsArret(float) : void
 }
 
-enum ZoneColor {
-    Red
-    Yellow
-    Green
-}
-
-
+Entity <|-- Human
+Entity <|-- RobotSurRail
+Entity *-- Point : m_point
+Collarobotion.Application o-- RobotSurRail : m_rails
+Collarobotion.Application o-- Human : m_humans
+Collarobotion.Application --> Entity : m_draggedEntity
 
 @enduml

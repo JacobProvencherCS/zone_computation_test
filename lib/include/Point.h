@@ -1,20 +1,25 @@
 #ifndef ZONE_COMPUTATION_TEST_POINT_H
 #define ZONE_COMPUTATION_TEST_POINT_H
-#include "raylib.h"
 
-class Point
+#include <raylib.h>
+
+namespace Collarobotion
 {
-public:
-    Point(float p_x, float p_y);
-    [[nodiscard]] explicit operator Vector2() const;
-    [[nodiscard]] const float &getX() const;
-    [[nodiscard]] const float &getY() const;
-    void setX(float p_x);
-    void setY(float p_y);
+    class Point
+    {
+    public:
+        Point();
+        Point(float p_x, float p_y);
+        [[nodiscard]] explicit operator Vector2() const;
+        [[nodiscard]] const float &getX() const;
+        [[nodiscard]] const float &getY() const;
+        void setX(float p_x);
+        void setY(float p_y);
 
-private:
-    float m_x;
-    float m_y;
-};
+    private:
+        float m_x{};
+        float m_y{};
+    };
+}
 
 #endif //ZONE_COMPUTATION_TEST_POINT_H

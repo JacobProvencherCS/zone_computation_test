@@ -4,6 +4,7 @@
 #include <raylib.h>
 #include <vector>
 #include <optional>
+
 #include "RobotSurRail.h"
 #include "Human.h"
 
@@ -27,38 +28,29 @@ namespace Collarobotion
         static std::vector<std::pair<float, float> >
         merge1dIntervals(std::vector<std::pair<float, float> > p_intervals);
 
-        [[nodiscard]] Vector2 worldToScreen(const Point &p_point) const;
-        [[nodiscard]] Vector2 screenToWorld(const Point &p_point) const;
-
-        [[nodiscard]] Vector2 worldToScreen(float wx, float wy) const;
-        [[nodiscard]] Vector2 screenToWorld(float sx, float sy) const;
-
-        [[nodiscard]] std::vector<Entity *> getEntities() const;
-        void updateMovedEntities(const Vector2 &p_mouse, const std::vector<Entity *> &p_entities);
+        [[nodiscard]] const std::vector<std::unique_ptr<Entity> > &getEntities() const;
+        void updateEntities(const Vector2 &p_mouse);
 
         void drawEntities() const;
-        void drawHumans() const;
-        void drawRails() const;
         void drawSecurityZones() const;
 
-        void addRail(std::unique_ptr<RobotSurRail> p_rail);
-        void addHuman(std::unique_ptr<Human> p_human);
+        void addEntity(std::unique_ptr<Entity> p_entity);
+        void removeEntity(std::unique_ptr<Entity> p_entity);
 
         void showResults();
         void operator()();
 
     private:
         float m_scale{80.f};
-        int m_screenWidth{};
-        int m_screenHeight{};
-        float m_offsetX{static_cast<float>(m_screenWidth) / 2.0f - 150.0f};
-        float m_offsetY{static_cast<float>(m_screenHeight) / 2.0f + 50.0f};
+        int m_screenWidth;
+        int m_screenHeight;
+        float m_offsetX;
+        float m_offsetY;
         float m_grabRadius{12.0f};
         int m_dotRadius{6};
 
         float m_facteurMultiplicatif;
-        std::vector<std::unique_ptr<RobotSurRail> > m_rails;
-        std::vector<std::unique_ptr<Human> > m_humans;
+        std::vector<std::unique_ptr<Entity> > m_entities;
         Entity *m_draggedEntity{nullptr};
     };
 }

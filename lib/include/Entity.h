@@ -4,20 +4,32 @@
 
 #include "Point.h"
 
-class Entity
+namespace Collarobotion
 {
-public:
-    explicit Entity(const Point &p_point);
-    explicit Entity(float x, float y);
-    [[nodiscard]] const Point &getPosition() const;
-    void setPosition(const Point &p_point);
-    void setPosition(float p_x, float p_y);
-    void setX(float p_x);
-    void setY(float p_y);
+    class Entity
+    {
+    public:
+        explicit Entity(const Point &p_point);
+        explicit Entity(float x, float y);
 
-private:
-    Point m_point;
-};
+        [[nodiscard]] const Point &getPosition() const;
+
+        void setPosition(const Point &p_point);
+        void setPosition(float p_x, float p_y);
+        void setX(float p_x);
+        void setY(float p_y);
+
+        virtual void update(const Vector2 &p_mouse) = 0;
+        virtual void draw() const = 0;
+
+    protected:
+        float m_grabRadius{12.0f};
+        int m_dotRadius{6};
+
+    private:
+        Point m_point;
+    };
+}
 
 
 #endif //ZONE_COMPUTATION_TEST_ENTITY_H

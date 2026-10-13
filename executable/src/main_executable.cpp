@@ -1,254 +1,182 @@
 #include "raylib.h"
-#include "raymath.h"
-#include <algorithm>
 #include <cmath>
 #include <vector>
+#include <memory>
 
-struct SecurityNode
-{
-    Vector2 center;
-    float criticalRadius; // Inner Red Circle
-    float bufferRadius;   // Outer Yellow Circle
-    bool isDragging;
+// --- 1. INTERFACE COMMUNE ---
+class InteractableElement {
+public:
+    virtual ~InteractableElement() = default;
+
+    virtual void update() = 0;             // Gère la logique d'interaction et de déplacement
+    virtual void draw() const = 0;         // Gère le rendu visuel
+    virtual bool contains(Vector2 pos) const = 0; // Test de collision (clic)
 };
 
-struct LineEndpoint
-{
-    Vector2 pos;
+// --- 2. POINT ISOLÉ DRAGGABLE ---
+class DraggablePoint : public InteractableElement {
+private:
+    Vector2 position;
     float radius;
-    bool isDragging;
-};
+    bool isDragging = false;
+    Vector2 offset = { 0, 0 };
 
-struct SegmentInterval
-{
-    float t1, t2;
-};
+public:
+    DraggablePoint(Vector2 pos, float r = 10.0f) : position(pos), radius(r) {}
 
-// Check if a line segment overlaps with a circle and return interval [t1, t2] along line segment [0, 1]
-bool GetCircleSegmentIntersection(Vector2 lineStart, Vector2 lineEnd, Vector2 circleCenter, float radius, float &t1,
-                                  float &t2)
-{
-    Vector2 d = Vector2Subtract(lineEnd, lineStart);
-    Vector2 f = Vector2Subtract(lineStart, circleCenter);
-
-    float a = Vector2DotProduct(d, d);
-    if (a < 0.00001f) return false;
-
-    float b = 2.0f * Vector2DotProduct(f, d);
-    float c = Vector2DotProduct(f, f) - radius * radius;
-
-    float discriminant = b * b - 4.0f * a * c;
-    if (discriminant < 0) return false;
-
-    discriminant = sqrtf(discriminant);
-    t1 = (-b - discriminant) / (2.0f * a);
-    t2 = (-b + discriminant) / (2.0f * a);
-
-    if (t2 < 0.0f || t1 > 1.0f) return false;
-
-    t1 = std::clamp(t1, 0.0f, 1.0f);
-    t2 = std::clamp(t2, 0.0f, 1.0f);
-
-    return t1 < t2;
-}
-
-// Normalizes an angle into [0, 360) range
-float NormalizeAngleDeg(float angle)
-{
-    while (angle < 0.0f) angle += 360.0f;
-    while (angle >= 360.0f) angle -= 360.0f;
-    return angle;
-}
-
-// Renders the outer union boundary outline of two circles
-void DrawCircleUnionOutline(Vector2 c1, float r1, Vector2 c2, float r2, Color color, float lineThickness = 2.0f)
-{
-    float d = Vector2Distance(c1, c2);
-
-    if (d >= r1 + r2)
-    {
-        DrawCircleLinesV(c1, r1, color);
-        DrawCircleLinesV(c2, r2, color);
-        return;
+    bool contains(Vector2 pos) const override {
+        return CheckCollisionPointCircle(pos, position, radius);
     }
 
-    if (d <= std::abs(r1 - r2))
-    {
-        if (r1 >= r2) DrawCircleLinesV(c1, r1, color);
-        else DrawCircleLinesV(c2, r2, color);
-        return;
-    }
-
-    float baseAngle = atan2f(c2.y - c1.y, c2.x - c1.x) * RAD2DEG;
-
-    float alpha1 = acosf((r1 * r1 + d * d - r2 * r2) / (2.0f * r1 * d)) * RAD2DEG;
-    float c1_startAngle = NormalizeAngleDeg(baseAngle + alpha1);
-    float c1_endAngle = NormalizeAngleDeg(baseAngle - alpha1 + 360.0f);
-
-    float alpha2 = acosf((r2 * r2 + d * d - r1 * r1) / (2.0f * r2 * d)) * RAD2DEG;
-    float c2_startAngle = NormalizeAngleDeg(baseAngle + 180.0f + alpha2);
-    float c2_endAngle = NormalizeAngleDeg(baseAngle + 180.0f - alpha2 + 360.0f);
-
-    if (c1_startAngle > c1_endAngle) c1_endAngle += 360.0f;
-    if (c2_startAngle > c2_endAngle) c2_endAngle += 360.0f;
-
-    DrawRing(c1, r1 - lineThickness, r1, c1_startAngle, c1_endAngle, 64, color);
-    DrawRing(c2, r2 - lineThickness, r2, c2_startAngle, c2_endAngle, 64, color);
-}
-
-int main()
-{
-    const int screenWidth = 900;
-    const int screenHeight = 700;
-
-    InitWindow(screenWidth, screenHeight, "Raylib - Green Uncovered Line Segments");
-    SetTargetFPS(60);
-
-    LineEndpoint p1 = {{150.0f, 500.0f}, 12.0f, false};
-    LineEndpoint p2 = {{750.0f, 200.0f}, 12.0f, false};
-
-    SecurityNode c1 = {{300.0f, 400.0f}, 45.0f, 85.0f, false};
-    SecurityNode c2 = {{550.0f, 300.0f}, 55.0f, 95.0f, false};
-
-    while (!WindowShouldClose())
-    {
+    void update() override {
         Vector2 mousePos = GetMousePosition();
 
-        // --- Interaction Logic ---
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-        {
-            if (CheckCollisionPointCircle(mousePos, p1.pos, p1.radius))
-            {
-                p1.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, p2.pos, p2.radius))
-            {
-                p2.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, c1.center, c1.bufferRadius))
-            {
-                c1.isDragging = true;
-            } else if (CheckCollisionPointCircle(mousePos, c2.center, c2.bufferRadius))
-            {
-                c2.isDragging = true;
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && contains(mousePos)) {
+            isDragging = true;
+            offset = { position.x - mousePos.x, position.y - mousePos.y };
+        }
+
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+            isDragging = false;
+        }
+
+        if (isDragging && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+            position = { mousePos.x + offset.x, mousePos.y + offset.y };
+        }
+    }
+
+    void draw() const override {
+        DrawCircleV(position, radius, BLUE);
+    }
+
+    Vector2 getPosition() const { return position; }
+};
+
+// --- 3. LIGNE DRAGGABLE (AVEC ROTATION CENTRALE) ---
+class DraggableLine : public InteractableElement {
+private:
+    Vector2 p1;
+    Vector2 p2;
+    float handleRadius;
+
+    Vector2* activePoint = nullptr;
+    Vector2* oppositePoint = nullptr;
+    Vector2 initialCenter = { 0, 0 };
+
+    Vector2 grabOffset = { 0, 0 };
+    bool isMovingAll = false;
+
+    Vector2 getCenter() const {
+        return { (p1.x + p2.x) / 2.0f, (p1.y + p2.y) / 2.0f };
+    }
+
+public:
+    DraggableLine(Vector2 startP1, Vector2 startP2, float radius = 10.0f)
+        : p1(startP1), p2(startP2), handleRadius(radius) {}
+
+    bool contains(Vector2 pos) const override {
+        Vector2 center = getCenter();
+        return CheckCollisionPointCircle(pos, p1, handleRadius) ||
+               CheckCollisionPointCircle(pos, p2, handleRadius) ||
+               CheckCollisionPointCircle(pos, center, handleRadius);
+    }
+
+    void update() override {
+        Vector2 mousePos = GetMousePosition();
+
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            Vector2 center = getCenter();
+
+            if (CheckCollisionPointCircle(mousePos, p1, handleRadius)) {
+                activePoint = &p1;
+                oppositePoint = &p2;
+                initialCenter = center;
+            }
+            else if (CheckCollisionPointCircle(mousePos, p2, handleRadius)) {
+                activePoint = &p2;
+                oppositePoint = &p1;
+                initialCenter = center;
+            }
+            else if (CheckCollisionPointCircle(mousePos, center, handleRadius)) {
+                isMovingAll = true;
+                grabOffset = { center.x - mousePos.x, center.y - mousePos.y };
             }
         }
 
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-        {
-            p1.isDragging = false;
-            p2.isDragging = false;
-            c1.isDragging = false;
-            c2.isDragging = false;
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+            activePoint = nullptr;
+            oppositePoint = nullptr;
+            isMovingAll = false;
         }
 
-        if (p1.isDragging) p1.pos = mousePos;
-        if (p2.isDragging) p2.pos = mousePos;
-        if (c1.isDragging) c1.center = mousePos;
-        if (c2.isDragging) c2.center = mousePos;
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+            if (activePoint != nullptr && oppositePoint != nullptr) {
+                // L'extrémité suit la souris, l'autre fait un miroir parfait (rotation centrale)
+                *activePoint = mousePos;
+                *oppositePoint = {
+                    2.0f * initialCenter.x - mousePos.x,
+                    2.0f * initialCenter.y - mousePos.y
+                };
+            }
+            else if (isMovingAll) {
+                // Translation globale
+                Vector2 targetCenter = { mousePos.x + grabOffset.x, mousePos.y + grabOffset.y };
+                Vector2 currentCenter = getCenter();
+                Vector2 delta = { targetCenter.x - currentCenter.x, targetCenter.y - currentCenter.y };
 
-        // --- Line Intersections ---
-        float t1_buf_a = 0, t1_buf_b = 0, t2_buf_a = 0, t2_buf_b = 0;
-        bool hit1_buf = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.bufferRadius, t1_buf_a, t1_buf_b);
-        bool hit2_buf = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.bufferRadius, t2_buf_a, t2_buf_b);
-
-        float t1_crit_a = 0, t1_crit_b = 0, t2_crit_a = 0, t2_crit_b = 0;
-        bool hit1_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c1.center, c1.criticalRadius, t1_crit_a,
-                                                      t1_crit_b);
-        bool hit2_crit = GetCircleSegmentIntersection(p1.pos, p2.pos, c2.center, c2.criticalRadius, t2_crit_a,
-                                                      t2_crit_b);
-
-        // Collect all buffer intervals (yellow covers buffer + critical)
-        std::vector<SegmentInterval> coveredIntervals;
-        if (hit1_buf) coveredIntervals.push_back({t1_buf_a, t1_buf_b});
-        if (hit2_buf) coveredIntervals.push_back({t2_buf_a, t2_buf_b});
-
-        // Merge overlapping covered intervals
-        std::sort(coveredIntervals.begin(), coveredIntervals.end(),
-                  [](const SegmentInterval &a, const SegmentInterval &b)
-                  {
-                      return a.t1 < b.t1;
-                  });
-
-        std::vector<SegmentInterval> mergedCovered;
-        for (const auto &interval: coveredIntervals)
-        {
-            if (mergedCovered.empty() || mergedCovered.back().t2 < interval.t1)
-            {
-                mergedCovered.push_back(interval);
-            } else
-            {
-                mergedCovered.back().t2 = std::max(mergedCovered.back().t2, interval.t2);
+                p1.x += delta.x; p1.y += delta.y;
+                p2.x += delta.x; p2.y += delta.y;
             }
         }
+    }
 
-        // Calculate green uncovered intervals along [0.0, 1.0]
-        std::vector<SegmentInterval> greenIntervals;
-        float currentT = 0.0f;
-        for (const auto &interval: mergedCovered)
-        {
-            if (interval.t1 > currentT)
-            {
-                greenIntervals.push_back({currentT, interval.t1});
-            }
-            currentT = std::max(currentT, interval.t2);
-        }
-        if (currentT < 1.0f)
-        {
-            greenIntervals.push_back({currentT, 1.0f});
+    void draw() const override {
+        Vector2 center = getCenter();
+
+        DrawLineEx(p1, p2, 4.0f, DARKBLUE);
+        DrawCircleV(p1, handleRadius, RED);
+        DrawCircleV(p2, handleRadius, RED);
+        DrawCircleV(center, handleRadius, DARKGREEN);
+    }
+};
+
+// --- 4. PROGRAMME PRINCIPAL ---
+int main() {
+    const int screenWidth = 800;
+    const int screenHeight = 600;
+    InitWindow(screenWidth, screenHeight, "Éditeur Géométrique POO - Raylib");
+
+    // Une liste unique (polymorphisme) contenant des éléments de types différents
+    std::vector<std::unique_ptr<InteractableElement>> scene;
+
+    // Ajout de points isolés bleus
+    scene.push_back(std::make_unique<DraggablePoint>(Vector2{150.0f, 150.0f}));
+    scene.push_back(std::make_unique<DraggablePoint>(Vector2{650.0f, 450.0f}));
+
+    // Ajout d'une ligne interactive
+    scene.push_back(std::make_unique<DraggableLine>(Vector2{250.0f, 300.0f}, Vector2{550.0f, 300.0f}));
+
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        // 1. Mise à jour polymorphe de tous les éléments de la scène
+        for (auto& element : scene) {
+            element->update();
         }
 
-        // --- Drawing ---
+        // 2. Rendu graphique
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
-        // 1. Draw Outer Buffer Union Outline (Gold)
-        DrawCircleUnionOutline(c1.center, c1.bufferRadius, c2.center, c2.bufferRadius, GOLD, 2.0f);
-
-        // 2. Draw Inner Critical Union Outline (Red)
-        DrawCircleUnionOutline(c1.center, c1.criticalRadius, c2.center, c2.criticalRadius, RED, 2.0f);
-
-        // 3. Draw Center Points
-        DrawCircleV(c1.center, 3.0f, DARKGRAY);
-        DrawCircleV(c2.center, 3.0f, DARKGRAY);
-
-        // 4. Draw Green Uncovered Line Portions
-        for (const auto &seg: greenIntervals)
-        {
-            Vector2 start = Vector2Lerp(p1.pos, p2.pos, seg.t1);
-            Vector2 end = Vector2Lerp(p1.pos, p2.pos, seg.t2);
-            DrawLineEx(start, end, 6.0f, GREEN);
+        // Dessin polymorphe de tous les éléments
+        for (const auto& element : scene) {
+            element->draw();
         }
 
-        // 5. Line Highlight: Security Buffer Zone (Gold Line)
-        if (hit1_buf)
-        {
-            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_buf_a), Vector2Lerp(p1.pos, p2.pos, t1_buf_b), 6.0f, GOLD);
-        }
-        if (hit2_buf)
-        {
-            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_buf_a), Vector2Lerp(p1.pos, p2.pos, t2_buf_b), 6.0f, GOLD);
-        }
-
-        // 6. Line Highlight: Critical Zone (Red Line)
-        if (hit1_crit)
-        {
-            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t1_crit_a), Vector2Lerp(p1.pos, p2.pos, t1_crit_b), 9.0f, RED);
-        }
-        if (hit2_crit)
-        {
-            DrawLineEx(Vector2Lerp(p1.pos, p2.pos, t2_crit_a), Vector2Lerp(p1.pos, p2.pos, t2_crit_b), 9.0f, RED);
-        }
-
-        // 7. Line Endpoint Drag Handles
-        DrawCircleV(p1.pos, p1.radius, p1.isDragging ? YELLOW : WHITE);
-        DrawCircleLinesV(p1.pos, p1.radius, DARKGRAY);
-
-        DrawCircleV(p2.pos, p2.radius, p2.isDragging ? YELLOW : WHITE);
-        DrawCircleLinesV(p2.pos, p2.radius, DARKGRAY);
-
-        // Legend
-        DrawText("CRITICAL ZONE (RED)", 20, 20, 16, RED);
-        DrawText("BUFFER ZONE (GOLD)", 20, 42, 16, GOLD);
-        DrawText("SAFE / UNCOVERED LINE (GREEN)", 20, 64, 16, GREEN);
+        // Interface textuelle d'aide
+        DrawText("Éditeur Géométrique POO (C++ / Raylib)", 20, 20, 20, DARKGRAY);
+        DrawText("- Points BLEUS : Déplaçables librement", 20, 50, 16, GRAY);
+        DrawText("- Ligne (Vert = Centre / Rouge = Extrémités) : Translation et Rotation centrale", 20, 75, 16, GRAY);
 
         EndDrawing();
     }

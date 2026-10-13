@@ -1,68 +1,153 @@
 #include <cmath>
 #include "RobotSurRail.h"
+#include "Application.h"
+#include "Utils.h"
 
-RobotSurRail::RobotSurRail(const Point &p_pos,
-                           const float p_longueur,
-                           const float p_orientation,
-                           const float p_portee,
-                           const float p_tempsArret) : Entity(p_pos),
-                                                       m_longueur(p_longueur),
-                                                       m_orientation(p_orientation),
-                                                       m_portee(p_portee),
-                                                       m_tempsArret(p_tempsArret)
+namespace Collarobotion
 {
-    // initialize pointA and pointB according to longueur and orientation
+    RobotSurRail::RobotSurRail(const Point &p_pos,
+                               const float p_longueur,
+                               const float p_orientation,
+                               const float p_portee,
+                               const float p_tempsArret) : Entity(p_pos),
+                                                           m_longueur(p_longueur),
+                                                           m_orientation(p_orientation),
+                                                           m_portee(p_portee),
+                                                           m_tempsArret(p_tempsArret) {}
 
-}
+    const float &RobotSurRail::getLongueur() const
+    {
+        return m_longueur;
+    }
 
-const float &RobotSurRail::getLongueur() const
-{
-    return m_longueur;
-}
+    const float &RobotSurRail::getOrientation() const
+    {
+        return m_orientation;
+    }
 
-const float &RobotSurRail::getOrientation() const
-{
-    return m_orientation;
-}
+    const float &RobotSurRail::getPortee() const
+    {
+        return m_portee;
+    }
 
-const float &RobotSurRail::getPortee() const
-{
-    return m_portee;
-}
+    const float &RobotSurRail::getTempsArret() const
+    {
+        return m_tempsArret;
+    }
 
-const float &RobotSurRail::getTempsArret() const
-{
-    return m_tempsArret;
-}
+    const bool &RobotSurRail::getResizingOrRotating() const
+    {
+        return m_isResizingOrRotating;
+    }
 
-[[nodiscard]] std::pair<Point, Point> RobotSurRail::getExtremityPositions() const
-{
-    const float deltaX = m_longueur / 2.0f * std::cos(m_orientation);
-    const float deltaY = m_longueur / 2.0f * std::sin(m_orientation);
-    const Point center = getPosition();
+    const bool &RobotSurRail::getMovingAll() const
+    {
+        return m_isMovingAll;
+    }
 
-    return {
-        Point{center.getX() - deltaX, center.getY() - deltaY},
-        Point{center.getX() + deltaX, center.getY() + deltaY},
-    };
-}
+    std::pair<Point, Point> RobotSurRail::getExtremityPositions() const
+    {
+        const float deltaX = m_longueur / 2.0f * std::cos(m_orientation);
+        const float deltaY = m_longueur / 2.0f * std::sin(m_orientation);
+        const Point center = getPosition();
 
-void RobotSurRail::setLongueur(const float p_longueur)
-{
-    m_longueur = p_longueur;
-}
+        return {
+            Point{center.getX() - deltaX, center.getY() - deltaY},
+            Point{center.getX() + deltaX, center.getY() + deltaY},
+        };
+    }
 
-void RobotSurRail::setOrientation(const float p_orientation)
-{
-    m_orientation = p_orientation;
-}
+    void RobotSurRail::setLongueur(const float p_longueur)
+    {
+        m_longueur = p_longueur;
+    }
 
-void RobotSurRail::setPortee(const float p_portee)
-{
-    m_portee = p_portee;
-}
+    void RobotSurRail::setOrientation(const float p_orientation)
+    {
+        m_orientation = p_orientation;
+    }
 
-void RobotSurRail::setTempsArret(const float p_tempsArret)
-{
-    m_tempsArret = p_tempsArret;
+    void RobotSurRail::setPortee(const float p_portee)
+    {
+        m_portee = p_portee;
+    }
+
+    void RobotSurRail::setTempsArret(const float p_tempsArret)
+    {
+        m_tempsArret = p_tempsArret;
+    }
+
+    void RobotSurRail::setResizingOrRotating(const bool p_isResizingOrRotating)
+    {
+        m_isResizingOrRotating = p_isResizingOrRotating;
+    }
+
+    void RobotSurRail::setMovingAll(const bool p_isMovingAll)
+    {
+        m_isMovingAll = p_isMovingAll;
+    }
+
+    void RobotSurRail::setGrabOffset(float p_x, float p_y)
+    {
+        m_grabOffset.x = p_x;
+        m_grabOffset.y = p_y;
+    }
+
+    void RobotSurRail::update(const Vector2 &p_mouse)
+    {
+        Point center = getPosition();
+        const auto &[p1, p2] = getExtremityPositions();
+
+        // (1) checkClickPointCollision()
+        if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius) ||
+            CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius))
+            setResizingOrRotating(true);
+        else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius))
+        {
+            setMovingAll(true);
+            setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
+        }
+
+        // (2) setStill()
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+        {
+            setResizingOrRotating(false);
+            setMovingAll(false);
+        }
+
+        // (3) move()
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        {
+            if (getResizingOrRotating())
+            {
+                float dx = p_mouse.x - center.getX();
+                float dy = p_mouse.y - center.getY();
+                setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
+                setOrientation(std::atan2(dy, dx));
+            } else
+            {
+                if (getMovingAll())
+                    setPosition(p_mouse.x + m_grabOffset.x, p_mouse.y + m_grabOffset.y);
+            }
+        }
+    }
+
+    void RobotSurRail::draw() const
+    {
+        const auto &[fst, snd] = getExtremityPositions();
+        const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
+        const Vector2 p2{worldToScreen(snd.getX(), snd.getY())};
+
+        const float dx = p2.x - p1.x;
+        const float dy = p2.y - p1.y;
+        const float length = std::sqrt(dx * dx + dy * dy);
+        const float angle = std::atan2(dy, dx) * (180.0f / PI);
+        constexpr float thickness = 40.0f;
+        const Rectangle rect{p1.x, p1.y, thickness, length};
+        constexpr Vector2 origin{thickness / 2.0f, 0.0f};
+
+        DrawRectanglePro(rect, origin, angle - 90.0f, GREEN);
+        DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
+        DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
+    }
 }
