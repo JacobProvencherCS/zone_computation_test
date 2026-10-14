@@ -2,9 +2,9 @@
 # EXECUTABLES ===============================================================
 set(
         EXECUTABLES
-        testing_executable
-        main_executable
-        executable1
+        tmp1
+        tmp2
+        main_exe
 )
 
 foreach (exe IN LISTS EXECUTABLES)
