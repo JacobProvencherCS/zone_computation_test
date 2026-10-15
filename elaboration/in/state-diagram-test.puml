@@ -1,0 +1,42 @@
+@startuml
+
+skinparam Monochrome true
+skinparam DefaultTextAlignment center
+
+[*] --> Cart : User adds items
+
+state Cart {
+    [*] --> Empty
+    Empty --> Active : Add item
+    Active --> Active : Update quantity
+    Active --> Empty : Remove all items
+}
+
+Cart --> Checkout : Proceed to checkout
+Checkout --> PaymentPending : Submit order
+
+state PaymentPending {
+    [*] --> AwaitingAuthorization
+    AwaitingAuthorization --> Processing : Card submitted
+    Processing --> Verified : Bank approves
+    Processing --> Failed : Bank declines
+}
+
+Failed --> Checkout : Retry payment
+Verified --> ProcessingFulfillment : Order confirmed
+
+state ProcessingFulfillment {
+    [*] --> Picking
+    Picking --> Packaging : Items retrieved
+    Packaging --> ReadyToShip : Box sealed & labeled
+}
+
+ReadyToShip --> Shipped : Handed to carrier
+Shipped --> Delivered : Package arrives at destination
+Delivered --> [*]
+
+Cancelled --> [*] : Order voided
+Checkout --> Cancelled : User abandons
+PaymentPending --> Cancelled : Timeout / Manual cancel
+
+@enduml

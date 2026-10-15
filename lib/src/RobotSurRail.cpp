@@ -1,6 +1,6 @@
 #include <cmath>
 #include "RobotSurRail.h"
-#include "Application.h"
+#include "Scene.h"
 #include "Utils.h"
 
 namespace Collarobotion
@@ -43,6 +43,11 @@ namespace Collarobotion
     const bool &RobotSurRail::getMovingAll() const
     {
         return m_isMovingAll;
+    }
+
+    const std::vector<ZoneSecurite> &RobotSurRail::getZones() const
+    {
+        return m_zones;
     }
 
     std::pair<Point, Point> RobotSurRail::getExtremityPositions() const
@@ -91,6 +96,27 @@ namespace Collarobotion
     {
         m_grabOffset.x = p_x;
         m_grabOffset.y = p_y;
+    }
+
+    void RobotSurRail::setZone(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones)
+    {
+        m_zones[p_color] = p_zones;
+    }
+
+    std::vector<ZoneSecurite> RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
+                                                                 ZoneColor p_color,
+                                                                 bool p_inclurePortee)
+    {
+        std::vector<ZoneSecurite> intervals;
+
+        for (const auto &human: p_humans)
+            if (const auto interval = getCircleSegmentInterval(std::make_unique<RobotSurRail>(this),
+                                                               human,
+                                                               p_color,
+                                                               p_inclurePortee))
+                intervals.push_back(*interval);
+
+        return merge1dIntervals(intervals);
     }
 
     void RobotSurRail::update(const Vector2 &p_mouse)
@@ -149,5 +175,19 @@ namespace Collarobotion
         DrawRectanglePro(rect, origin, angle - 90.0f, GREEN);
         DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
         DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
+        drawSecurityZones();
+    }
+
+    void RobotSurRail::drawSecurityZones() const
+    {
+        for (const ZoneColor &color: {Red, Yellow})
+            for (const auto &zoneSecurite: m_zones[color])
+                zoneSecurite.draw(this);
+    }
+
+    void RobotSurRail::updateZones(const std::vector<Human *> &p_humans)
+    {
+        for (const ZoneColor &color: {Red, Yellow})
+            setZone(computeZoneIntervals(p_humans, color, true));
     }
 }

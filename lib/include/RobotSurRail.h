@@ -3,9 +3,12 @@
 
 #include <raylib.h>
 #include <memory>
+#include <vector>
+#include <unordered_map>
 
 #include "Point.h"
 #include "Entity.h"
+#include "ZoneSecurite.h"
 
 
 /**
@@ -14,7 +17,7 @@
  * @param p_pos         Initial position of the robot's center.
  * @param p_longueur    Length of the robot.
  * @param p_orientation Orientation of the robot, in radians.
- * @param p_portee      Reach (range) of the robot.
+ * @param p_portee      Reach () of the robot.
  * @param p_tempsArret  Stop time of the robot.
  */
 namespace Collarobotion
@@ -35,6 +38,7 @@ namespace Collarobotion
         [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const;
         [[nodiscard]] const bool &getResizingOrRotating() const;
         [[nodiscard]] const bool &getMovingAll() const;
+        [[nodiscard]] const std::vector<ZoneSecurite> &getZones() const;
 
         void setLongueur(float p_tempsArret);
         void setOrientation(float p_orientation);
@@ -43,9 +47,15 @@ namespace Collarobotion
         void setResizingOrRotating(bool p_isResizingOrRotating);
         void setMovingAll(bool p_isMovingAll);
         void setGrabOffset(float p_x, float p_y);
+        void setZone(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones);
 
         void update(const Vector2 &p_mouse) override;
         void draw() const override;
+
+        std::vector<ZoneSecurite> computeZoneIntervals(const std::vector<Human *> &p_humans, ZoneColor p_color,
+                                                       bool p_inclurePortee);
+        void updateZones();
+        void drawSecurityZones() const;
 
     private:
         float m_longueur;
@@ -56,6 +66,7 @@ namespace Collarobotion
         bool m_isMovingAll = false;
         Vector2 m_grabOffset{};
         Color m_color{BLACK};
+        std::unordered_map<ZoneColor, ZoneSecurite> m_zones;
     };
 }
 

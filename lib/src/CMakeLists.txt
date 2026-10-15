@@ -2,7 +2,7 @@
 # CUSTOM LIBRARY ==========================================================================
 set(
         APPLICATION_SOURCES
-        Application.cpp
+        Scene.cpp
         Point.cpp
         Human.cpp
         Entity.cpp

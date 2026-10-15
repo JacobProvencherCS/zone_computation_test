@@ -1,112 +1,162 @@
-@startuml
+@startuml Collarobotion
 skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
 
-namespace Collarobotion {
+package "raylib" <<Rectangle>> {
+    class Vector2 <<struct>>
+    class Color <<struct>>
+}
+
+package Collarobotion {
+
     enum ZoneColor {
         Red
         Yellow
         Green
     }
 
-    class Application {
-        - m_scale: float
-        - m_screenWidth: int
-        - m_screenHeight: int
-        - m_offsetX: float
-        - m_offsetY: float
-        - m_grabRadius: float
-        - m_dotRadius: int
-        - m_facteurMultiplicatif: float
+    class Point {
+        - m_x : float
+        - m_y : float
+        + Point()
+        + Point(p_x : float, p_y : float)
+        + «explicit» operator Vector2() : Vector2
+        + getX() : const float&
+        + getY() : const float&
+        + setX(p_x : float) : void
+        + setY(p_y : float) : void
+    }
 
-        - m_rails: std::vector<std::unique_ptr<RobotSurRail>>
-        - m_humans: std::vector<std::unique_ptr<Human>>
-        - m_draggedEntity: Entity*
-        --
-        + Application(int, int, float)
-        + ~Application()
+    abstract class Entity {
+        # m_grabRadius : float = 12.0
+        # m_dotRadius : int = 6
+        - m_point : Point
+        + «explicit» Entity(p_point : const Point&)
+        + «explicit» Entity(x : float, y : float)
+        + {abstract} ~Entity()
+        + getPosition() : const Point&
+        + setPosition(p_point : const Point&) : void
+        + setPosition(p_x : float, p_y : float) : void
+        + setX(p_x : float) : void
+        + setY(p_y : float) : void
+        + {abstract} update(p_mouse : const Vector2&) : void
+        + {abstract} draw() : void {query}
+    }
 
-        + getCircleSegmentInterval(...) : std::optional<std::pair<float, float>>
-        + merge1dIntervals(std::vector<std::pair<float, float>>) : std::vector<std::pair<float, float>>
+    class Human {
+        - m_speed : float
+        - m_isDragging : bool = false
+        - m_offset : Point
+        - m_couleur : Color = BLUE
+        + Human(p_x : float, p_y : float, p_speed : float)
+        + Human(p_point : const Point&, p_speed : float)
+        + getSpeed() : const float&
+        + setSpeed(p_speed : float) : void
+        + update(p_mouse : const Vector2&) : void
+        + draw() : void {query}
+    }
 
-        + worldToScreen(Point) : Vector2
-        + screenToWorld(Point) : Vector2
-        + worldToScreen(float, float) : Vector2
-        + screenToWorld(float, float) : Vector2
+    class RobotSurRail {
+        - m_longueur : float
+        - m_orientation : float
+        - m_portee : float
+        - m_tempsArret : float
+        - m_isResizingOrRotating : bool = false
+        - m_isMovingAll : bool = false
+        - m_grabOffset : Vector2
+        - m_color : Color = BLACK
+        - m_zones : unordered_map<ZoneColor, ZoneSecurite>
+        + «explicit» RobotSurRail(p_pos : const Point&, p_longueur : float,\n  p_orientation : float, p_portee : float, p_tempsArret : float)
+        + getLongueur() : const float&
+        + getOrientation() : const float&
+        + getPortee() : const float&
+        + getTempsArret() : const float&
+        + getExtremityPositions() : pair<Point, Point>
+        + getResizingOrRotating() : const bool&
+        + getMovingAll() : const bool&
+        + getZones() : const vector<ZoneSecurite>&
+        + setLongueur(p_tempsArret : float) : void
+        + setOrientation(p_orientation : float) : void
+        + setPortee(p_portee : float) : void
+        + setTempsArret(p_tempsArret : float) : void
+        + setResizingOrRotating(p_isResizingOrRotating : bool) : void
+        + setMovingAll(p_isMovingAll : bool) : void
+        + setGrabOffset(p_x : float, p_y : float) : void
+        + setZone(p_color : const ZoneColor&, p_zones : const vector<ZoneSecurite>&) : void
+        + update(p_mouse : const Vector2&) : void
+        + draw() : void {query}
+        + computeZoneIntervals(p_humans : const vector<Human*>&,\n  p_color : ZoneColor, p_inclurePortee : bool) : vector<ZoneSecurite>
+        + updateZones() : void
+        + drawSecurityZones() : void {query}
+    }
 
-        + getEntities() : std::vector<Entity*>
-        + updateMovedEntities(Vector2, std::vector<Entity*>) : void
+    class ZoneSecurite {
+        - m_tLo : float
+        - m_tHi : float
+        - m_color : ZoneColor = Green
+        + ZoneSecurite(p_tLo : const float&, p_tHi : const float&, p_color : const ZoneColor&)
+        + ~ZoneSecurite()
+        + draw(p_robotSurRail : const RobotSurRail*) : void {query}
+    }
 
-        + drawEntities() : void
-        + drawHumans() : void
-        + drawRails() : void
-        + drawSecurityZones() : void
-
-        + addRail(std::unique_ptr<RobotSurRail>) : void
-        + addHuman(std::unique_ptr<Human>) : void
-
-        + showResults() : void
+    class Scene {
+        - m_scale : float = 80.0
+        - m_screenWidth : int
+        - m_screenHeight : int
+        - m_offsetX : float
+        - m_offsetY : float
+        - m_grabRadius : float = 12.0
+        - m_dotRadius : int = 6
+        - m_facteurMultiplicatif : float
+        - m_entities : vector<unique_ptr<Entity>>
+        - m_draggedEntity : Entity*
+        + Scene(p_screenWidth : int, p_screenHeight : int,\n  p_facteurMultiplicatif : float = 2.0)
+        + ~Scene()
+        + update() : void
+        + getEntities() : const vector<unique_ptr<Entity>>&
+        + updateEntities() : void
+        + updateSecurityZones() : void
+        + drawEntities() : void {query}
+        + addEntity(p_entity : unique_ptr<Entity>) : void
+        + removeEntity(p_entity : unique_ptr<Entity>) : void
+        + run() : void
         + operator()() : void
     }
+
+    class Utils <<utility>> {
+        + worldToScreen(p_point : const Point&, offsetX : float,\n  offsetY : float, scale : float) : Vector2
+        + screenToWorld(p_point : const Point&, offsetX : float,\n  offsetY : float, scale : float) : Vector2
+        + worldToScreen(wx : float, wy : float, offsetX : float,\n  offsetY : float, scale : float) : Vector2
+        + screenToWorld(sx : float, sy : float, offsetX : float,\n  offsetY : float, scale : float) : Vector2
+        + getCircleSegmentInterval(p_rail : const unique_ptr<RobotSurRail>&,\n  p_human : const unique_ptr<Human>&, p_color : ZoneColor,\n  p_inclurePortee : bool) : optional<ZoneSecurite>
+        + merge1dIntervals(p_intervals : vector<ZoneSecurite>) : vector<ZoneSecurite>
+    }
+
+'    ' Inheritance
+'    Entity <|-- Human
+'    Entity <|-- RobotSurRail
+'    ' Composition / aggregation
+'    Entity *-- "1" Point : m_point
+'    Human *-- "1" Point : m_offset
+'    Scene *-- "0..*" Entity : m_entities
+'    Scene o-- "0..1" Entity : m_draggedEntity
+'    RobotSurRail *-- "0..3" ZoneSecurite : m_zones
+'    ' Associations / dependencies
+'    ZoneSecurite --> ZoneColor : m_color
+'    RobotSurRail ..> ZoneColor
+'    ZoneSecurite ..> RobotSurRail : draw()
+'    RobotSurRail ..> Human : computeZoneIntervals()
+'    Point ..> Vector2 : operator Vector2
+'    Entity ..> Vector2 : update()
+'    Human --> Color
+'    RobotSurRail --> Color
+'    Utils ..> Point
+'    Utils ..> RobotSurRail
+'    Utils ..> Human
+'    Utils ..> ZoneSecurite
+'    Scene ..> RobotSurRail : updateSecurityZones()
+'    Scene ..> Human
+
 }
-
-class Entity {
-    - m_point: Point
-    --
-    + Entity(const Point&)
-    + Entity(float, float)
-
-    + getPosition() : const Point&
-
-    + setPosition(const Point&) : void
-    + setPosition(float, float) : void
-    + setX(float) : void
-    + setY(float) : void
-}
-
-class Human {
-    - m_speed: float
-    --
-    + Human(float, float, float)
-    + Human(const Point&, float)
-    + getSpeed() : const float&
-    + setSpeed(float) : void
-}
-
-class Point {
-    - m_x: float
-    - m_y: float
-    --
-    + Point(float, float)
-    + explicit operator Vector2() : const
-    + getX() : const float&
-    + getY() : const float&
-    + setX(float) : void
-    + setY(float) : void
-}
-
-class RobotSurRail {
-    - m_longueur: float
-    - m_orientation: float
-    - m_portee: float
-    - m_tempsArret: float
-    --
-    + RobotSurRail(const Point&, float, float, float, float)
-    + getLongueur() : const float&
-    + getOrientation() : const float&
-    + getPortee() : const float&
-    + getTempsArret() : const float&
-    + getExtremityPositions() : std::pair<Point, Point>
-    + setLongueur(float) : void
-    + setOrientation(float) : void
-    + setPortee(float) : void
-    + setTempsArret(float) : void
-}
-
-Entity <|-- Human
-Entity <|-- RobotSurRail
-Entity *-- Point : m_point
-Collarobotion.Application o-- RobotSurRail : m_rails
-Collarobotion.Application o-- Human : m_humans
-Collarobotion.Application --> Entity : m_draggedEntity
-
 @enduml

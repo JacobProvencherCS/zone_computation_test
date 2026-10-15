@@ -12,32 +12,21 @@ namespace Collarobotion
 {
     enum ZoneColor { Red, Yellow, Green };
 
-    class Application
+    class Scene
     {
     public:
-        Application(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
-        ~Application();
+        Scene(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif = 2.0f);
+        ~Scene();
 
-        [[nodiscard]] std::optional<std::pair<float, float> > getCircleSegmentInterval(
-            const std::unique_ptr<RobotSurRail> &p_rail,
-            const std::unique_ptr<Human> &p_human,
-            ZoneColor p_color,
-            bool p_inclurePortee
-        ) const;
-
-        static std::vector<std::pair<float, float> >
-        merge1dIntervals(std::vector<std::pair<float, float> > p_intervals);
-
+        void update();
         [[nodiscard]] const std::vector<std::unique_ptr<Entity> > &getEntities() const;
-        void updateEntities(const Vector2 &p_mouse);
-
+        void updateEntities();
+        void updateSecurityZones();
         void drawEntities() const;
-        void drawSecurityZones() const;
-
         void addEntity(std::unique_ptr<Entity> p_entity);
         void removeEntity(std::unique_ptr<Entity> p_entity);
 
-        void showResults();
+        void run();
         void operator()();
 
     private:

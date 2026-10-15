@@ -9,6 +9,7 @@ namespace Collarobotion
     class Entity
     {
     public:
+        virtual ~Entity() = default;
         explicit Entity(const Point &p_point);
         explicit Entity(float x, float y);
 

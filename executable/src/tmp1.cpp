@@ -1,10 +1,10 @@
-#include "Application.h"
+#include "Scene.h"
 #include <memory>
 
 int main()
 {
     // Attention au nom du namespace s'il contient une faute dans vos entêtes (Collaboration / Collarobotion)
-    Collarobotion::Application app(1920, 1080);
+    Collarobotion::Scene app(1920, 1080);
 
     Collarobotion::Point railPos1{0, 3};
 
