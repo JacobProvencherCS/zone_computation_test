@@ -4,42 +4,35 @@
 
 namespace Collarobotion
 {
-    Vector2 worldToScreen(const Point &p_point, const float offsetX, const float offsetY, const float scale)
+    Vector2 worldToScreen(const Point &p_point)
     {
-        return {offsetX + p_point.getX() * scale, offsetY - p_point.getY() * scale};
+        return {OFFSET_X + p_point.getX() * SCALE, OFFSET_Y - p_point.getY() * SCALE};
     }
 
-    Vector2 screenToWorld(const Point &p_point, const float offsetX, const float offsetY, const float scale)
+    Vector2 screenToWorld(const Point &p_point)
     {
-        return {(p_point.getX() - offsetX) / scale, (offsetY - p_point.getY()) / scale};
+        return {(p_point.getX() - OFFSET_X) / SCALE, (OFFSET_Y - p_point.getY()) / SCALE};
     }
 
-    Vector2 worldToScreen(const float wx, const float wy, const float offsetX, const float offsetY, const float scale)
+    Vector2 worldToScreen(const float wx, const float wy)
     {
-        return {offsetX + wx * scale, offsetY - wy * scale};
+        return {OFFSET_X + wx * SCALE, OFFSET_Y - wy * SCALE};
     }
 
-    Vector2 screenToWorld(const float sx, const float sy, const float offsetX, const float offsetY, const float scale)
+    Vector2 screenToWorld(const float sx, const float sy)
     {
-        return {(sx - offsetX) / scale, (offsetY - sy) / scale};
+        return {(sx - OFFSET_X) / SCALE, (OFFSET_Y - sy) / SCALE};
     }
 
 
-    std::optional<ZoneSecurite> getCircleSegmentInterval(
-        const std::unique_ptr<RobotSurRail> &p_rail,
-        const std::unique_ptr<Human> &p_human,
-        const ZoneColor p_color,
-        const bool p_inclurePortee
+    std::optional<std::pair<float, float> > getCircleSegmentInterval(
+        const std::pair<Point, Point> &p_segment,
+        const std::pair<Point, float> &p_circle
     )
     {
-        const Point &c = p_human->getPosition();
-        const auto &[p1, p2] = p_rail->getExtremityPositions();
+        const auto &[p1, p2] = p_segment;
+        const auto &[c, r] = p_circle;
 
-        const float r{
-            p_human->getSpeed() * p_rail->getTempsArret() * (p_color == Red ? 1.0f : m_facteurMultiplicatif)
-            +
-            p_rail->getPortee() * static_cast<float>(p_inclurePortee)
-        };
 
         const float Dx{p2.getX() - p1.getX()};
         const float Dy{p2.getY() - p1.getY()};
@@ -67,29 +60,29 @@ namespace Collarobotion
         if (0.f > tHi || tLo > 1.f)
             return std::nullopt;
 
-        return {std::clamp(tLo, 0.f, 1.f), std::clamp(tHi, 0.f, 1.f), p_color};
+        return std::pair{std::max(0.f, tLo), std::min(tHi, 1.f)};
     }
 
-    std::vector<ZoneSecurite> merge1dIntervals(std::vector<ZoneSecurite> p_intervals)
+    std::vector<std::pair<float, float> > merge1dIntervals(std::vector<std::pair<float, float> > p_zones)
     {
-        if (p_intervals.empty())
-            return {};
+        if (p_zones.empty()) return {};
 
         // Sort intervals by starting boundary (tLo)
-        std::ranges::sort(p_intervals, [](const auto &a, const auto &b) { return a.first < b.first; });
+        std::ranges::sort(p_zones, [](const auto &a, const auto &b) { return a.first < b.first; });
 
         std::vector<std::pair<float, float> > merged;
-        merged.push_back(p_intervals.front());
+        merged.push_back(p_zones.front());
 
-        for (size_t i = 1; i < p_intervals.size(); ++i)
+        for (size_t i = 1; i < p_zones.size(); ++i)
         {
             auto &[fst, snd] = merged.back();
 
-            if (const auto &current = p_intervals[i]; current.first <= snd) // Overlaps or touches
+            if (const auto &current = p_zones[i]; current.first <= snd) // Overlaps or touches
                 snd = std::max(snd, current.second);
             else
                 merged.push_back(current);
         }
+
         return merged;
     }
 }

@@ -18,7 +18,7 @@ namespace Collarobotion
 
     void Human::update(const Vector2 &p_mouse)
     {
-        auto center = static_cast<Vector2>(getPosition());
+        const auto center = static_cast<Vector2>(getPosition());
         if (CheckCollisionPointCircle(p_mouse, center, m_grabRadius))
         {
             m_isDragging = true;

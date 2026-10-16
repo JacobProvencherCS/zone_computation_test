@@ -1,16 +1,23 @@
 #ifndef ZONE_COMPUTATION_TEST_ZONESECURITY_H
 #define ZONE_COMPUTATION_TEST_ZONESECURITY_H
 
-#include "Scene.h"
-
+#include "ZoneColor.h"
 
 namespace Collarobotion
 {
+    class RobotSurRail;
+
     class ZoneSecurite
     {
     public:
         ZoneSecurite(const float &p_tLo, const float &p_tHi, const ZoneColor &p_color);
         ~ZoneSecurite();
+
+        [[nodiscard]] float getTLo() const;
+        [[nodiscard]] float getTHi() const;
+
+        void setTLo(float p_tLo);
+        void setTHi(float p_tHi);
 
         void draw(const RobotSurRail *p_robotSurRail) const;
 

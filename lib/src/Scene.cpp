@@ -2,10 +2,12 @@
 #include <cmath>
 
 #include "Scene.h"
+#include "Human.h"
+#include "RobotSurRail.h"
 
 namespace Collarobotion
 {
-    Scene::Scene(int p_screenWidth, int p_screenHeight, float p_facteurMultiplicatif)
+    Scene::Scene(const int p_screenWidth, const int p_screenHeight, const float p_facteurMultiplicatif)
         : m_screenWidth(p_screenWidth),
           m_screenHeight(p_screenHeight),
           m_offsetX(static_cast<float>(m_screenWidth) / 2.0f - 150.0f),
@@ -26,13 +28,13 @@ namespace Collarobotion
         run();
     }
 
-    void Scene::run()
+    void Scene::run() const
     {
         while (!WindowShouldClose())
             update();
     }
 
-    void Scene::update()
+    void Scene::update() const
     {
         updateEntities();
         drawEntities();
@@ -48,7 +50,7 @@ namespace Collarobotion
         m_entities.push_back(std::move(p_entity));
     }
 
-    void Scene::updateEntities()
+    void Scene::updateEntities() const
     {
         const Vector2 mouse{GetMousePosition()};
         if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
@@ -58,20 +60,20 @@ namespace Collarobotion
 
     void Scene::updateSecurityZones()
     {
-        std::vector<Human*> humans;
-        std::vector<RobotSurRail*> robotSurRails;
+        std::vector<Human *> humans;
+        std::vector<RobotSurRail *> robotSurRails;
 
         for (auto &entity: m_entities)
         {
-            if (auto* human = dynamic_cast<Human*>(entity.get()))
+            if (auto *human = dynamic_cast<Human *>(entity.get()))
                 humans.push_back(human);
-            else if (auto* robotSurRail = dynamic_cast<RobotSurRail*>(entity.get()))
+            else if (auto *robotSurRail = dynamic_cast<RobotSurRail *>(entity.get()))
                 robotSurRails.push_back(robotSurRail);
         }
 
-        for (const auto* robotSurRail : robotSurRails)
-            for (auto &zone: robotSurRail->getZones())
-                zone.update
+        // for (const auto *robotSurRail: robotSurRails)
+        //     for (auto &zone: robotSurRail->getZones())
+        //         zone.update
 
     }
 

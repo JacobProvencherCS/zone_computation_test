@@ -6,8 +6,8 @@
 #include <vector>
 #include <unordered_map>
 
-#include "Point.h"
 #include "Entity.h"
+#include "Human.h"
 #include "ZoneSecurite.h"
 
 
@@ -38,7 +38,7 @@ namespace Collarobotion
         [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const;
         [[nodiscard]] const bool &getResizingOrRotating() const;
         [[nodiscard]] const bool &getMovingAll() const;
-        [[nodiscard]] const std::vector<ZoneSecurite> &getZones() const;
+        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color);
 
         void setLongueur(float p_tempsArret);
         void setOrientation(float p_orientation);
@@ -47,15 +47,16 @@ namespace Collarobotion
         void setResizingOrRotating(bool p_isResizingOrRotating);
         void setMovingAll(bool p_isMovingAll);
         void setGrabOffset(float p_x, float p_y);
-        void setZone(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones);
+        void setZone(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
+
+        void updateZones(const std::vector<Human *> &p_humans);
+        void drawSecurityZones() const;
+        std::vector<std::pair<float, float> > computeZoneIntervals(const std::vector<Human *> &p_humans,
+                                                                   ZoneColor p_color,
+                                                                   bool p_inclurePortee) const;
 
         void update(const Vector2 &p_mouse) override;
         void draw() const override;
-
-        std::vector<ZoneSecurite> computeZoneIntervals(const std::vector<Human *> &p_humans, ZoneColor p_color,
-                                                       bool p_inclurePortee);
-        void updateZones();
-        void drawSecurityZones() const;
 
     private:
         float m_longueur;
@@ -66,7 +67,7 @@ namespace Collarobotion
         bool m_isMovingAll = false;
         Vector2 m_grabOffset{};
         Color m_color{BLACK};
-        std::unordered_map<ZoneColor, ZoneSecurite> m_zones;
+        std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
     };
 }
 

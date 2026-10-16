@@ -1,6 +1,8 @@
 #include <raylib.h>
-#include "ZoneSecurite.h"
 #include <cmath>
+
+#include "ZoneSecurite.h"
+#include "RobotSurRail.h"
 #include "Scene.h"
 #include "Utils.h"
 
@@ -24,7 +26,7 @@ namespace Collarobotion
         const float length = std::sqrt(dx * dx + dy * dy);
 
         if (length < 1e-4f)
-            continue;
+            return;
 
         const float angle = std::atan2(dy, dx) * (180.0f / PI);
         constexpr float thickness = 40.0f;
@@ -34,6 +36,32 @@ namespace Collarobotion
         DrawRectanglePro(rect, origin, angle - 90.0f, m_color == Red ? RED : YELLOW);
 
         const auto &point = worldToScreen(p_robotSurRail->getPosition());
-        DrawCircleV(point, static_cast<float>(m_dotRadius), BLACK);
+        // DrawCircleV(point, static_cast<float>(m_dotRadius), BLACK);
+    }
+
+    float ZoneSecurite::getTLo() const
+    {
+        return m_tLo;
+    }
+
+    float ZoneSecurite::getTHi() const
+    {
+        return m_tHi;
+    }
+
+    void ZoneSecurite::setTHi(const float p_tHi)
+    {
+        m_tHi = p_tHi;
+
+        if (m_tHi < m_tLo)
+            std::swap(m_tHi, m_tLo);
+    }
+
+    void ZoneSecurite::setTLo(const float p_tLo)
+    {
+        m_tLo = p_tLo;
+
+        if (m_tHi < m_tLo)
+            std::swap(m_tHi, m_tLo);
     }
 }

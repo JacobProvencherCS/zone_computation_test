@@ -2,28 +2,33 @@
 #define ZONE_COMPUTATION_TEST_UTILS_H
 
 
-#include <raylib.h>
-#include "Point.h"
 #include <optional>
+#include <raylib.h>
 #include <vector>
-#include <memory>
-#include "Human.h"
-#include "RobotSurRail.h"
+
+#include "Point.h"
+
 
 namespace Collarobotion
 {
-    Vector2 worldToScreen(const Point &p_point, float offsetX, float offsetY, float scale);
-    Vector2 screenToWorld(const Point &p_point, float offsetX, float offsetY, float scale);
-    Vector2 worldToScreen(float wx, float wy, float offsetX, float offsetY, float scale);
-    Vector2 screenToWorld(float sx, float sy, float offsetX, float offsetY, float scale);
+    inline int SCREENWIDTH = 1280;
+    inline int SCREENHEIGHT = 720;
+    inline float OFFSET_X = static_cast<float>(SCREENWIDTH) / 2.0f - 150.0f;
+    inline float OFFSET_Y = static_cast<float>(SCREENHEIGHT) / 2.0f + 50.0f;
+    inline float SCALE = 80.0f;
+    inline float FACTEUR_MULTIPLICATIF = 2.0f;
 
-    [[nodiscard]] std::optional<ZoneSecurite> getCircleSegmentInterval(
-        const std::unique_ptr<RobotSurRail> &p_rail,
-        const std::unique_ptr<Human> &p_human,
-        ZoneColor p_color,
-        bool p_inclurePortee
+    Vector2 worldToScreen(const Point &p_point);
+    Vector2 screenToWorld(const Point &p_point);
+
+    Vector2 worldToScreen(float wx, float wy);
+    Vector2 screenToWorld(float sx, float sy);
+
+    std::optional<std::pair<float, float> > getCircleSegmentInterval(
+        const std::pair<Point, Point> &p_segment,
+        const std::pair<Point, float> &p_circle
     );
-    std::vector<ZoneSecurite> merge1dIntervals(std::vector<ZoneSecurite> p_intervals);
+    std::vector<std::pair<float, float> > merge1dIntervals(const std::vector<std::pair<float, float> > &p_zones);
 }
 
 #endif //ZONE_COMPUTATION_TEST_UTILS_H

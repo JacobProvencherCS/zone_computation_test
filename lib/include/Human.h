@@ -2,8 +2,6 @@
 #define ZONE_COMPUTATION_TEST_HUMAN_H
 
 #include "Entity.h"
-#include "Point.h"
-#include "Scene.h"
 
 namespace Collarobotion
 {

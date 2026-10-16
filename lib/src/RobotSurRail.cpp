@@ -45,9 +45,9 @@ namespace Collarobotion
         return m_isMovingAll;
     }
 
-    const std::vector<ZoneSecurite> &RobotSurRail::getZones() const
+    const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color)
     {
-        return m_zones;
+        return m_zones.at(p_color);
     }
 
     std::pair<Point, Point> RobotSurRail::getExtremityPositions() const
@@ -98,30 +98,33 @@ namespace Collarobotion
         m_grabOffset.y = p_y;
     }
 
-    void RobotSurRail::setZone(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones)
+    void RobotSurRail::setZone(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
     {
         m_zones[p_color] = p_zones;
     }
 
-    std::vector<ZoneSecurite> RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
-                                                                 ZoneColor p_color,
-                                                                 bool p_inclurePortee)
+    std::vector<std::pair<float, float> > RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
+                                                                             ZoneColor p_color,
+                                                                             bool p_inclurePortee) const
     {
-        std::vector<ZoneSecurite> intervals;
-
+        std::vector<std::pair<float, float> > intervals;
         for (const auto &human: p_humans)
-            if (const auto interval = getCircleSegmentInterval(std::make_unique<RobotSurRail>(this),
-                                                               human,
-                                                               p_color,
-                                                               p_inclurePortee))
+        {
+            const float radius{
+                human->getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : FACTEUR_MULTIPLICATIF)
+                +
+                getPortee() * static_cast<float>(p_inclurePortee)
+            };
+            if (const auto interval = getCircleSegmentInterval(getExtremityPositions(), {human->getPosition(), radius}))
                 intervals.push_back(*interval);
+        }
 
         return merge1dIntervals(intervals);
     }
 
     void RobotSurRail::update(const Vector2 &p_mouse)
     {
-        Point center = getPosition();
+        const Point center = getPosition();
         const auto &[p1, p2] = getExtremityPositions();
 
         // (1) checkClickPointCollision()
@@ -146,8 +149,8 @@ namespace Collarobotion
         {
             if (getResizingOrRotating())
             {
-                float dx = p_mouse.x - center.getX();
-                float dy = p_mouse.y - center.getY();
+                const float dx = p_mouse.x - center.getX();
+                const float dy = p_mouse.y - center.getY();
                 setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
                 setOrientation(std::atan2(dy, dx));
             } else
@@ -180,14 +183,15 @@ namespace Collarobotion
 
     void RobotSurRail::drawSecurityZones() const
     {
-        for (const ZoneColor &color: {Red, Yellow})
-            for (const auto &zoneSecurite: m_zones[color])
-                zoneSecurite.draw(this);
+        for (ZoneColor color: {Red, Yellow})
+            for (const auto &[fst, snd]: m_zones.at(color))
+                return;
+                /* zoneSecurite.draw(this); */
     }
 
     void RobotSurRail::updateZones(const std::vector<Human *> &p_humans)
     {
         for (const ZoneColor &color: {Red, Yellow})
-            setZone(computeZoneIntervals(p_humans, color, true));
+            setZone(color, computeZoneIntervals(p_humans, color, true));
     }
 }
