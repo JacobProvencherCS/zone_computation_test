@@ -1,0 +1,60 @@
+@startuml
+' Configuration visuelle
+autonumber
+skinparam Style strictuml
+skinparam SequenceMessageAlignment left
+
+title Diagramme de Séquence de Conception (DSC) - Passation de Commande
+
+actor ":Client" as client
+participant ":CommandeController" as ctrl
+participant "cmd:Commande" as cmd
+participant ":StockService" as stock
+participant ":PaiementService" as pay
+
+client -> ctrl : passerCommande(produitId, quantite)
+activate ctrl
+
+    ctrl -> stock : verifierEtReserver(produitId, quantite)
+    activate stock
+    stock --> ctrl : enStock (boolean)
+    deactivate stock
+
+    alt enStock == true
+        ctrl -> cmd : create(produitId, quantite)
+        activate cmd
+        cmd --> ctrl : cmd
+        deactivate cmd
+
+        ctrl -> pay : traiterPaiement(cmd)
+        activate pay
+        pay --> ctrl : statutPaiement
+        deactivate pay
+
+        alt statutPaiement == SUCCES
+            ctrl -> cmd : confirmer()
+            activate cmd
+            cmd --> ctrl :
+            deactivate cmd
+
+            ctrl --> client : reponse200OK("Commande confirmée")
+        else statutPaiement == ECHEC
+            ctrl -> stock : libererStock(produitId, quantite)
+            activate stock
+            stock --> ctrl : 
+            deactivate stock
+
+            ctrl -> cmd : annuler()
+            activate cmd
+            cmd --> ctrl :
+            deactivate cmd
+
+            ctrl --> client : reponse400Error("Échec du paiement")
+        end
+
+    else enStock == false
+        ctrl --> client : reponse400Error("Stock insuffisant")
+    end
+
+deactivate ctrl
+@enduml

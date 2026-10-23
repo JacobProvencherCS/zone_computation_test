@@ -23,7 +23,7 @@ namespace Collarobotion
         CloseWindow();
     }
 
-    void Scene::operator()()
+    void Scene::operator()() const
     {
         run();
     }
@@ -37,6 +37,7 @@ namespace Collarobotion
     void Scene::update() const
     {
         updateEntities();
+        updateSecurityZones();
         drawEntities();
     }
 
@@ -58,7 +59,7 @@ namespace Collarobotion
                 entity->update(mouse);
     }
 
-    void Scene::updateSecurityZones()
+    void Scene::updateSecurityZones() const
     {
         std::vector<Human *> humans;
         std::vector<RobotSurRail *> robotSurRails;
@@ -72,11 +73,8 @@ namespace Collarobotion
         }
 
         // for (const auto *robotSurRail: robotSurRails)
-        //     for (auto &zone: robotSurRail->getZones())
-        //         zone.update
-
+        //      robotSurRail->updateSecurityZones(humans)
     }
-
 
     void Scene::drawEntities() const
     {

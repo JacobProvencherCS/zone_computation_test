@@ -98,7 +98,7 @@ namespace Collarobotion
         m_grabOffset.y = p_y;
     }
 
-    void RobotSurRail::setZone(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
+    void RobotSurRail::setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
     {
         m_zones[p_color] = p_zones;
     }
@@ -189,9 +189,9 @@ namespace Collarobotion
                 /* zoneSecurite.draw(this); */
     }
 
-    void RobotSurRail::updateZones(const std::vector<Human *> &p_humans)
+    void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)
     {
         for (const ZoneColor &color: {Red, Yellow})
-            setZone(color, computeZoneIntervals(p_humans, color, true));
+            setZones(color, computeZoneIntervals(p_humans, color, true));
     }
 }

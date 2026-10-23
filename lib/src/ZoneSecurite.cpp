@@ -34,9 +34,6 @@ namespace Collarobotion
         constexpr Vector2 origin{thickness / 2.0f, 0.0f};
 
         DrawRectanglePro(rect, origin, angle - 90.0f, m_color == Red ? RED : YELLOW);
-
-        const auto &point = worldToScreen(p_robotSurRail->getPosition());
-        // DrawCircleV(point, static_cast<float>(m_dotRadius), BLACK);
     }
 
     float ZoneSecurite::getTLo() const

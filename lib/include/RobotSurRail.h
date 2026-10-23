@@ -47,9 +47,9 @@ namespace Collarobotion
         void setResizingOrRotating(bool p_isResizingOrRotating);
         void setMovingAll(bool p_isMovingAll);
         void setGrabOffset(float p_x, float p_y);
-        void setZone(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
+        void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
 
-        void updateZones(const std::vector<Human *> &p_humans);
+        void updateSecurityZones(const std::vector<Human *> &p_humans);
         void drawSecurityZones() const;
         std::vector<std::pair<float, float> > computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                    ZoneColor p_color,
