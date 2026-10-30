@@ -15,6 +15,7 @@ namespace Collarobotion
 
         [[nodiscard]] float getTLo() const;
         [[nodiscard]] float getTHi() const;
+        [[nodiscard]] ZoneColor getZoneColor() const;
 
         void setTLo(float p_tLo);
         void setTHi(float p_tHi);

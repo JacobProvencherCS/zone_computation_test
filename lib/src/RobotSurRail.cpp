@@ -122,6 +122,7 @@ namespace Collarobotion
         return merge1dIntervals(intervals);
     }
 
+    // todo : change to 'CheckCollisionPointLine()' --> make new helper method 'distancePointSegment()'
     void RobotSurRail::update(const Vector2 &p_mouse)
     {
         const Point center = getPosition();
@@ -130,12 +131,12 @@ namespace Collarobotion
         // (1) Grab: only on the press frame
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius) ||
-                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius))
+            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius/12.0f) ||
+                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius/12.0f))
             {
                 setResizingOrRotating(true);
             }
-            else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius))
+            else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius/12.0f))
             {
                 setMovingAll(true);
                 setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
@@ -182,18 +183,19 @@ namespace Collarobotion
         DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
         DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
         drawSecurityZones();
+        DrawCircleV(worldToScreen(getPosition()), static_cast<float>(m_dotRadius), m_color);
     }
 
     void RobotSurRail::drawSecurityZones() const
     {
-        for (ZoneColor color: {Red, Yellow})
+        for (ZoneColor color: {Yellow, Red})
             for (const auto &[tLo, tHi]: m_zones.at(color))
                 ZoneSecurite{tLo, tHi, color}.draw(this);
     }
 
     void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)
     {
-        for (const ZoneColor &color: {Red, Yellow})
+        for (const ZoneColor &color: {Yellow, Red})
             setZones(color, computeZoneIntervals(p_humans, color, true));
     }
 }

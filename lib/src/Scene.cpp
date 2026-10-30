@@ -54,8 +54,7 @@ namespace Collarobotion
 
     void Scene::updateEntities() const
     {
-        const Vector2 mouse = screenToWorld(static_cast<float>(GetMouseX()),
-                                            static_cast<float>(GetMouseY()));
+        const Vector2 mouse = screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
         for (const auto &entity: m_entities)
             entity->update(mouse);
     }

@@ -19,7 +19,7 @@ namespace Collarobotion
     void Human::update(const Vector2 &p_mouse)
     {
         const auto center = static_cast<Vector2>(getPosition());
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointCircle(p_mouse, center, m_grabRadius))
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointCircle(p_mouse, center, m_grabRadius/12.0f))
         {
             m_isDragging = true;
             m_offset = {center.x - p_mouse.x, center.y - p_mouse.y};

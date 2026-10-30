@@ -33,7 +33,7 @@ namespace Collarobotion
         const Rectangle rect{p1x, p1y, thickness, length};
         constexpr Vector2 origin{thickness / 2.0f, 0.0f};
 
-        DrawRectanglePro(rect, origin, angle - 90.0f, m_color == Red ? RED : YELLOW);
+        DrawRectanglePro(rect, origin, angle - 90.0f, getZoneColor() == Red ? RED : YELLOW);
     }
 
     float ZoneSecurite::getTLo() const
@@ -44,6 +44,11 @@ namespace Collarobotion
     float ZoneSecurite::getTHi() const
     {
         return m_tHi;
+    }
+
+    ZoneColor ZoneSecurite::getZoneColor() const
+    {
+        return m_color;
     }
 
     void ZoneSecurite::setTHi(const float p_tHi)
