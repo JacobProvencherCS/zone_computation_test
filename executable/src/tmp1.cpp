@@ -1,4 +1,6 @@
 #include "Scene.h"
+#include "RobotSurRail.h"
+#include "Human.h"
 #include <memory>
 
 int main()
@@ -11,10 +13,10 @@ int main()
     Collarobotion::Point railPos2{1, 4};
 
     Collarobotion::Point humanPos1{1.0f, 1.0f};
-    Collarobotion::Point humanPos2{2.5f, 2.5f};
+    Collarobotion::Point humanPos2{0.f, 0.f};
 
-    constexpr float longueur{8.0f};
-    constexpr float orientation{90.0f};
+    constexpr float longueur{5.0f};
+    constexpr float orientation{0.f};
     constexpr float portee{1.0f};
     constexpr float tempsArret{1.0f};
     constexpr float humanSpeed{2.0f};

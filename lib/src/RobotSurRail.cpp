@@ -127,37 +127,40 @@ namespace Collarobotion
         const Point center = getPosition();
         const auto &[p1, p2] = getExtremityPositions();
 
-        // (1) checkClickPointCollision()
-        if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius) ||
-            CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius))
-            setResizingOrRotating(true);
-        else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius))
+        // (1) Grab: only on the press frame
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            setMovingAll(true);
-            setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
+            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius) ||
+                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius))
+            {
+                setResizingOrRotating(true);
+            }
+            else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius))
+            {
+                setMovingAll(true);
+                setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
+            }
         }
 
-        // (2) setStill()
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+        // (2) Release: robust even if the release frame is missed
+        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
         {
             setResizingOrRotating(false);
             setMovingAll(false);
+            return;
         }
 
-        // (3) move()
-        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        // (3) Move / resize
+        if (getResizingOrRotating())
         {
-            if (getResizingOrRotating())
-            {
-                const float dx = p_mouse.x - center.getX();
-                const float dy = p_mouse.y - center.getY();
-                setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
-                setOrientation(std::atan2(dy, dx));
-            } else
-            {
-                if (getMovingAll())
-                    setPosition(p_mouse.x + m_grabOffset.x, p_mouse.y + m_grabOffset.y);
-            }
+            const float dx = p_mouse.x - center.getX();
+            const float dy = p_mouse.y - center.getY();
+            setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
+            setOrientation(std::atan2(dy, dx));
+        }
+        else if (getMovingAll())
+        {
+            setPosition(p_mouse.x + m_grabOffset.x, p_mouse.y + m_grabOffset.y);
         }
     }
 
@@ -184,9 +187,8 @@ namespace Collarobotion
     void RobotSurRail::drawSecurityZones() const
     {
         for (ZoneColor color: {Red, Yellow})
-            for (const auto &[fst, snd]: m_zones.at(color))
-                return;
-                /* zoneSecurite.draw(this); */
+            for (const auto &[tLo, tHi]: m_zones.at(color))
+                ZoneSecurite{tLo, tHi, color}.draw(this);
     }
 
     void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)

@@ -4,6 +4,7 @@
 #include "Scene.h"
 #include "Human.h"
 #include "RobotSurRail.h"
+#include "Utils.h"
 
 namespace Collarobotion
 {
@@ -53,10 +54,10 @@ namespace Collarobotion
 
     void Scene::updateEntities() const
     {
-        const Vector2 mouse{GetMousePosition()};
-        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
-            for (const auto &entity: m_entities)
-                entity->update(mouse);
+        const Vector2 mouse = screenToWorld(static_cast<float>(GetMouseX()),
+                                            static_cast<float>(GetMouseY()));
+        for (const auto &entity: m_entities)
+            entity->update(mouse);
     }
 
     void Scene::updateSecurityZones() const
@@ -72,8 +73,8 @@ namespace Collarobotion
                 robotSurRails.push_back(robotSurRail);
         }
 
-        // for (const auto *robotSurRail: robotSurRails)
-        //      robotSurRail->updateSecurityZones(humans)
+        for (auto *robotSurRail: robotSurRails)
+            robotSurRail->updateSecurityZones(humans);
     }
 
     void Scene::drawEntities() const

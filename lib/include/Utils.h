@@ -28,7 +28,7 @@ namespace Collarobotion
         const std::pair<Point, Point> &p_segment,
         const std::pair<Point, float> &p_circle
     );
-    std::vector<std::pair<float, float> > merge1dIntervals(const std::vector<std::pair<float, float> > &p_zones);
+    std::vector<std::pair<float, float> > merge1dIntervals(std::vector<std::pair<float, float> > p_zones);
 }
 
 #endif //ZONE_COMPUTATION_TEST_UTILS_H
