@@ -1,0 +1,12 @@
+//
+// Created by jacpr on 2026-11-01.
+//
+
+#ifndef ZONE_COMPUTATION_TEST_CONTROLLER_H
+#define ZONE_COMPUTATION_TEST_CONTROLLER_H
+
+
+class Controller {};
+
+
+#endif //ZONE_COMPUTATION_TEST_CONTROLLER_H

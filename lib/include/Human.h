@@ -8,17 +8,17 @@ namespace Collarobotion
     class Human : public Entity
     {
     public:
-        Human(float p_x, float p_y, float p_speed);
-        Human(const Point &p_point, float p_speed);
+        Human(float p_x, float p_y);
+        explicit Human(const Point &p_point);
 
-        [[nodiscard]] const float &getSpeed() const;
-        void setSpeed(float p_speed);
+        static const float &getSpeed() ;
+        static void setSpeed(float p_speed);
 
         void update(const Vector2 &p_mouse) override;
         void draw() const override;
 
     private:
-        float m_speed;
+        inline static float m_speed = 2.0f;
         bool m_isDragging = false;
         Point m_offset{};
         Color m_couleur{BLUE};

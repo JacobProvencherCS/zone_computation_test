@@ -2,13 +2,17 @@
 # CUSTOM LIBRARY ==========================================================================
 set(
         APPLICATION_SOURCES
-        Scene.cpp
-        Point.cpp
-        Human.cpp
-        Entity.cpp
-        RobotSurRail.cpp
-        Utils.cpp
-        ZoneSecurite.cpp
+
+        domain/Scene.cpp
+        domain/Point.cpp
+        domain/Human.cpp
+        domain/Entity.cpp
+        domain/RobotSurRail.cpp
+        domain/Utils.cpp
+        domain/ZoneSecurite.cpp
+        domain/Controller.cpp
+
+        view/MainWindow.cpp
 )
 add_library(application_lib STATIC ${APPLICATION_SOURCES})
 target_include_directories(application_lib PUBLIC ${PROJECT_SOURCE_DIR}/lib/include)

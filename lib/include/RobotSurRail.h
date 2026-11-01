@@ -26,10 +26,10 @@ namespace Collarobotion
     {
     public:
         explicit RobotSurRail(const Point &p_pos,
-                              float p_longueur,
-                              float p_orientation,
-                              float p_portee,
-                              float p_tempsArret);
+                              float p_longueur = 5.0f,
+                              float p_orientation = 0.f,
+                              float p_portee = 1.0f,
+                              float p_tempsArret = 1.0f);
 
         [[nodiscard]] const float &getLongueur() const;
         [[nodiscard]] const float &getOrientation() const;

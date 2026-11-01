@@ -24,7 +24,7 @@ namespace Collarobotion
         virtual void draw() const = 0;
 
     protected:
-        float m_grabRadius{12.0f};
+        float m_grabRadius{1.0f};
         int m_dotRadius{6};
 
     private:

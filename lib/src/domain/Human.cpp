@@ -3,10 +3,10 @@
 
 namespace Collarobotion
 {
-    Human::Human(const float p_x, const float p_y, const float p_speed) : Entity(p_x, p_y), m_speed(p_speed) {}
-    Human::Human(const Point &p_point, const float p_speed) : Entity(p_point), m_speed(p_speed) {}
+    Human::Human(const float p_x, const float p_y) : Entity(p_x, p_y) {}
+    Human::Human(const Point &p_point) : Entity(p_point) {}
 
-    const float &Human::getSpeed() const
+    const float &Human::getSpeed()
     {
         return m_speed;
     }
@@ -19,7 +19,7 @@ namespace Collarobotion
     void Human::update(const Vector2 &p_mouse)
     {
         const auto center = static_cast<Vector2>(getPosition());
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointCircle(p_mouse, center, m_grabRadius/12.0f))
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointCircle(p_mouse, center, m_grabRadius / 12.0f))
         {
             m_isDragging = true;
             m_offset = {center.x - p_mouse.x, center.y - p_mouse.y};

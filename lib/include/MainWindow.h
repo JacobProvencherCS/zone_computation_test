@@ -1,0 +1,12 @@
+//
+// Created by jacpr on 2026-11-01.
+//
+
+#ifndef ZONE_COMPUTATION_TEST_MAINWINDOW_H
+#define ZONE_COMPUTATION_TEST_MAINWINDOW_H
+
+
+class MainWindow {};
+
+
+#endif //ZONE_COMPUTATION_TEST_MAINWINDOW_H

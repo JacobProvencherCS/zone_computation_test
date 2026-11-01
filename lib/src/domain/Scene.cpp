@@ -8,14 +8,11 @@
 
 namespace Collarobotion
 {
-    Scene::Scene(const int p_screenWidth, const int p_screenHeight, const float p_facteurMultiplicatif)
+    Scene::Scene(const int p_screenWidth, const int p_screenHeight)
         : m_screenWidth(p_screenWidth),
-          m_screenHeight(p_screenHeight),
-          m_offsetX(static_cast<float>(m_screenWidth) / 2.0f - 150.0f),
-          m_offsetY(static_cast<float>(m_screenHeight) / 2.0f + 50.0f),
-          m_facteurMultiplicatif(p_facteurMultiplicatif)
+          m_screenHeight(p_screenHeight)
     {
-        InitWindow(p_screenWidth, p_screenHeight, "Zone de danger - segment robot / cercle humain");
+        InitWindow(SCREENWIDTH, SCREENHEIGHT, "Zone de danger - segment robot / cercle humain");
         SetTargetFPS(60);
     }
 

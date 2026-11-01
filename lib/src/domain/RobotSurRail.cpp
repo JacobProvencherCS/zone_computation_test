@@ -111,7 +111,7 @@ namespace Collarobotion
         for (const auto &human: p_humans)
         {
             const float radius{
-                human->getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : FACTEUR_MULTIPLICATIF)
+                Human::getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : FACTEUR_MULTIPLICATIF)
                 +
                 getPortee() * static_cast<float>(p_inclurePortee)
             };
@@ -179,10 +179,13 @@ namespace Collarobotion
         const Rectangle rect{p1.x, p1.y, thickness, length};
         constexpr Vector2 origin{thickness / 2.0f, 0.0f};
 
-        DrawRectanglePro(rect, origin, angle - 90.0f, GREEN);
+        DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
+
         DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
         DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
+
         drawSecurityZones();
+
         DrawCircleV(worldToScreen(getPosition()), static_cast<float>(m_dotRadius), m_color);
     }
 

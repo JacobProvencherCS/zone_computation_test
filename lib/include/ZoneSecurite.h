@@ -10,7 +10,7 @@ namespace Collarobotion
     class ZoneSecurite
     {
     public:
-        ZoneSecurite(const float &p_tLo, const float &p_tHi, const ZoneColor &p_color);
+        ZoneSecurite(const float &p_tLo, const float &p_tHi, const ZoneColor &p_color = Green);
         ~ZoneSecurite();
 
         [[nodiscard]] float getTLo() const;
