@@ -45,6 +45,11 @@ namespace Collarobotion
         return m_isMovingAll;
     }
 
+    const Color &RobotSurRail::getColor() const
+    {
+        return m_color;
+    }
+
     const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color)
     {
         return m_zones.at(p_color);
@@ -122,6 +127,11 @@ namespace Collarobotion
         return merge1dIntervals(intervals);
     }
 
+    void RobotSurRail::accept(const IEntityVisitor &p_visitor) const
+    {
+        p_visitor.visit(*this);
+    }
+
     // todo : change to 'CheckCollisionPointLine()' --> make new helper method 'distancePointSegment()'
     void RobotSurRail::update(const Vector2 &p_mouse)
     {
@@ -131,12 +141,11 @@ namespace Collarobotion
         // (1) Grab: only on the press frame
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius/12.0f) ||
-                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius/12.0f))
+            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius / 12.0f) ||
+                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius / 12.0f))
             {
                 setResizingOrRotating(true);
-            }
-            else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius/12.0f))
+            } else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius / 12.0f))
             {
                 setMovingAll(true);
                 setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
@@ -158,43 +167,42 @@ namespace Collarobotion
             const float dy = p_mouse.y - center.getY();
             setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
             setOrientation(std::atan2(dy, dx));
-        }
-        else if (getMovingAll())
+        } else if (getMovingAll())
         {
             setPosition(p_mouse.x + m_grabOffset.x, p_mouse.y + m_grabOffset.y);
         }
     }
 
-    void RobotSurRail::draw() const
-    {
-        const auto &[fst, snd] = getExtremityPositions();
-        const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
-        const Vector2 p2{worldToScreen(snd.getX(), snd.getY())};
-
-        const float dx = p2.x - p1.x;
-        const float dy = p2.y - p1.y;
-        const float length = std::sqrt(dx * dx + dy * dy);
-        const float angle = std::atan2(dy, dx) * (180.0f / PI);
-        constexpr float thickness = 40.0f;
-        const Rectangle rect{p1.x, p1.y, thickness, length};
-        constexpr Vector2 origin{thickness / 2.0f, 0.0f};
-
-        DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
-
-        DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
-        DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
-
-        drawSecurityZones();
-
-        DrawCircleV(worldToScreen(getPosition()), static_cast<float>(m_dotRadius), m_color);
-    }
-
-    void RobotSurRail::drawSecurityZones() const
-    {
-        for (ZoneColor color: {Yellow, Red})
-            for (const auto &[tLo, tHi]: m_zones.at(color))
-                ZoneSecurite{tLo, tHi, color}.draw(this);
-    }
+    // void RobotSurRail::draw() const
+    // {
+    //     const auto &[fst, snd] = getExtremityPositions();
+    //     const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
+    //     const Vector2 p2{worldToScreen(snd.getX(), snd.getY())};
+    //
+    //     const float dx = p2.x - p1.x;
+    //     const float dy = p2.y - p1.y;
+    //     const float length = std::sqrt(dx * dx + dy * dy);
+    //     const float angle = std::atan2(dy, dx) * (180.0f / PI);
+    //     constexpr float thickness = 40.0f;
+    //     const Rectangle rect{p1.x, p1.y, thickness, length};
+    //     constexpr Vector2 origin{thickness / 2.0f, 0.0f};
+    //
+    //     DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
+    //
+    //     DrawCircleV(p1, static_cast<float>(m_dotRadius), m_color);
+    //     DrawCircleV(p2, static_cast<float>(m_dotRadius), m_color);
+    //
+    //     drawSecurityZones();
+    //
+    //     DrawCircleV(worldToScreen(getPosition()), static_cast<float>(m_dotRadius), m_color);
+    // }
+    //
+    // void RobotSurRail::drawSecurityZones() const
+    // {
+    //     for (ZoneColor color: {Yellow, Red})
+    //         for (const auto &[tLo, tHi]: m_zones.at(color))
+    //             ZoneSecurite{tLo, tHi, color}.draw(this);
+    // }
 
     void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)
     {

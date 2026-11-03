@@ -2,18 +2,18 @@
 #define ZONE_COMPUTATION_TEST_ENTITY_H
 
 
-#include "Point.h"
+#include "IEntityReadOnly.h"
 
 namespace Collarobotion
 {
-    class Entity
+    class Entity : public IEntityReadOnly
     {
     public:
-        virtual ~Entity() = default;
+        ~Entity() override = default;
         explicit Entity(const Point &p_point);
         explicit Entity(float x, float y);
 
-        [[nodiscard]] const Point &getPosition() const;
+        [[nodiscard]] const Point &getPosition() const override;
 
         void setPosition(const Point &p_point);
         void setPosition(float p_x, float p_y);
@@ -21,7 +21,9 @@ namespace Collarobotion
         void setY(float p_y);
 
         virtual void update(const Vector2 &p_mouse) = 0;
-        virtual void draw() const = 0;
+        void accept(const IEntityVisitor &p_visitor) const override = 0;
+
+        // virtual void draw() const = 0;
 
     protected:
         float m_grabRadius{1.0f};

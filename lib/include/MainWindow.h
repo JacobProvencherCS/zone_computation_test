@@ -1,12 +1,27 @@
-//
-// Created by jacpr on 2026-11-01.
-//
-
 #ifndef ZONE_COMPUTATION_TEST_MAINWINDOW_H
 #define ZONE_COMPUTATION_TEST_MAINWINDOW_H
 
+#include <vector>
+#include <memory>
 
-class MainWindow {};
+#include "Entity.h"
+#include "Renderer.h"
+
+namespace Collarobotion
+{
+    class MainWindow
+    {
+    public:
+        MainWindow(int p_screenWidth, int p_screenHeight);
+        ~MainWindow();
+        void draw(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const;
+
+    private:
+        int m_screenWidth;
+        int m_screenHeight;
+        Renderer m_renderer;
+    };
+}
 
 
 #endif //ZONE_COMPUTATION_TEST_MAINWINDOW_H

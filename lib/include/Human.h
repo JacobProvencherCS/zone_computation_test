@@ -11,11 +11,12 @@ namespace Collarobotion
         Human(float p_x, float p_y);
         explicit Human(const Point &p_point);
 
-        static const float &getSpeed() ;
+        static const float &getSpeed();
+        [[nodiscard]] const Color &getColor() const;
         static void setSpeed(float p_speed);
 
-        void update(const Vector2 &p_mouse) override;
-        void draw() const override;
+        void update(const Vector2 &p_mouseClick) override;
+        void accept(const IEntityVisitor &p_visitor) const override;
 
     private:
         inline static float m_speed = 2.0f;

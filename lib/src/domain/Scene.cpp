@@ -8,40 +8,15 @@
 
 namespace Collarobotion
 {
-    Scene::Scene(const int p_screenWidth, const int p_screenHeight)
-        : m_screenWidth(p_screenWidth),
-          m_screenHeight(p_screenHeight)
-    {
-        InitWindow(SCREENWIDTH, SCREENHEIGHT, "Zone de danger - segment robot / cercle humain");
-        SetTargetFPS(60);
-    }
+    Scene::Scene() = default;
 
-    Scene::~Scene()
-    {
-        CloseWindow();
-    }
+    Scene::~Scene() = default;
 
-    void Scene::operator()() const
+    const std::vector<std::unique_ptr<IEntityReadOnly> > &Scene::getEntities() const
     {
-        run();
-    }
 
-    void Scene::run() const
-    {
-        while (!WindowShouldClose())
-            update();
-    }
 
-    void Scene::update() const
-    {
-        updateEntities();
-        updateSecurityZones();
-        drawEntities();
-    }
-
-    const std::vector<std::unique_ptr<Entity> > &Scene::getEntities() const
-    {
-        return m_entities;
+        // return m_entities;
     }
 
     void Scene::addEntity(std::unique_ptr<Entity> p_entity)
@@ -71,16 +46,5 @@ namespace Collarobotion
 
         for (auto *robotSurRail: robotSurRails)
             robotSurRail->updateSecurityZones(humans);
-    }
-
-    void Scene::drawEntities() const
-    {
-        BeginDrawing();
-        ClearBackground(RAYWHITE);
-
-        for (auto &entity: m_entities)
-            entity->draw();
-
-        EndDrawing();
     }
 }
