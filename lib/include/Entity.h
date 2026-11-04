@@ -23,8 +23,6 @@ namespace Collarobotion
         virtual void update(const Vector2 &p_mouse) = 0;
         void accept(const IEntityVisitor &p_visitor) const override = 0;
 
-        // virtual void draw() const = 0;
-
     protected:
         float m_grabRadius{1.0f};
         int m_dotRadius{6};

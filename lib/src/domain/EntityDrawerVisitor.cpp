@@ -38,13 +38,11 @@ namespace Collarobotion
         DrawCircleV(p1, static_cast<float>(m_dotRadius), p_robotSurRail.getColor());
         DrawCircleV(p2, static_cast<float>(m_dotRadius), p_robotSurRail.getColor());
 
-        // drawSecurityZones();
-
         DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(m_dotRadius),
                     p_robotSurRail.getColor());
 
-        // for (ZoneColor color: {Yellow, Red})
-        //     for (const auto &[tLo, tHi]: m_zones.at(color))
-        //         ZoneSecurite{tLo, tHi, color}.draw(this);
+        for (ZoneColor color: {Yellow, Red})
+            for (const auto &[tLo, tHi]: p_robotSurRail.getZones(color))
+                ZoneSecurite{tLo, tHi, color}.draw(&p_robotSurRail);
     }
 }

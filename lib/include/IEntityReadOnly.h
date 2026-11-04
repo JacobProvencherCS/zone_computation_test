@@ -11,8 +11,8 @@ namespace Collarobotion
     {
     public:
         virtual ~IEntityReadOnly() = default;
-        [[nodiscard]] virtual const Point &getPosition() const = 0;
         virtual void accept(const IEntityVisitor &p_visitor) const = 0;
+        [[nodiscard]] virtual const Point &getPosition() const = 0;
     };
 }
 

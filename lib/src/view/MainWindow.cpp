@@ -2,6 +2,8 @@
 
 #include "MainWindow.h"
 
+#include "Utils.h"
+
 namespace Collarobotion
 {
     MainWindow::MainWindow(int p_screenWidth, int p_screenHeight) : m_screenWidth(p_screenWidth),
@@ -19,5 +21,10 @@ namespace Collarobotion
     void MainWindow::draw(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const
     {
         m_renderer.drawEntities(p_entities);
+    }
+
+    Vector2 MainWindow::getMouseWorld()
+    {
+        return screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
     }
 }

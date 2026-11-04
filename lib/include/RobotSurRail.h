@@ -47,7 +47,7 @@ namespace Collarobotion
         [[nodiscard]] const bool &getResizingOrRotating() const;
         [[nodiscard]] const bool &getMovingAll() const;
         [[nodiscard]] const Color &getColor() const;
-        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color);
+        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color) const;
 
         void setLongueur(float p_tempsArret);
         void setOrientation(float p_orientation);

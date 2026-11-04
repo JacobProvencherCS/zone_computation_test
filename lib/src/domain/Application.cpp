@@ -20,10 +20,8 @@ namespace Collarobotion
     {
         while (!WindowShouldClose())
         {
-            m_scene.updateEntities();
+            m_scene.updateEntities(MainWindow::getMouseWorld());
             m_scene.updateSecurityZones();
-
-            // TODO : implement the getEntities() method so that it returns List<IEntityReadOnly>
             m_window.draw(m_scene.getEntities());
         }
     }

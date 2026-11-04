@@ -14,9 +14,8 @@ namespace Collarobotion
 
     const std::vector<std::unique_ptr<IEntityReadOnly> > &Scene::getEntities() const
     {
-
-
-        // return m_entities;
+        // TODO : implement here demain matin !
+        return m_entities;
     }
 
     void Scene::addEntity(std::unique_ptr<Entity> p_entity)
@@ -24,11 +23,10 @@ namespace Collarobotion
         m_entities.push_back(std::move(p_entity));
     }
 
-    void Scene::updateEntities() const
+    void Scene::updateEntities(const Vector2 &p_newPosition) const
     {
-        const Vector2 mouse = screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
         for (const auto &entity: m_entities)
-            entity->update(mouse);
+            entity->update(p_newPosition);
     }
 
     void Scene::updateSecurityZones() const

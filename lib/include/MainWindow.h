@@ -14,6 +14,8 @@ namespace Collarobotion
     public:
         MainWindow(int p_screenWidth, int p_screenHeight);
         ~MainWindow();
+
+        [[nodiscard]] static Vector2 getMouseWorld();
         void draw(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const;
 
     private:

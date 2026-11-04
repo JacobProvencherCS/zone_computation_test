@@ -16,7 +16,7 @@ namespace Collarobotion
 
         [[nodiscard]] const std::vector<std::unique_ptr<Entity> > &getEntities() const;
 
-        void updateEntities() const;
+        void updateEntities(const Vector2 &p_newPosition) const;
         void updateSecurityZones() const;
         void addEntity(std::unique_ptr<Entity> p_entity);
         void removeEntity(std::unique_ptr<Entity> p_entity);
