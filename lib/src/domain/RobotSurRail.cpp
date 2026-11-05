@@ -1,9 +1,7 @@
 #include <cmath>
-
-#include "domain/RobotSurRail.h"
-#include "domain/IEntityReadOnlyVisitor.h"
-#include "domain/Scene.h"
-#include "domain/Utils.h"
+#include "RobotSurRail.h"
+#include "Scene.h"
+#include "Utils.h"
 
 namespace Collarobotion
 {
@@ -17,34 +15,39 @@ namespace Collarobotion
                                                            m_portee(p_portee),
                                                            m_tempsArret(p_tempsArret) {}
 
-    float RobotSurRail::getLongueur() const
+    const float &RobotSurRail::getLongueur() const
     {
         return m_longueur;
     }
 
-    float RobotSurRail::getOrientation() const
+    const float &RobotSurRail::getOrientation() const
     {
         return m_orientation;
     }
 
-    float RobotSurRail::getPortee() const
+    const float &RobotSurRail::getPortee() const
     {
         return m_portee;
     }
 
-    float RobotSurRail::getTempsArret() const
+    const float &RobotSurRail::getTempsArret() const
     {
         return m_tempsArret;
     }
 
-    bool RobotSurRail::getResizingOrRotating() const
+    const bool &RobotSurRail::getResizingOrRotating() const
     {
         return m_isResizingOrRotating;
     }
 
-    bool RobotSurRail::getMovingAll() const
+    const bool &RobotSurRail::getMovingAll() const
     {
         return m_isMovingAll;
+    }
+
+    const Color &RobotSurRail::getColor() const
+    {
+        return m_color;
     }
 
     const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color) const
@@ -104,7 +107,6 @@ namespace Collarobotion
         m_zones[p_color] = p_zones;
     }
 
-    // TODO: have a ZoneCalculator outside of any class.
     std::vector<std::pair<float, float> > RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                              ZoneColor p_color,
                                                                              bool p_inclurePortee) const
@@ -124,15 +126,11 @@ namespace Collarobotion
         return merge1dIntervals(intervals);
     }
 
-    void RobotSurRail::accept(const IEntityReadOnlyVisitor &p_visitor) const
+    void RobotSurRail::accept(const IEntityVisitor &p_visitor) const
     {
         p_visitor.visit(*this);
     }
 
-<<<<<<< HEAD
-    // TODO: contains some `view` code... fix that
-=======
->>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
     void RobotSurRail::update(const PointerState &p_pointer)
     {
         const Point center = getPosition();

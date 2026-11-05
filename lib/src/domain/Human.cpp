@@ -1,8 +1,5 @@
-#include "domain/Human.h"
-
-#include "domain/IEntityEditorVisitor.h"
-#include "domain/IEntityReadOnlyVisitor.h"
-#include "domain/Utils.h"
+#include "Human.h"
+#include "Utils.h"
 
 namespace Collarobotion
 {
@@ -14,25 +11,21 @@ namespace Collarobotion
         return m_speed;
     }
 
+    const Color &Human::getColor() const
+    {
+        return m_couleur;
+    }
+
     void Human::setSpeed(const float p_speed)
     {
         m_speed = p_speed;
     }
 
-<<<<<<< HEAD
-
-    // TODO: contains some `view` code... fix that
-    void Human::update(const PointerState &p_pointer)
-    {
-        if (const Point currentPosition = getPosition();
-            p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
-=======
     void Human::update(const PointerState &p_pointer)
     {
         const Point currentPosition = getPosition();
 
         if (p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
->>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
         {
             m_isDragging = true;
             m_offset = currentPosition - p_pointer.position;
@@ -45,16 +38,8 @@ namespace Collarobotion
             setPosition(p_pointer.position + m_offset);
     }
 
-    void Human::accept(const IEntityReadOnlyVisitor &p_visitor) const
+    void Human::accept(const IEntityVisitor &p_visitor) const
     {
         p_visitor.visit(*this);
     }
-<<<<<<< HEAD
-
-    void Human::accept(IEntityEditorVisitor &p_visitor)
-    {
-        p_visitor.visit(*this);
-    }
-=======
->>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
 }

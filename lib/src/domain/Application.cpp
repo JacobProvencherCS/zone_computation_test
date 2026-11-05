@@ -1,29 +1,26 @@
-#include "domain/Application.h"
+#include "Application.h"
 
 namespace Collarobotion
 {
-    Application::Application(const int p_screenWidth,
-                             const int p_screenHeight) : m_window(p_screenWidth, p_screenHeight) {}
+    Application::Application(const int p_screenWidth, const int p_screenHeight) : m_scene(),
+        m_window(p_screenWidth, p_screenHeight) {}
 
-    void Application::operator()()
+    void Application::operator()() const
     {
-        mainloop();
+        update();
     }
 
-    void Application::addEntity(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
+    // will become one day `addEntity(pixel coordinate)`
+    void Application::addEntity(std::unique_ptr<Entity> p_entity)
     {
-        m_controller.addEntityAt(p_position, p_entityId, p_type);
+        m_scene.addEntity(std::move(p_entity));
     }
 
-    void Application::mainloop()
+    void Application::update() const
     {
         while (!WindowShouldClose())
         {
-<<<<<<< HEAD
-            m_controller.updateScene(MainWindow::getPointerState());
-=======
             m_scene.updateEntities(MainWindow::getPointerState());
->>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }
