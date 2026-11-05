@@ -3,8 +3,12 @@
 
 #include <vector>
 
+<<<<<<< HEAD:lib/include/view/MainWindow.h
 #include "domain/Entity.h"
 
+=======
+#include "Entity.h"
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/MainWindow.h
 #include "PointerState.h"
 #include "Renderer.h"
 

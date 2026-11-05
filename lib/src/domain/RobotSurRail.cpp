@@ -129,7 +129,10 @@ namespace Collarobotion
         p_visitor.visit(*this);
     }
 
+<<<<<<< HEAD
     // TODO: contains some `view` code... fix that
+=======
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
     void RobotSurRail::update(const PointerState &p_pointer)
     {
         const Point center = getPosition();

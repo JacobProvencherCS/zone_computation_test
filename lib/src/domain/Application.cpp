@@ -19,7 +19,11 @@ namespace Collarobotion
     {
         while (!WindowShouldClose())
         {
+<<<<<<< HEAD
             m_controller.updateScene(MainWindow::getPointerState());
+=======
+            m_scene.updateEntities(MainWindow::getPointerState());
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }

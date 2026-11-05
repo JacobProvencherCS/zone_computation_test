@@ -20,10 +20,15 @@ namespace Collarobotion
     {
         std::vector<const IEntityReadOnly *> view;
         view.reserve(m_entities.size());
+<<<<<<< HEAD
 
         // m_entities est vector<pair<id, unique_ptr<Entity>>>
         for (const auto &entityPtr: m_entities | std::views::values)
             view.push_back(entityPtr.get());
+=======
+        for (const auto &entity: m_entities)
+            view.push_back(entity.get());
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
 
         return view;
     }
@@ -33,6 +38,7 @@ namespace Collarobotion
         m_entities.emplace_back(p_entityId, EntityFactory::create(p_type, p_position));
     }
 
+<<<<<<< HEAD
     std::unique_ptr<IShapeEditor> Scene::tryGrabShape(const Point &p_pointer)
     {
         ShapeEditorVisitor visitor(p_pointer);
@@ -68,14 +74,25 @@ namespace Collarobotion
     {
         for (const auto &entityPtr: m_entities | std::views::values)
             entityPtr->update(p_pointer);
+=======
+    void Scene::updateEntities(const PointerState &p_pointer) const
+    {
+        for (const auto &entity: m_entities)
+            entity->update(p_pointer);
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
     }
 
     template<typename T>
     std::vector<T *> Scene::collect() const
     {
         std::vector<T *> view;
+<<<<<<< HEAD
         for (const auto &entityPtr: m_entities | std::views::values)
             if (auto *typed = dynamic_cast<T *>(entityPtr.get()))
+=======
+        for (const auto &entity: m_entities)
+            if (auto *typed = dynamic_cast<T *>(entity.get()))
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern)
                 view.push_back(typed);
 
         return view;

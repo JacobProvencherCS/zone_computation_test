@@ -3,7 +3,11 @@
 
 
 #include "IEntityReadOnly.h"
+<<<<<<< HEAD:lib/include/domain/Entity.h
 #include "view/PointerState.h"
+=======
+#include "PointerState.h"
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/Entity.h
 
 namespace Collarobotion
 {
@@ -25,8 +29,12 @@ namespace Collarobotion
         void setY(float p_y);
 
         virtual void update(const PointerState &p_pointer) = 0;
+<<<<<<< HEAD:lib/include/domain/Entity.h
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override = 0;
         void accept(IEntityEditorVisitor &p_visitor) override = 0;
+=======
+        void accept(const IEntityVisitor &p_visitor) const override = 0;
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/Entity.h
 
     private:
         Point m_position;

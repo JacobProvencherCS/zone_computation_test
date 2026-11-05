@@ -27,6 +27,10 @@ namespace Collarobotion
                               float p_portee = 1.0f,
                               float p_tempsArret = 1.0f);
 
+<<<<<<< HEAD:lib/include/domain/RobotSurRail.h
+=======
+        void update(const PointerState &p_pointer) override;
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/RobotSurRail.h
         void updateSecurityZones(const std::vector<Human *> &p_humans);
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
 
@@ -42,6 +46,12 @@ namespace Collarobotion
         void setOrientation(float p_orientation);
         void setPortee(float p_portee);
         void setTempsArret(float p_tempsArret);
+<<<<<<< HEAD:lib/include/domain/RobotSurRail.h
+=======
+        void setResizingOrRotating(bool p_isResizingOrRotating);
+        void setMovingAll(bool p_isMovingAll);
+        void setGrabOffset(const Point &p_point);
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/RobotSurRail.h
         void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
 
         // TODO `view` methods...
@@ -70,7 +80,15 @@ namespace Collarobotion
         // TODO `view` attributes...
         bool m_isResizingOrRotating = false;
         bool m_isMovingAll = false;
+<<<<<<< HEAD:lib/include/domain/RobotSurRail.h
         Point m_grabOffset;
+=======
+
+        Point m_grabOffset;
+        Color m_color{BLACK};
+
+        std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
+>>>>>>> ca7e0a5 (Reussir a faire fonctionner le programme avec le Visitor Pattern):lib/include/RobotSurRail.h
     };
 }
 
