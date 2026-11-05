@@ -2,9 +2,9 @@
 #define ZONE_COMPUTATION_TEST_MAINWINDOW_H
 
 #include <vector>
-#include <memory>
 
 #include "Entity.h"
+#include "PointerState.h"
 #include "Renderer.h"
 
 namespace Collarobotion
@@ -15,8 +15,10 @@ namespace Collarobotion
         MainWindow(int p_screenWidth, int p_screenHeight);
         ~MainWindow();
 
-        [[nodiscard]] static Vector2 getMouseWorld();
-        void draw(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const;
+        [[nodiscard]] static Point getMouseWorld();
+        [[nodiscard]] static PointerState getPointerState();
+
+        void draw(const std::vector<const IEntityReadOnly *> &p_entities) const;
 
     private:
         int m_screenWidth;

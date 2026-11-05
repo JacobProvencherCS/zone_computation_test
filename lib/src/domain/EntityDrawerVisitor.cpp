@@ -11,7 +11,7 @@ namespace Collarobotion
     void EntityDrawerVisitor::visit(const Human &p_human) const
     {
         const Vector2 humansPosToScreen{worldToScreen(p_human.getPosition().getX(), p_human.getPosition().getY())};
-        DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), p_human.getColor());
+        DrawCircleV(humansPosToScreen, static_cast<float>(k_dotRadius), p_human.getColor());
         DrawText("human",
                  static_cast<int>(humansPosToScreen.x) + 10,
                  static_cast<int>(humansPosToScreen.y) - 10,
@@ -35,14 +35,16 @@ namespace Collarobotion
 
         DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
 
-        DrawCircleV(p1, static_cast<float>(m_dotRadius), p_robotSurRail.getColor());
-        DrawCircleV(p2, static_cast<float>(m_dotRadius), p_robotSurRail.getColor());
-
-        DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(m_dotRadius),
-                    p_robotSurRail.getColor());
+        DrawCircleV(p1, static_cast<float>(k_dotRadius), p_robotSurRail.getColor());
+        DrawCircleV(p2, static_cast<float>(k_dotRadius), p_robotSurRail.getColor());
 
         for (ZoneColor color: {Yellow, Red})
             for (const auto &[tLo, tHi]: p_robotSurRail.getZones(color))
                 ZoneSecurite{tLo, tHi, color}.draw(&p_robotSurRail);
+
+        DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius),
+                    p_robotSurRail.getColor());
+
+
     }
 }

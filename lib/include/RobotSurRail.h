@@ -31,7 +31,7 @@ namespace Collarobotion
                               float p_portee = 1.0f,
                               float p_tempsArret = 1.0f);
 
-        void update(const Vector2 &p_mouse) override;
+        void update(const PointerState &p_pointer) override;
         void updateSecurityZones(const std::vector<Human *> &p_humans);
         std::vector<std::pair<float, float> > computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                    ZoneColor p_color,
@@ -55,7 +55,7 @@ namespace Collarobotion
         void setTempsArret(float p_tempsArret);
         void setResizingOrRotating(bool p_isResizingOrRotating);
         void setMovingAll(bool p_isMovingAll);
-        void setGrabOffset(float p_x, float p_y);
+        void setGrabOffset(const Point &p_point);
         void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
 
     private:
@@ -66,7 +66,7 @@ namespace Collarobotion
         bool m_isResizingOrRotating = false;
         bool m_isMovingAll = false;
 
-        Vector2 m_grabOffset{};
+        Point m_grabOffset;
         Color m_color{BLACK};
 
         std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;

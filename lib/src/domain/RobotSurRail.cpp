@@ -97,10 +97,9 @@ namespace Collarobotion
         m_isMovingAll = p_isMovingAll;
     }
 
-    void RobotSurRail::setGrabOffset(float p_x, float p_y)
+    void RobotSurRail::setGrabOffset(const Point &p_point)
     {
-        m_grabOffset.x = p_x;
-        m_grabOffset.y = p_y;
+        m_grabOffset = p_point;
     }
 
     void RobotSurRail::setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
@@ -116,7 +115,7 @@ namespace Collarobotion
         for (const auto &human: p_humans)
         {
             const float radius{
-                Human::getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : FACTEUR_MULTIPLICATIF)
+                Human::getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : k_facteurMultiplicatif)
                 +
                 getPortee() * static_cast<float>(p_inclurePortee)
             };
@@ -132,28 +131,27 @@ namespace Collarobotion
         p_visitor.visit(*this);
     }
 
-    // todo : change to 'CheckCollisionPointLine()' --> make new helper method 'distancePointSegment()'
-    void RobotSurRail::update(const Vector2 &p_mouse)
+    void RobotSurRail::update(const PointerState &p_pointer)
     {
         const Point center = getPosition();
         const auto &[p1, p2] = getExtremityPositions();
 
         // (1) Grab: only on the press frame
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        if (p_pointer.justPressed)
         {
-            if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p1), m_grabRadius / 12.0f) ||
-                CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(p2), m_grabRadius / 12.0f))
+            if (isCollision(p1 - p_pointer.position, k_grabRadius) ||
+                isCollision(p2 - p_pointer.position, k_grabRadius))
             {
                 setResizingOrRotating(true);
-            } else if (CheckCollisionPointCircle(p_mouse, static_cast<Vector2>(center), m_grabRadius / 12.0f))
+            } else if (isCollision(center - p_pointer.position, k_grabRadius))
             {
                 setMovingAll(true);
-                setGrabOffset(center.getX() - p_mouse.x, center.getY() - p_mouse.y);
+                setGrabOffset(center - p_pointer.position);
             }
         }
 
         // (2) Release: robust even if the release frame is missed
-        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        if (!p_pointer.isDown)
         {
             setResizingOrRotating(false);
             setMovingAll(false);
@@ -163,13 +161,12 @@ namespace Collarobotion
         // (3) Move / resize
         if (getResizingOrRotating())
         {
-            const float dx = p_mouse.x - center.getX();
-            const float dy = p_mouse.y - center.getY();
-            setLongueur(std::sqrt(dx * dx + dy * dy) * 2.0f);
-            setOrientation(std::atan2(dy, dx));
+            const Point delta = p_pointer.position - center;
+            setLongueur(2 * std::hypot(delta.getX(), delta.getY()));
+            setOrientation(std::atan2(delta.getY(), delta.getX()));
         } else if (getMovingAll())
         {
-            setPosition(p_mouse.x + m_grabOffset.x, p_mouse.y + m_grabOffset.y);
+            setPosition(p_pointer.position + m_grabOffset);
         }
     }
 

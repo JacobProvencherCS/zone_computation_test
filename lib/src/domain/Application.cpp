@@ -20,7 +20,7 @@ namespace Collarobotion
     {
         while (!WindowShouldClose())
         {
-            m_scene.updateEntities(MainWindow::getMouseWorld());
+            m_scene.updateEntities(MainWindow::getPointerState());
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }

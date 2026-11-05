@@ -4,7 +4,7 @@ namespace Collarobotion
 {
     Renderer::Renderer() = default;
 
-    void Renderer::drawEntities(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const
+    void Renderer::drawEntities(const std::vector<const IEntityReadOnly *> &p_entities) const
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);

@@ -12,10 +12,14 @@ namespace Collarobotion
 
     Scene::~Scene() = default;
 
-    const std::vector<std::unique_ptr<IEntityReadOnly> > &Scene::getEntities() const
+    std::vector<const IEntityReadOnly *> Scene::getEntities() const
     {
-        // TODO : implement here demain matin !
-        return m_entities;
+        std::vector<const IEntityReadOnly *> view;
+        view.reserve(m_entities.size());
+        for (const auto &entity: m_entities)
+            view.push_back(entity.get());
+
+        return view;
     }
 
     void Scene::addEntity(std::unique_ptr<Entity> p_entity)
@@ -23,26 +27,27 @@ namespace Collarobotion
         m_entities.push_back(std::move(p_entity));
     }
 
-    void Scene::updateEntities(const Vector2 &p_newPosition) const
+    void Scene::updateEntities(const PointerState &p_pointer) const
     {
         for (const auto &entity: m_entities)
-            entity->update(p_newPosition);
+            entity->update(p_pointer);
+    }
+
+    template<typename T>
+    std::vector<T *> Scene::collect() const
+    {
+        std::vector<T *> view;
+        for (const auto &entity: m_entities)
+            if (auto *typed = dynamic_cast<T *>(entity.get()))
+                view.push_back(typed);
+
+        return view;
     }
 
     void Scene::updateSecurityZones() const
     {
-        std::vector<Human *> humans;
-        std::vector<RobotSurRail *> robotSurRails;
-
-        for (auto &entity: m_entities)
-        {
-            if (auto *human = dynamic_cast<Human *>(entity.get()))
-                humans.push_back(human);
-            else if (auto *robotSurRail = dynamic_cast<RobotSurRail *>(entity.get()))
-                robotSurRails.push_back(robotSurRail);
-        }
-
-        for (auto *robotSurRail: robotSurRails)
+        const std::vector<Human *> humans = collect<Human>();
+        for (auto *robotSurRail: collect<RobotSurRail>())
             robotSurRail->updateSecurityZones(humans);
     }
 }

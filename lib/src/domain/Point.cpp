@@ -30,4 +30,30 @@ namespace Collarobotion
     {
         m_y = p_y;
     }
+
+    Point &Point::operator+=(const Point &p_rhs)
+    {
+        m_x += p_rhs.m_x;
+        m_y += p_rhs.m_y;
+        return *this;
+    }
+
+    Point &Point::operator-=(const Point &p_rhs)
+    {
+        m_x -= p_rhs.m_x;
+        m_y -= p_rhs.m_y;
+        return *this;
+    }
+
+    Point operator+(Point p_lhs, const Point &p_rhs)
+    {
+        p_lhs += p_rhs;
+        return p_lhs;
+    }
+
+    Point operator-(Point p_lhs, const Point &p_rhs)
+    {
+        p_lhs -= p_rhs;
+        return p_lhs;
+    }
 }

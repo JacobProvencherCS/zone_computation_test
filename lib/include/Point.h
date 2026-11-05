@@ -8,13 +8,23 @@ namespace Collarobotion
     class Point
     {
     public:
+
         Point();
         Point(float p_x, float p_y);
+
         [[nodiscard]] explicit operator Vector2() const;
+
         [[nodiscard]] const float &getX() const;
         [[nodiscard]] const float &getY() const;
+
         void setX(float p_x);
         void setY(float p_y);
+
+        Point &operator+=(const Point &p_rhs);
+        Point &operator-=(const Point &p_rhs);
+
+        friend Point operator+(Point p_lhs, const Point &p_rhs);
+        friend Point operator-(Point p_lhs, const Point &p_rhs);
 
     private:
         float m_x{};

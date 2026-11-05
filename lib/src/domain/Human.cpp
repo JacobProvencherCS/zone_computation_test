@@ -21,36 +21,25 @@ namespace Collarobotion
         m_speed = p_speed;
     }
 
-    void Human::update(const Vector2 &p_mouseClick)
+    void Human::update(const PointerState &p_pointer)
     {
-        const auto currentPosition = static_cast<Vector2>(getPosition());
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointCircle(p_mouseClick, currentPosition, m_grabRadius / 12.0f))
+        const Point currentPosition = getPosition();
+
+        if (p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
         {
             m_isDragging = true;
-            m_offset = {currentPosition.x - p_mouseClick.x, currentPosition.y - p_mouseClick.y};
+            m_offset = currentPosition - p_pointer.position;
         }
-        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+
+        if (!p_pointer.isDown)
             m_isDragging = false;
 
         if (m_isDragging)
-            setPosition(p_mouseClick.x + m_offset.getX(), p_mouseClick.y + m_offset.getY());
+            setPosition(p_pointer.position + m_offset);
     }
 
     void Human::accept(const IEntityVisitor &p_visitor) const
     {
         p_visitor.visit(*this);
     }
-
-    // void Human::draw() const
-    // {
-    //     const Vector2 humansPosToScreen{worldToScreen(getPosition().getX(), getPosition().getY())};
-    //     DrawCircleV(humansPosToScreen, static_cast<float>(m_dotRadius), m_couleur);
-    //     DrawText("human",
-    //              static_cast<int>(humansPosToScreen.x) + 10,
-    //              static_cast<int>(humansPosToScreen.y) - 10,
-    //              18,
-    //              m_couleur);
-    // }
-
 }

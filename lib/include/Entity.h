@@ -3,6 +3,7 @@
 
 
 #include "IEntityReadOnly.h"
+#include "PointerState.h"
 
 namespace Collarobotion
 {
@@ -20,12 +21,8 @@ namespace Collarobotion
         void setX(float p_x);
         void setY(float p_y);
 
-        virtual void update(const Vector2 &p_mouse) = 0;
+        virtual void update(const PointerState &p_pointer) = 0;
         void accept(const IEntityVisitor &p_visitor) const override = 0;
-
-    protected:
-        float m_grabRadius{1.0f};
-        int m_dotRadius{6};
 
     private:
         Point m_point;

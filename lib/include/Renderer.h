@@ -14,7 +14,7 @@ namespace Collarobotion
     {
     public:
         Renderer();
-        void drawEntities(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const;
+        void drawEntities(const std::vector<const IEntityReadOnly *> &p_entities) const;
 
     private:
         EntityDrawerVisitor m_drawerVisitor;

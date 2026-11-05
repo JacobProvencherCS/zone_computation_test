@@ -18,13 +18,23 @@ namespace Collarobotion
         CloseWindow();
     }
 
-    void MainWindow::draw(const std::vector<std::unique_ptr<IEntityReadOnly> > &p_entities) const
+    void MainWindow::draw(const std::vector<const IEntityReadOnly *> &p_entities) const
     {
         m_renderer.drawEntities(p_entities);
     }
 
-    Vector2 MainWindow::getMouseWorld()
+    Point MainWindow::getMouseWorld()
     {
-        return screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
+        const auto [x, y] = screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
+        return {x, y};
+    }
+
+    PointerState MainWindow::getPointerState()
+    {
+        return {
+            getMouseWorld(),
+            IsMouseButtonPressed(MOUSE_BUTTON_LEFT),
+            IsMouseButtonDown(MOUSE_BUTTON_LEFT)
+        };
     }
 }

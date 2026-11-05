@@ -6,22 +6,22 @@ namespace Collarobotion
 {
     Vector2 worldToScreen(const Point &p_point)
     {
-        return {OFFSET_X + p_point.getX() * SCALE, OFFSET_Y - p_point.getY() * SCALE};
+        return {k_offsetX + p_point.getX() * k_scale, k_offsetY - p_point.getY() * k_scale};
     }
 
     Vector2 screenToWorld(const Point &p_point)
     {
-        return {(p_point.getX() - OFFSET_X) / SCALE, (OFFSET_Y - p_point.getY()) / SCALE};
+        return {(p_point.getX() - k_offsetX) / k_scale, (k_offsetY - p_point.getY()) / k_scale};
     }
 
     Vector2 worldToScreen(const float wx, const float wy)
     {
-        return {OFFSET_X + wx * SCALE, OFFSET_Y - wy * SCALE};
+        return {k_offsetX + wx * k_scale, k_offsetY - wy * k_scale};
     }
 
     Vector2 screenToWorld(const float sx, const float sy)
     {
-        return {(sx - OFFSET_X) / SCALE, (OFFSET_Y - sy) / SCALE};
+        return {(sx - k_offsetX) / k_scale, (k_offsetY - sy) / k_scale};
     }
 
 
@@ -84,5 +84,10 @@ namespace Collarobotion
         }
 
         return merged;
+    }
+
+    bool isCollision(const Point &p_delta, const float p_grabRadius)
+    {
+        return std::hypot(p_delta.getX(), p_delta.getY()) <= p_grabRadius;
     }
 }

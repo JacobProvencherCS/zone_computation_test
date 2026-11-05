@@ -11,12 +11,14 @@
 
 namespace Collarobotion
 {
-    inline int SCREENWIDTH = 1920;
-    inline int SCREENHEIGHT = 1080;
-    inline float OFFSET_X = static_cast<float>(SCREENWIDTH) / 2.0f - 150.0f;
-    inline float OFFSET_Y = static_cast<float>(SCREENHEIGHT) / 2.0f + 50.0f;
-    inline float SCALE = 80.0f;
-    inline float FACTEUR_MULTIPLICATIF = 2.0f;
+    inline int k_screenwidth = 1920;
+    inline int k_screenheight = 1080;
+    inline float k_offsetX = static_cast<float>(k_screenwidth) / 2.0f - 150.0f;
+    inline float k_offsetY = static_cast<float>(k_screenheight) / 2.0f + 50.0f;
+    inline float k_scale = 80.0f;
+    inline float k_facteurMultiplicatif = 2.0f;
+    inline float k_grabRadius{1.0f};
+    inline int k_dotRadius{6};
 
     Vector2 worldToScreen(const Point &p_point);
     Vector2 worldToScreen(float wx, float wy);
@@ -29,6 +31,8 @@ namespace Collarobotion
         const std::pair<Point, float> &p_circle
     );
     std::vector<std::pair<float, float> > merge1dIntervals(std::vector<std::pair<float, float> > p_zones);
+
+    bool isCollision(const Point &p_delta, float p_grabRadius);
 }
 
 #endif //ZONE_COMPUTATION_TEST_UTILS_H
