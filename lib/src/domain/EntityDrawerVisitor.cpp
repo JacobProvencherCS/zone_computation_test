@@ -40,7 +40,7 @@ namespace Collarobotion
 
         for (ZoneColor color: {Yellow, Red})
             for (const auto &[tLo, tHi]: p_robotSurRail.getZones(color))
-                ZoneSecurite{tLo, tHi, color}.draw(&p_robotSurRail);
+                ZoneSecurite{tLo, tHi, color}.draw(&p_robotSurRail); // TODO draw() method should not be in domain class
 
         DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius),
                     p_robotSurRail.getColor());

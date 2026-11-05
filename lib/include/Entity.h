@@ -25,7 +25,7 @@ namespace Collarobotion
         void accept(const IEntityVisitor &p_visitor) const override = 0;
 
     private:
-        Point m_point;
+        Point m_position;
     };
 }
 

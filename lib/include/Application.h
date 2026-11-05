@@ -11,7 +11,7 @@ namespace Collarobotion
     public:
         Application(int p_screenWidth, int p_screenHeight);
 
-        void update() const;
+        void mainloop() const;
         void operator()() const;
 
         void addEntity(std::unique_ptr<Entity> p_entity);

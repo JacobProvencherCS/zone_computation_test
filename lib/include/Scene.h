@@ -14,15 +14,16 @@ namespace Collarobotion
         Scene();
         ~Scene();
 
-        [[nodiscard]] std::vector<const IEntityReadOnly*> getEntities() const;
+        [[nodiscard]] std::vector<const IEntityReadOnly *> getEntities() const;
 
-        void updateEntities(const PointerState &p_newPosition) const;
+        void updateEntities(const PointerState &p_pointer) const;
         void updateSecurityZones() const;
         void addEntity(std::unique_ptr<Entity> p_entity);
-        void removeEntity(std::unique_ptr<Entity> p_entity);
+
+        // void removeEntity(std::unique_ptr<Entity> p_entity);
 
         template<typename T>
-        std::vector<T*> collect() const;
+        std::vector<T *> collect() const;
 
     private:
         std::vector<std::unique_ptr<Entity> > m_entities;

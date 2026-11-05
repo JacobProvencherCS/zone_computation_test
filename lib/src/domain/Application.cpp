@@ -2,12 +2,12 @@
 
 namespace Collarobotion
 {
-    Application::Application(const int p_screenWidth, const int p_screenHeight) : m_scene(),
-        m_window(p_screenWidth, p_screenHeight) {}
+    Application::Application(const int p_screenWidth,
+                             const int p_screenHeight) : m_window(p_screenWidth, p_screenHeight) {}
 
     void Application::operator()() const
     {
-        update();
+        mainloop();
     }
 
     // will become one day `addEntity(pixel coordinate)`
@@ -16,7 +16,7 @@ namespace Collarobotion
         m_scene.addEntity(std::move(p_entity));
     }
 
-    void Application::update() const
+    void Application::mainloop() const
     {
         while (!WindowShouldClose())
         {

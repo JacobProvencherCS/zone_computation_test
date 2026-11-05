@@ -23,9 +23,8 @@ namespace Collarobotion
 
     void Human::update(const PointerState &p_pointer)
     {
-        const Point currentPosition = getPosition();
-
-        if (p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
+        if (const Point currentPosition = getPosition();
+            p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
         {
             m_isDragging = true;
             m_offset = currentPosition - p_pointer.position;

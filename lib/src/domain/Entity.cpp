@@ -3,12 +3,12 @@
 
 namespace Collarobotion
 {
-    Entity::Entity(const Point &p_point) : m_point(p_point) {}
-    Entity::Entity(const float x, const float y) : m_point(x, y) {}
+    Entity::Entity(const Point &p_point) : m_position(p_point) {}
+    Entity::Entity(const float x, const float y) : m_position(x, y) {}
 
     const Point &Entity::getPosition() const
     {
-        return m_point;
+        return m_position;
     }
 
     void Entity::setPosition(const Point &p_point)
@@ -25,11 +25,11 @@ namespace Collarobotion
 
     void Entity::setX(const float p_x)
     {
-        m_point.setX(p_x);
+        m_position.setX(p_x);
     }
 
     void Entity::setY(const float p_y)
     {
-        m_point.setY(p_y);
+        m_position.setY(p_y);
     }
 }
