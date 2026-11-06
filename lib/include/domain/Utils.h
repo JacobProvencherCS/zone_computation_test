@@ -11,12 +11,14 @@
 
 namespace Collarobotion
 {
+    inline float k_facteurMultiplicatif = 2.0f;
+
+    // TODO `view` constants...
     inline int k_screenwidth = 1920;
     inline int k_screenheight = 1080;
     inline float k_offsetX = static_cast<float>(k_screenwidth) / 2.0f - 150.0f;
     inline float k_offsetY = static_cast<float>(k_screenheight) / 2.0f + 50.0f;
     inline float k_scale = 80.0f;
-    inline float k_facteurMultiplicatif = 2.0f;
     inline float k_grabRadius{1.0f};
     inline int k_dotRadius{6};
 

@@ -22,7 +22,6 @@ namespace Collarobotion
                               float p_portee = 1.0f,
                               float p_tempsArret = 1.0f);
 
-        void update(const PointerState &p_pointer) override;
         void updateSecurityZones(const std::vector<Human *> &p_humans);
         void accept(const IEntityVisitor &p_visitor) const override;
 
@@ -30,8 +29,6 @@ namespace Collarobotion
         [[nodiscard]] float getOrientation() const;
         [[nodiscard]] float getPortee() const;
         [[nodiscard]] float getTempsArret() const;
-        [[nodiscard]] bool getResizingOrRotating() const;
-        [[nodiscard]] bool getMovingAll() const;
 
         [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const;
         [[nodiscard]] const Color &getColor() const;
@@ -41,12 +38,18 @@ namespace Collarobotion
         void setOrientation(float p_orientation);
         void setPortee(float p_portee);
         void setTempsArret(float p_tempsArret);
+        void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
+
+        // TODO `view` methods...
+        void update(const PointerState &p_pointer) override;
         void setResizingOrRotating(bool p_isResizingOrRotating);
         void setMovingAll(bool p_isMovingAll);
         void setGrabOffset(const Point &p_point);
-        void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
+        [[nodiscard]] bool getResizingOrRotating() const;
+        [[nodiscard]] bool getMovingAll() const;
 
     private:
+        // TODO could be outsourced outside of `RobotSurRail` (e.g. ZoneCalculator)
         std::vector<std::pair<float, float> > computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                    ZoneColor p_color,
                                                                    bool p_inclurePortee) const;
@@ -55,13 +58,13 @@ namespace Collarobotion
         float m_orientation;
         float m_portee;
         float m_tempsArret;
+        std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
+
+        // TODO `view` attributes...
         bool m_isResizingOrRotating = false;
         bool m_isMovingAll = false;
-
         Point m_grabOffset;
         Color m_color{BLACK};
-
-        std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
     };
 }
 

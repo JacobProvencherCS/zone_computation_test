@@ -12,14 +12,17 @@ namespace Collarobotion
         explicit Human(const Point &p_point);
 
         static const float &getSpeed();
-        [[nodiscard]] const Color &getColor() const;
         static void setSpeed(float p_speed);
-
-        void update(const PointerState &p_pointer) override;
         void accept(const IEntityVisitor &p_visitor) const override;
+
+        // TODO `view` methods...
+        void update(const PointerState &p_pointer) override;
+        [[nodiscard]] const Color &getColor() const;
 
     private:
         inline static float m_speed = 2.0f;
+
+        // TODO `view` attributes...
         bool m_isDragging = false;
         Point m_offset{};
         Color m_couleur{BLUE};
