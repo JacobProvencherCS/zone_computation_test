@@ -11,8 +11,8 @@ set(
         domain/Utils.cpp
         domain/ZoneSecurite.cpp
         domain/Application.cpp
-        domain/EntityDrawerVisitor.cpp
-
+        
+        view/EntityDrawerVisitor.cpp
         view/MainWindow.cpp
         view/Renderer.cpp
 )

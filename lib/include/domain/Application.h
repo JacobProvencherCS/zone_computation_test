@@ -1,8 +1,8 @@
 #ifndef ZONE_COMPUTATION_TEST_CONTROLLER_H
 #define ZONE_COMPUTATION_TEST_CONTROLLER_H
 
-#include "Scene.h"
-#include "MainWindow.h"
+#include "domain/Scene.h"
+#include "view/MainWindow.h"
 
 namespace Collarobotion
 {

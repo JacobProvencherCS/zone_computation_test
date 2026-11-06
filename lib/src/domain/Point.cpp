@@ -1,4 +1,4 @@
-#include "Point.h"
+#include "domain/Point.h"
 
 namespace Collarobotion
 {

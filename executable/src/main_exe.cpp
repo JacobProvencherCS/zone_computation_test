@@ -1,9 +1,9 @@
-#include "Application.h"
-#include "RobotSurRail.h"
-#include "Human.h"
 #include <memory>
 
-#include "Utils.h"
+#include "domain/Application.h"
+#include "domain/RobotSurRail.h"
+#include "domain/Human.h"
+#include "domain/Utils.h"
 
 
 int main()

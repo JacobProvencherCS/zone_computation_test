@@ -1,9 +1,9 @@
 #include <cmath>
 
-#include "EntityDrawerVisitor.h"
-#include "Human.h"
-#include "RobotSurRail.h"
-#include "Utils.h"
+#include "view/EntityDrawerVisitor.h"
+#include "domain/Human.h"
+#include "domain/RobotSurRail.h"
+#include "domain/Utils.h"
 
 
 namespace Collarobotion

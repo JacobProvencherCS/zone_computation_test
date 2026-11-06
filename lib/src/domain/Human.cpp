@@ -1,5 +1,5 @@
-#include "Human.h"
-#include "Utils.h"
+#include "domain/Human.h"
+#include "domain/Utils.h"
 
 namespace Collarobotion
 {
@@ -11,16 +11,18 @@ namespace Collarobotion
         return m_speed;
     }
 
-    const Color &Human::getColor() const
-    {
-        return m_couleur;
-    }
-
     void Human::setSpeed(const float p_speed)
     {
         m_speed = p_speed;
     }
 
+    // TODO: contains some `view` code... fix that
+    const Color &Human::getColor() const
+    {
+        return m_couleur;
+    }
+
+    // TODO: contains some `view` code... fix that
     void Human::update(const PointerState &p_pointer)
     {
         if (const Point currentPosition = getPosition();

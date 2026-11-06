@@ -1,9 +1,8 @@
 #include <algorithm>
-#include <cmath>
 
-#include "Scene.h"
-#include "Human.h"
-#include "RobotSurRail.h"
+#include "domain/Scene.h"
+#include "domain/Human.h"
+#include "domain/RobotSurRail.h"
 
 namespace Collarobotion
 {

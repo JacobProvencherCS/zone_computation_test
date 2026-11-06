@@ -1,7 +1,8 @@
 #include <cmath>
-#include "RobotSurRail.h"
-#include "Scene.h"
-#include "Utils.h"
+
+#include "domain/RobotSurRail.h"
+#include "domain/Scene.h"
+#include "domain/Utils.h"
 
 namespace Collarobotion
 {
@@ -15,32 +16,32 @@ namespace Collarobotion
                                                            m_portee(p_portee),
                                                            m_tempsArret(p_tempsArret) {}
 
-    const float &RobotSurRail::getLongueur() const
+    float RobotSurRail::getLongueur() const
     {
         return m_longueur;
     }
 
-    const float &RobotSurRail::getOrientation() const
+    float RobotSurRail::getOrientation() const
     {
         return m_orientation;
     }
 
-    const float &RobotSurRail::getPortee() const
+    float RobotSurRail::getPortee() const
     {
         return m_portee;
     }
 
-    const float &RobotSurRail::getTempsArret() const
+    float RobotSurRail::getTempsArret() const
     {
         return m_tempsArret;
     }
 
-    const bool &RobotSurRail::getResizingOrRotating() const
+    bool RobotSurRail::getResizingOrRotating() const
     {
         return m_isResizingOrRotating;
     }
 
-    const bool &RobotSurRail::getMovingAll() const
+    bool RobotSurRail::getMovingAll() const
     {
         return m_isMovingAll;
     }
@@ -107,6 +108,7 @@ namespace Collarobotion
         m_zones[p_color] = p_zones;
     }
 
+    // TODO: have a ZoneCalculator outside of any class.
     std::vector<std::pair<float, float> > RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                              ZoneColor p_color,
                                                                              bool p_inclurePortee) const
@@ -131,6 +133,7 @@ namespace Collarobotion
         p_visitor.visit(*this);
     }
 
+    // TODO: contains some `view` code... fix that
     void RobotSurRail::update(const PointerState &p_pointer)
     {
         const Point center = getPosition();

@@ -2,7 +2,7 @@
 #define ZONE_COMPUTATION_TEST_ENTITYDRAWERVISITOR_H
 
 
-#include "IEntityVisitor.h"
+#include "domain/IEntityVisitor.h"
 
 namespace Collarobotion
 {

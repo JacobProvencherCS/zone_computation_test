@@ -15,7 +15,7 @@ namespace Collarobotion
         [[nodiscard]] const Color &getColor() const;
         static void setSpeed(float p_speed);
 
-        void update(const PointerState &pointer_state) override;
+        void update(const PointerState &p_pointer) override;
         void accept(const IEntityVisitor &p_visitor) const override;
 
     private:

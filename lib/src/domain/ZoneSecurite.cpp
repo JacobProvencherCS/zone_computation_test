@@ -1,10 +1,10 @@
 #include <raylib.h>
 #include <cmath>
 
-#include "ZoneSecurite.h"
-#include "RobotSurRail.h"
-#include "Scene.h"
-#include "Utils.h"
+#include "domain/ZoneSecurite.h"
+#include "domain/RobotSurRail.h"
+#include "domain/Scene.h"
+#include "domain/Utils.h"
 
 namespace Collarobotion
 {
@@ -13,6 +13,7 @@ namespace Collarobotion
 
     ZoneSecurite::~ZoneSecurite() = default;
 
+    // TODO draw() method should not be in domain class
     void ZoneSecurite::draw(const RobotSurRail *p_robotSurRail) const
     {
         const auto &[fst, snd] = p_robotSurRail->getExtremityPositions();

@@ -3,7 +3,8 @@
 
 #include <vector>
 
-#include "Entity.h"
+#include "domain/Entity.h"
+
 #include "PointerState.h"
 #include "Renderer.h"
 

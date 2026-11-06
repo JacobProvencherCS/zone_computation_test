@@ -3,9 +3,8 @@
 
 
 #include <vector>
-#include <memory>
 
-#include "Entity.h"
+#include "domain/Entity.h"
 #include "EntityDrawerVisitor.h"
 
 namespace Collarobotion

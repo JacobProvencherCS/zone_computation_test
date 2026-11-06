@@ -3,7 +3,7 @@
 
 
 #include "IEntityReadOnly.h"
-#include "PointerState.h"
+#include "../view/PointerState.h"
 
 namespace Collarobotion
 {

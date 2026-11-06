@@ -1,7 +1,7 @@
 #ifndef ZONE_COMPUTATION_TEST_POINTERSTATE_H
 #define ZONE_COMPUTATION_TEST_POINTERSTATE_H
 
-#include "Point.h"
+#include "domain/Point.h"
 
 namespace Collarobotion
 {
