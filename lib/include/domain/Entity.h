@@ -3,10 +3,13 @@
 
 
 #include "IEntityReadOnly.h"
-#include "../view/PointerState.h"
+#include "view/PointerState.h"
 
 namespace Collarobotion
 {
+    /**
+     * @brief classe parent de tous les objets du domaine du projet
+     */
     class Entity : public IEntityReadOnly
     {
     public:

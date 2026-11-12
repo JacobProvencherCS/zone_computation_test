@@ -13,6 +13,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class RobotSurRail
+     * @brief Classe representant un RobotSurRail dans le cadre du projet Collarobotion
+     */
     class RobotSurRail : public Entity
     {
     public:
@@ -58,6 +62,9 @@ namespace Collarobotion
         float m_orientation;
         float m_portee;
         float m_tempsArret;
+
+        // TODO should be std::unordered_map<ZoneColor, ZoneSecurite>
+        // TODO or even cleaner, std::list<ZoneSecurite> #singleLinkedList
         std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
 
         // TODO `view` attributes...

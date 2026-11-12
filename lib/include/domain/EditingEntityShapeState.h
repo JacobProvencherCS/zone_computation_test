@@ -1,0 +1,19 @@
+#ifndef ZONE_COMPUTATION_TEST_EDITINGENTITYSHAPESTATE_H
+#define ZONE_COMPUTATION_TEST_EDITINGENTITYSHAPESTATE_H
+
+#include "domain/IInteractionState.h"
+
+namespace Collarobotion
+{
+    class EditingEntityShapeState : public IInteractionState
+    {
+    public:
+        EditingEntityShapeState(std::unique_ptr<IShapeEditor> p_shapeEdit);
+        std::unique_ptr<IInteractionState> handle(const PointerState &p_pointer, Scene *p_scene) override;
+    private:
+        std::unique_ptr<IShapeEditor> m_shapeEdit;
+    };
+}
+
+
+#endif //ZONE_COMPUTATION_TEST_EDITINGENTITYSHAPESTATE_H

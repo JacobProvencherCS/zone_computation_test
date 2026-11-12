@@ -1,6 +1,7 @@
 #ifndef ZONE_COMPUTATION_TEST_POINTERSTATE_H
 #define ZONE_COMPUTATION_TEST_POINTERSTATE_H
 
+#include <cstdint>
 #include "domain/Point.h"
 
 namespace Collarobotion
@@ -10,6 +11,7 @@ namespace Collarobotion
         Point position;
         bool justPressed = false;
         bool isDown = false;
+        std::uint32_t entityId = 0;
     };
 }
 

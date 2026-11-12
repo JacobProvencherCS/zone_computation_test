@@ -7,6 +7,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class IEntityReadOnly
+     * @brief classe representant un objet Entity mais pour lequel seul les valeurs peuvent etre lues en lecture seul.
+     */
     class IEntityReadOnly
     {
     public:

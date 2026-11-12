@@ -3,15 +3,28 @@
 set(
         APPLICATION_SOURCES
 
-        domain/Scene.cpp
+        domain/EntityFactory.cpp
+
         domain/Point.cpp
         domain/Human.cpp
         domain/Entity.cpp
         domain/RobotSurRail.cpp
-        domain/Utils.cpp
         domain/ZoneSecurite.cpp
+
+        domain/Utils.cpp
+
         domain/Application.cpp
-        
+        domain/Scene.cpp
+        domain/Controller.cpp
+        domain/InteractionHandler.cpp
+
+        domain/IdleState.cpp
+        domain/MovingEntityState.cpp
+        domain/EditingEntityShapeState.cpp
+
+        domain/ShapeEditorVisitor.cpp
+        domain/RobotSurRailShapeEditor.cpp
+
         view/EntityDrawerVisitor.cpp
         view/MainWindow.cpp
         view/Renderer.cpp

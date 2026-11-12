@@ -5,22 +5,21 @@ namespace Collarobotion
     Application::Application(const int p_screenWidth,
                              const int p_screenHeight) : m_window(p_screenWidth, p_screenHeight) {}
 
-    void Application::operator()() const
+    void Application::operator()()
     {
         mainloop();
     }
 
-    // will become one day `addEntity(pixel coordinate)`
-    void Application::addEntity(std::unique_ptr<Entity> p_entity)
+    void Application::addEntity(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
     {
-        m_scene.addEntity(std::move(p_entity));
+        m_controller.addEntityAt(p_position, p_entityId, p_type);
     }
 
-    void Application::mainloop() const
+    void Application::mainloop()
     {
         while (!WindowShouldClose())
         {
-            m_scene.updateEntities(MainWindow::getPointerState());
+            m_controller.updateScene(MainWindow::getPointerState());
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }
