@@ -2,6 +2,7 @@
 #define ZONE_COMPUTATION_TEST_HUMAN_H
 
 #include "Entity.h"
+#include "IHumanReadOnly.h"
 
 namespace Collarobotion
 {
@@ -12,7 +13,7 @@ namespace Collarobotion
      * @brief classe representant un humain
      *
      */
-    class Human : public Entity
+    class Human : public Entity, public virtual IHumanReadOnly
     {
     public:
         Human(float p_x, float p_y);
@@ -20,17 +21,16 @@ namespace Collarobotion
 
         static const float &getSpeed();
         static void setSpeed(float p_speed);
-        void accept(const IEntityVisitor &p_visitor) const override;
+        void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
+        void accept(IEntityEditorVisitor &p_visitor) override;
 
         void update(const PointerState &p_pointer) override;
-        [[nodiscard]] const Color &getColor() const;
 
     private:
         inline static float m_speed = 2.0f;
 
         bool m_isDragging = false;
         Point m_offset{};
-        Color m_couleur{BLUE};
     };
 }
 

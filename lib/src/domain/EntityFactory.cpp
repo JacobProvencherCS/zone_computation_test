@@ -5,7 +5,7 @@
 
 namespace Collarobotion
 {
-    std::unique_ptr<Entity> EntityFactory::create(EntityType p_type, const Point &p_position)
+    std::unique_ptr<Entity> EntityFactory::create(const EntityType p_type, const Point &p_position)
     {
         switch (p_type)
         {

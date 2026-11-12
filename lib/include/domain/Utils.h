@@ -22,6 +22,9 @@ namespace Collarobotion
     inline float k_grabRadius{1.0f};
     inline int k_dotRadius{6};
 
+    inline Color k_humanColor{BLUE};
+    inline Color k_robotSurRailColor{BLACK};
+
     Vector2 worldToScreen(const Point &p_point);
     Vector2 worldToScreen(float wx, float wy);
 

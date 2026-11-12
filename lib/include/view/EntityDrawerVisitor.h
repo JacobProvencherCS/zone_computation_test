@@ -2,15 +2,18 @@
 #define ZONE_COMPUTATION_TEST_ENTITYDRAWERVISITOR_H
 
 
-#include "domain/IEntityVisitor.h"
+#include "domain/IEntityReadOnlyVisitor.h"
 
 namespace Collarobotion
 {
-    class EntityDrawerVisitor : public IEntityVisitor
+    class EntityDrawerVisitor : public IEntityReadOnlyVisitor
     {
     public:
-        void visit(const Human &p_human) const override;
-        void visit(const RobotSurRail &p_robotSurRail) const override;
+        void visit(const IHumanReadOnly &p_human) const override;
+        void visit(const IRobotSurRailReadOnly &p_robotSurRail) const override;
+
+    private:
+        static void drawZones(const IRobotSurRailReadOnly &p_robotSurRail);
     };
 }
 

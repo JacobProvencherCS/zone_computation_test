@@ -10,7 +10,7 @@ namespace Collarobotion
     /**
      * @brief classe parent de tous les objets du domaine du projet
      */
-    class Entity : public IEntityReadOnly
+    class Entity : public virtual IEntityReadOnly
     {
     public:
         ~Entity() override = default;
@@ -25,7 +25,8 @@ namespace Collarobotion
         void setY(float p_y);
 
         virtual void update(const PointerState &p_pointer) = 0;
-        void accept(const IEntityVisitor &p_visitor) const override = 0;
+        void accept(const IEntityReadOnlyVisitor &p_visitor) const override = 0;
+        void accept(IEntityEditorVisitor &p_visitor) override = 0;
 
     private:
         Point m_position;

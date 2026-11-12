@@ -8,6 +8,7 @@
 
 #include "Entity.h"
 #include "Human.h"
+#include "IRobotSurRailReadOnly.h"
 #include "ZoneSecurite.h"
 
 
@@ -17,7 +18,7 @@ namespace Collarobotion
      * @class RobotSurRail
      * @brief Classe representant un RobotSurRail dans le cadre du projet Collarobotion
      */
-    class RobotSurRail : public Entity
+    class RobotSurRail : public Entity, public virtual IRobotSurRailReadOnly
     {
     public:
         explicit RobotSurRail(const Point &p_pos,
@@ -27,16 +28,15 @@ namespace Collarobotion
                               float p_tempsArret = 1.0f);
 
         void updateSecurityZones(const std::vector<Human *> &p_humans);
-        void accept(const IEntityVisitor &p_visitor) const override;
+        void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
 
         [[nodiscard]] float getLongueur() const;
         [[nodiscard]] float getOrientation() const;
         [[nodiscard]] float getPortee() const;
         [[nodiscard]] float getTempsArret() const;
 
-        [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const;
-        [[nodiscard]] const Color &getColor() const;
-        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color) const;
+        [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const override;
+        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color) const override;
 
         void setLongueur(float p_longueur);
         void setOrientation(float p_orientation);
@@ -71,7 +71,6 @@ namespace Collarobotion
         bool m_isResizingOrRotating = false;
         bool m_isMovingAll = false;
         Point m_grabOffset;
-        Color m_color{BLACK};
     };
 }
 

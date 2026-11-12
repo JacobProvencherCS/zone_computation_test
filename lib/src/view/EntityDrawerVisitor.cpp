@@ -1,25 +1,25 @@
 #include <cmath>
 
 #include "view/EntityDrawerVisitor.h"
-#include "domain/Human.h"
-#include "domain/RobotSurRail.h"
 #include "domain/Utils.h"
+#include "domain/IHumanReadOnly.h"
+#include "domain/IRobotSurRailReadOnly.h"
 
 
 namespace Collarobotion
 {
-    void EntityDrawerVisitor::visit(const Human &p_human) const
+    void EntityDrawerVisitor::visit(const IHumanReadOnly &p_human) const
     {
         const Vector2 humansPosToScreen{worldToScreen(p_human.getPosition().getX(), p_human.getPosition().getY())};
-        DrawCircleV(humansPosToScreen, static_cast<float>(k_dotRadius), p_human.getColor());
+        DrawCircleV(humansPosToScreen, static_cast<float>(k_dotRadius), k_humanColor);
         DrawText("human",
                  static_cast<int>(humansPosToScreen.x) + 10,
                  static_cast<int>(humansPosToScreen.y) - 10,
                  18,
-                 p_human.getColor());
+                 k_humanColor);
     }
 
-    void EntityDrawerVisitor::visit(const RobotSurRail &p_robotSurRail) const
+    void EntityDrawerVisitor::visit(const IRobotSurRailReadOnly &p_robotSurRail) const
     {
         const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
         const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
@@ -35,16 +35,39 @@ namespace Collarobotion
 
         DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
 
-        DrawCircleV(p1, static_cast<float>(k_dotRadius), p_robotSurRail.getColor());
-        DrawCircleV(p2, static_cast<float>(k_dotRadius), p_robotSurRail.getColor());
+        DrawCircleV(p1, static_cast<float>(k_dotRadius), k_robotSurRailColor);
+        DrawCircleV(p2, static_cast<float>(k_dotRadius), k_robotSurRailColor);
+
+        drawZones(p_robotSurRail);
+
+        DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius), k_robotSurRailColor);
+    }
+
+    void EntityDrawerVisitor::drawZones(const IRobotSurRailReadOnly &p_robotSurRail)
+    {
+        const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
 
         for (ZoneColor color: {Yellow, Red})
             for (const auto &[tLo, tHi]: p_robotSurRail.getZones(color))
-                ZoneSecurite{tLo, tHi, color}.draw(&p_robotSurRail); // TODO draw() method should not be in domain class
+            {
+                const auto [p1x, p1y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tLo),
+                                                      std::lerp(fst.getY(), snd.getY(), tLo));
+                const auto [p2x, p2y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tHi),
+                                                      std::lerp(fst.getY(), snd.getY(), tHi));
 
-        DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius),
-                    p_robotSurRail.getColor());
+                const float dx = p2x - p1x;
+                const float dy = p2y - p1y;
+                const float length = std::sqrt(dx * dx + dy * dy);
 
+                if (length < 1e-4f)
+                    return;
 
+                const float angle = std::atan2(dy, dx) * (180.0f / PI);
+                constexpr float thickness = 40.0f;
+                const Rectangle rect{p1x, p1y, thickness, length};
+                constexpr Vector2 origin{thickness / 2.0f, 0.0f};
+
+                DrawRectanglePro(rect, origin, angle - 90.0f, color == Red ? RED : YELLOW);
+            }
     }
 }

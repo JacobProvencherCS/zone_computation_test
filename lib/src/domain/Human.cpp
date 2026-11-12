@@ -1,4 +1,7 @@
 #include "domain/Human.h"
+
+#include "domain/IEntityEditorVisitor.h"
+#include "domain/IEntityReadOnlyVisitor.h"
 #include "domain/Utils.h"
 
 namespace Collarobotion
@@ -16,11 +19,6 @@ namespace Collarobotion
         m_speed = p_speed;
     }
 
-    // TODO: contains some `view` code... fix that
-    const Color &Human::getColor() const
-    {
-        return m_couleur;
-    }
 
     // TODO: contains some `view` code... fix that
     void Human::update(const PointerState &p_pointer)
@@ -39,7 +37,12 @@ namespace Collarobotion
             setPosition(p_pointer.position + m_offset);
     }
 
-    void Human::accept(const IEntityVisitor &p_visitor) const
+    void Human::accept(const IEntityReadOnlyVisitor &p_visitor) const
+    {
+        p_visitor.visit(*this);
+    }
+
+    void Human::accept(IEntityEditorVisitor &p_visitor)
     {
         p_visitor.visit(*this);
     }

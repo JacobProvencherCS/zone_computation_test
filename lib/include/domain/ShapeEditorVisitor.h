@@ -2,17 +2,17 @@
 #define ZONE_COMPUTATION_TEST_SHAPEEDITORVISITOR_H
 
 #include "domain/IShapeEditor.h"
-#include "domain/IEntityVisitor.h"
+#include "domain/IEntityEditorVisitor.h"
 #include "domain/Point.h"
 
 namespace Collarobotion
 {
-    class ShapeEditorVisitor : public IEntityVisitor
+    class ShapeEditorVisitor : public virtual IEntityEditorVisitor
     {
     public:
         explicit ShapeEditorVisitor(const Point &p_pointer);
-        void visit(const Human &p_human) const override;
-        void visit(const RobotSurRail &p_robotSurRail) const override;
+        void visit(Human &p_human) override;
+        void visit(RobotSurRail &p_robotSurRail) override;
         std::unique_ptr<IShapeEditor> getResult();
 
     private:

@@ -1,6 +1,7 @@
 #include <cmath>
 
 #include "domain/RobotSurRail.h"
+#include "domain/IEntityReadOnlyVisitor.h"
 #include "domain/Scene.h"
 #include "domain/Utils.h"
 
@@ -44,11 +45,6 @@ namespace Collarobotion
     bool RobotSurRail::getMovingAll() const
     {
         return m_isMovingAll;
-    }
-
-    const Color &RobotSurRail::getColor() const
-    {
-        return m_color;
     }
 
     const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color) const
@@ -128,7 +124,7 @@ namespace Collarobotion
         return merge1dIntervals(intervals);
     }
 
-    void RobotSurRail::accept(const IEntityVisitor &p_visitor) const
+    void RobotSurRail::accept(const IEntityReadOnlyVisitor &p_visitor) const
     {
         p_visitor.visit(*this);
     }

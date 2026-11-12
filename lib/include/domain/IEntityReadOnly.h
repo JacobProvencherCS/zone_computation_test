@@ -2,11 +2,13 @@
 #define ZONE_COMPUTATION_TEST_IENTITYREADONLY_H
 
 
-#include "IEntityVisitor.h"
 #include "Point.h"
 
 namespace Collarobotion
 {
+    class IEntityEditorVisitor;
+    class IEntityReadOnlyVisitor;
+
     /**
      * @class IEntityReadOnly
      * @brief classe representant un objet Entity mais pour lequel seul les valeurs peuvent etre lues en lecture seul.
@@ -15,7 +17,8 @@ namespace Collarobotion
     {
     public:
         virtual ~IEntityReadOnly() = default;
-        virtual void accept(const IEntityVisitor &p_visitor) const = 0;
+        virtual void accept(const IEntityReadOnlyVisitor &p_visitor) const = 0;
+        virtual void accept(IEntityEditorVisitor &p_visitor) = 0;
         [[nodiscard]] virtual const Point &getPosition() const = 0;
     };
 }

@@ -28,6 +28,9 @@ set(
         view/EntityDrawerVisitor.cpp
         view/MainWindow.cpp
         view/Renderer.cpp
+        ../include/domain/IHumanReadOnly.h
+        ../include/domain/IRobotSurRailReadOnly.h
+        ../include/domain/IEntityEditorVisitor.h
 )
 
 add_library(application_lib STATIC ${APPLICATION_SOURCES})

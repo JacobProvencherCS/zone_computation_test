@@ -6,12 +6,11 @@
 namespace Collarobotion
 {
     ShapeEditorVisitor::ShapeEditorVisitor(const Point &p_pointer) : m_pointer(p_pointer) {}
-    void ShapeEditorVisitor::visit(const Human &p_human) const {}
+    void ShapeEditorVisitor::visit(Human &p_human) {}
 
-    void ShapeEditorVisitor::visit(const RobotSurRail &p_robotSurRail) const
+    void ShapeEditorVisitor::visit(RobotSurRail &p_robotSurRail)
     {
-        // TODO: const ISSUE
-        if (auto editor = std::make_unique<RobotSurRailShapeEditor>(p_robotSurRail); editor->tryGrab(m_pointer))
+        if (auto editor = std::make_unique<RobotSurRailShapeEditor>(p_robotSurRail); editor->tryGrabShape(m_pointer))
             m_result = std::move(editor);
     }
 

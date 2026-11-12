@@ -5,11 +5,12 @@
 
 namespace Collarobotion
 {
-    class EditingEntityShapeState : public IInteractionState
+    class EditingEntityShapeState : public virtual IInteractionState
     {
     public:
-        EditingEntityShapeState(std::unique_ptr<IShapeEditor> p_shapeEdit);
+        explicit EditingEntityShapeState(std::unique_ptr<IShapeEditor> p_shapeEdit);
         std::unique_ptr<IInteractionState> handle(const PointerState &p_pointer, Scene *p_scene) override;
+
     private:
         std::unique_ptr<IShapeEditor> m_shapeEdit;
     };
