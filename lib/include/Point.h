@@ -5,10 +5,6 @@
 
 namespace Collarobotion
 {
-    /**
-     * @class Point
-     * @brief Simple classe representent un point dans l'espace
-     */
     class Point
     {
     public:

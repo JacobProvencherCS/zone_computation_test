@@ -1,7 +1,8 @@
 #include <raylib.h>
 
-#include "view/MainWindow.h"
-#include "domain/Utils.h"
+#include "MainWindow.h"
+
+#include "Utils.h"
 
 namespace Collarobotion
 {

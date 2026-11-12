@@ -1,7 +1,6 @@
 #include <algorithm>
 #include <cmath>
-
-#include "domain/Utils.h"
+#include "Utils.h"
 
 namespace Collarobotion
 {
