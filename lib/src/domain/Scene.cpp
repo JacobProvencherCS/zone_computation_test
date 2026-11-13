@@ -29,7 +29,7 @@ namespace Collarobotion
         return view;
     }
 
-    void Scene::addEntity(const Point &p_position, std::uint32_t p_entityId, EntityType p_type)
+    void Scene::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type)
     {
         m_entities.emplace_back(p_entityId, EntityFactory::create(p_type, p_position));
     }

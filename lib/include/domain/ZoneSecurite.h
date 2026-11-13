@@ -20,9 +20,6 @@ namespace Collarobotion
         void setTLo(float p_tLo);
         void setTHi(float p_tHi);
 
-        // TODO `view` method...
-        void draw(const RobotSurRail *p_robotSurRail) const;
-
     private:
         float m_tLo{};
         float m_tHi{};

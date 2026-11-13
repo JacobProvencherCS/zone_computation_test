@@ -12,7 +12,7 @@ namespace Collarobotion
 
     void Controller::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
     {
-        m_scene->addEntity(p_position, p_entityId, p_type);
+        m_scene->addEntityAt(p_position, p_entityId, p_type);
     }
 
     void Controller::removeEntity(std::uint32_t p_entityId) const

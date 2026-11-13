@@ -16,8 +16,6 @@ namespace Collarobotion
         std::unique_ptr<IInteractionState> handle(const PointerState &p_pointer, Scene *scene) override;
 
     private:
-        [[nodiscard]] Point offsetFrom(const Point &p_target) const;
-
         Entity *m_entity;
         Point m_offset;
     };

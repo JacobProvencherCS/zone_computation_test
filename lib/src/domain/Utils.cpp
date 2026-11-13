@@ -64,7 +64,7 @@ namespace Collarobotion
         return std::pair{std::max(0.f, tLo), std::min(tHi, 1.f)};
     }
 
-    std::vector<std::pair<float, float> > merge1dIntervals(std::vector<std::pair<float, float> > p_zones)
+    std::vector<std::pair<float, float> > mergeIntervals(std::vector<std::pair<float, float> > p_zones)
     {
         if (p_zones.empty()) return {};
 

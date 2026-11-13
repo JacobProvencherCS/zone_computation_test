@@ -27,9 +27,6 @@ namespace Collarobotion
 
     private:
         inline static float m_speed = 2.0f;
-
-        bool m_isDragging = false;
-        Point m_offset{};
     };
 }
 

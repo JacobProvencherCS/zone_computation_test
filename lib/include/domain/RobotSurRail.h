@@ -59,11 +59,6 @@ namespace Collarobotion
         // TODO should be std::unordered_map<ZoneColor, ZoneSecurite>
         // TODO or even cleaner, std::list<ZoneSecurite> #singleLinkedList
         std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
-
-        // TODO `view` attributes...
-        bool m_isResizingOrRotating = false;
-        bool m_isMovingAll = false;
-        Point m_grabOffset;
     };
 }
 

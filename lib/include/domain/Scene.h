@@ -25,7 +25,7 @@ namespace Collarobotion
 
         void updateSecurityZones() const;
 
-        void addEntity(const Point &p_position, std::uint32_t p_entityId, EntityType p_type);
+        void addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type);
         bool removeEntity(std::uint32_t p_entityId);
         [[nodiscard]] Entity *selectEntityAt(const Point &p_pointer) const;
         [[nodiscard]] Entity *getEntity(std::uint32_t p_entityId) const;

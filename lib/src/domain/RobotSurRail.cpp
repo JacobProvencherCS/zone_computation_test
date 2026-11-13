@@ -97,7 +97,7 @@ namespace Collarobotion
                 intervals.push_back(*interval);
         }
 
-        return merge1dIntervals(intervals);
+        return mergeIntervals(intervals);
     }
 
     void RobotSurRail::accept(const IEntityReadOnlyVisitor &p_visitor) const

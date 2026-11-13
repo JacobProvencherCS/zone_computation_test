@@ -35,7 +35,7 @@ namespace Collarobotion
         const std::pair<Point, Point> &p_segment,
         const std::pair<Point, float> &p_circle
     );
-    std::vector<std::pair<float, float> > merge1dIntervals(std::vector<std::pair<float, float> > p_zones);
+    std::vector<std::pair<float, float> > mergeIntervals(std::vector<std::pair<float, float> > p_zones);
 
     bool isCollision(const Point &p_delta, float p_grabRadius);
 }

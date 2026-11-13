@@ -11,7 +11,6 @@ namespace Collarobotion
         Point position;
         bool justPressed = false;
         bool isDown = false;
-        std::uint32_t entityId = 0;
     };
 }
 
