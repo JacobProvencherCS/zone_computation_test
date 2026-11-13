@@ -7,6 +7,10 @@
 
 namespace Collarobotion
 {
+    // Une autre classe Visitor mais cette fois pour modifier la forme d'une entité
+    // Le Visitor Design Pattern permet notamment d'extraire les opérations effectuées sur
+    // des objets complexes du domaine afin de garder (autant que possible) le principe du
+    // Single Responsibility: un objet, une responsabilité.
     class ShapeEditorVisitor : public virtual IEntityEditorVisitor
     {
     public:

@@ -10,15 +10,10 @@ namespace Collarobotion
 
     std::unique_ptr<IInteractionState> EditingEntityShapeState::handle(const PointerState &p_pointer, Scene *p_scene)
     {
-        if (!p_pointer.justPressed)
+        if (!p_pointer.isDown)
             return std::make_unique<IdleState>();
 
-        if (p_pointer.isDown)
-        {
-            m_shapeEdit->grab(p_pointer.position);
-            return nullptr;
-        }
-
+        m_shapeEdit->grab(p_pointer.position);
         return nullptr;
     }
 }

@@ -9,6 +9,7 @@
 #include "domain/IShapeEditor.h"
 #include "domain/ShapeEditorVisitor.h"
 #include "domain/EntityFactory.h"
+#include "domain/Utils.h"
 
 namespace Collarobotion
 {
@@ -33,6 +34,17 @@ namespace Collarobotion
         m_entities.emplace_back(p_entityId, EntityFactory::create(p_type, p_position));
     }
 
+    Entity *Scene::selectEntityAt(const Point &p_pointer) const
+    {
+        for (const auto &entityPtr: m_entities | std::views::values)
+            if (isCollision(entityPtr->getPosition() - p_pointer, k_grabRadius))
+                return entityPtr.get();
+
+        return nullptr;
+    }
+
+    // Methode qui verifie si la souris est en train d'essayer de grab un cote "grabbable" d'une entité
+    // Utilise donc le polymorphisme pour determiner la bonne shape.
     std::unique_ptr<IShapeEditor> Scene::tryGrabShape(const Point &p_pointer)
     {
         ShapeEditorVisitor visitor(p_pointer);
@@ -45,7 +57,9 @@ namespace Collarobotion
         return nullptr;
     }
 
-    Entity *Scene::findEntityAt(const std::uint32_t p_entityId) const
+    // Methode qui retourne un pointeur de l'entité associée à l'ID p_entityId
+    // Si aucun pointeur y est associé, retourne nullptr
+    Entity *Scene::getEntity(const std::uint32_t p_entityId) const
     {
         if (std::unordered_map<std::uint32_t, Entity *> entityIdToEntityPtrMap = getEntityIdMap();
             entityIdToEntityPtrMap.contains(p_entityId))

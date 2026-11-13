@@ -9,7 +9,7 @@ namespace Collarobotion
     class IInteractionState
     {
     public:
-        virtual ~IInteractionState();
+        virtual ~IInteractionState() = default;
         virtual std::unique_ptr<IInteractionState> handle(const PointerState &p_pointer, Scene *p_scene) = 0;
     };
 }

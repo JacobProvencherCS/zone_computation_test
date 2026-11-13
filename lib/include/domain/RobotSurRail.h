@@ -1,7 +1,6 @@
 #ifndef ZONE_COMPUTATION_TEST_RAIL_H
 #define ZONE_COMPUTATION_TEST_RAIL_H
 
-#include <raylib.h>
 #include <memory>
 #include <vector>
 #include <unordered_map>
@@ -29,6 +28,7 @@ namespace Collarobotion
 
         void updateSecurityZones(const std::vector<Human *> &p_humans);
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
+        void accept(IEntityEditorVisitor &p_visitor) override;
 
         [[nodiscard]] float getLongueur() const;
         [[nodiscard]] float getOrientation() const;

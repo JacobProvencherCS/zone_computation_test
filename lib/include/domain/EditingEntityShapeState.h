@@ -5,6 +5,8 @@
 
 namespace Collarobotion
 {
+    // Etat où on est en train de modifier la forme d'un objet complexe du domaine
+    // Returns to IdleState if mouse is not down anymore
     class EditingEntityShapeState : public virtual IInteractionState
     {
     public:

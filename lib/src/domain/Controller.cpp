@@ -10,7 +10,11 @@ namespace Collarobotion
         m_interactionHandler.update(p_pointer);
     }
 
-    void Controller::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const {}
+    void Controller::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
+    {
+         m_scene->addEntity(p_position, p_entityId, p_type);
+    }
+
     void Controller::removeEntity(std::uint32_t p_entityId) const {}
     void Controller::selectEntity(std::uint32_t p_entityId) const {}
     void Controller::moveEntity(std::uint32_t p_entityId, const Point &p_to) const {}

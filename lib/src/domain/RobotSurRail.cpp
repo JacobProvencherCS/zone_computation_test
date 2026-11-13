@@ -2,6 +2,7 @@
 
 #include "domain/RobotSurRail.h"
 #include "domain/IEntityReadOnlyVisitor.h"
+#include "domain/IEntityEditorVisitor.h"
 #include "domain/Scene.h"
 #include "domain/Utils.h"
 
@@ -125,6 +126,11 @@ namespace Collarobotion
     }
 
     void RobotSurRail::accept(const IEntityReadOnlyVisitor &p_visitor) const
+    {
+        p_visitor.visit(*this);
+    }
+
+    void RobotSurRail::accept(IEntityEditorVisitor &p_visitor)
     {
         p_visitor.visit(*this);
     }

@@ -1,11 +1,11 @@
 #include "domain/InteractionHandler.h"
-
 #include "domain/IdleState.h"
 
 
 namespace Collarobotion
 {
-    InteractionHandler::InteractionHandler(Scene *p_scene) : m_scenePtr(p_scene), m_state(std::unique_ptr<IdleState>()) {}
+    InteractionHandler::InteractionHandler(Scene *p_scene) : m_scenePtr(p_scene),
+                                                             m_state(std::make_unique<IdleState>()) {}
 
     void InteractionHandler::update(const PointerState &p_pointerState)
     {

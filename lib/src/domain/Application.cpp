@@ -10,7 +10,7 @@ namespace Collarobotion
         mainloop();
     }
 
-    void Application::addEntity(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
+    void Application::addEntity(const Point &p_position, std::uint32_t p_entityId, const EntityType p_type) const
     {
         m_controller.addEntityAt(p_position, p_entityId, p_type);
     }
@@ -19,7 +19,7 @@ namespace Collarobotion
     {
         while (!WindowShouldClose())
         {
-            m_controller.updateScene(MainWindow::getPointerState());
+            m_controller.updateScene(MainWindow::getPointerState()); // issue is here: PointerState.entityId = 0 ...
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }

@@ -3,6 +3,8 @@
 
 namespace Collarobotion
 {
+    // Declaration de tous les types d'objets contenu dans un scene.
+    // Il s'agit des "feuilles" de l'arbre hiérarchique.
     enum class EntityType
     {
         Human,

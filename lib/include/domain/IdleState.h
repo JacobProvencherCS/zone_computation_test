@@ -6,6 +6,8 @@
 
 namespace Collarobotion
 {
+    // Classe representant l'etat Idle du systeme.
+    // C'est le moment où la souris n'est pas cliqué ou n'a pas précédemment cliqué sur l'ajout d'une nouvelle entité
     class IdleState : public IInteractionState
     {
     public:

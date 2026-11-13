@@ -23,7 +23,7 @@ int main()
     auto human1 = std::make_unique<Collarobotion::Human>(humanPos1);
     auto human2 = std::make_unique<Collarobotion::Human>(humanPos2);
 
-    app.addEntity(railPos1, 1, Collarobotion::EntityType::RobotSurRail);
+    app.addEntity(railPos1, 0, Collarobotion::EntityType::RobotSurRail);
     app.addEntity(humanPos1, 2, Collarobotion::EntityType::Human);
 
     app.addEntity(railPos2, 3, Collarobotion::EntityType::RobotSurRail);

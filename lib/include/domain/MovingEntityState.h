@@ -7,6 +7,8 @@
 
 namespace Collarobotion
 {
+    // Etat où on est en train de deplacer la position globale d'un objet complexe du domaine
+    // Returns to IdleState if mouse is not down anymore
     class MovingEntityState : public IInteractionState
     {
     public:
@@ -17,7 +19,7 @@ namespace Collarobotion
         [[nodiscard]] Point offsetFrom(const Point &p_target) const;
 
         Entity *m_entity;
-        Point m_targetPos;
+        Point m_offset;
     };
 }
 

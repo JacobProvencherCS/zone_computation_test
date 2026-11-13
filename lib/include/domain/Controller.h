@@ -1,7 +1,6 @@
 #ifndef ZONE_COMPUTATION_TEST_CONTROLLER_H
 #define ZONE_COMPUTATION_TEST_CONTROLLER_H
 
-#include <cstdint>
 
 #include "domain/Point.h"
 #include "domain/EntityType.h"

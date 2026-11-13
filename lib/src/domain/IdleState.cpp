@@ -1,5 +1,4 @@
 #include "domain/IdleState.h"
-
 #include "domain/MovingEntityState.h"
 #include "domain/EditingEntityShapeState.h"
 
@@ -13,8 +12,8 @@ namespace Collarobotion
         if (auto editor = p_scene->tryGrabShape(p_pointer.position))
             return std::make_unique<EditingEntityShapeState>(std::move(editor));
 
-        if (auto entityId = p_scene->findEntityAt(p_pointer.entityId))
-            return std::make_unique<MovingEntityState>(entityId, p_pointer.position);
+        if (auto entityPtr = p_scene->selectEntityAt(p_pointer.position))
+            return std::make_unique<MovingEntityState>(entityPtr, p_pointer.position);
 
         return nullptr;
     }
