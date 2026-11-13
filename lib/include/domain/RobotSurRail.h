@@ -27,6 +27,7 @@ namespace Collarobotion
                               float p_tempsArret = 1.0f);
 
         void updateSecurityZones(const std::vector<Human *> &p_humans);
+
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
         void accept(IEntityEditorVisitor &p_visitor) override;
 
@@ -43,14 +44,6 @@ namespace Collarobotion
         void setPortee(float p_portee);
         void setTempsArret(float p_tempsArret);
         void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
-
-        // TODO `view` methods...
-        void update(const PointerState &p_pointer) override;
-        void setResizingOrRotating(bool p_isResizingOrRotating);
-        void setMovingAll(bool p_isMovingAll);
-        void setGrabOffset(const Point &p_point);
-        [[nodiscard]] bool getResizingOrRotating() const;
-        [[nodiscard]] bool getMovingAll() const;
 
     private:
         // TODO could be outsourced outside of `RobotSurRail` (e.g. ZoneCalculator)

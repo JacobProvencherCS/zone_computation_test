@@ -19,24 +19,6 @@ namespace Collarobotion
         m_speed = p_speed;
     }
 
-
-    // TODO: contains some `view` code... fix that
-    void Human::update(const PointerState &p_pointer)
-    {
-        if (const Point currentPosition = getPosition();
-            p_pointer.justPressed && isCollision(currentPosition - p_pointer.position, k_grabRadius))
-        {
-            m_isDragging = true;
-            m_offset = currentPosition - p_pointer.position;
-        }
-
-        if (!p_pointer.isDown)
-            m_isDragging = false;
-
-        if (m_isDragging)
-            setPosition(p_pointer.position + m_offset);
-    }
-
     void Human::accept(const IEntityReadOnlyVisitor &p_visitor) const
     {
         p_visitor.visit(*this);

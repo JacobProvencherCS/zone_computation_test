@@ -24,7 +24,7 @@ namespace Collarobotion
         void setX(float p_x);
         void setY(float p_y);
 
-        virtual void update(const PointerState &p_pointer) = 0;
+        // virtual void update(const PointerState &p_pointer) = 0;
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override = 0;
         void accept(IEntityEditorVisitor &p_visitor) override = 0;
 

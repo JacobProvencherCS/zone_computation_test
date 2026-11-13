@@ -34,6 +34,17 @@ namespace Collarobotion
         m_entities.emplace_back(p_entityId, EntityFactory::create(p_type, p_position));
     }
 
+    bool Scene::removeEntity(const std::uint32_t p_entityId)
+    {
+        for (auto it = m_entities.begin(); it != m_entities.end(); ++it)
+            if (it->first == p_entityId)
+            {
+                m_entities.erase(it);
+                return true;
+            }
+        return false;
+    }
+
     Entity *Scene::selectEntityAt(const Point &p_pointer) const
     {
         for (const auto &entityPtr: m_entities | std::views::values)
@@ -76,12 +87,6 @@ namespace Collarobotion
             result[id] = entityPtr.get();
 
         return result;
-    }
-
-    void Scene::updateEntities(const PointerState &p_pointer) const
-    {
-        for (const auto &entityPtr: m_entities | std::views::values)
-            entityPtr->update(p_pointer);
     }
 
     template<typename T>

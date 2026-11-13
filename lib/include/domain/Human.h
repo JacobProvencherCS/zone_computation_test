@@ -21,10 +21,9 @@ namespace Collarobotion
 
         static const float &getSpeed();
         static void setSpeed(float p_speed);
+
         void accept(const IEntityReadOnlyVisitor &p_visitor) const override;
         void accept(IEntityEditorVisitor &p_visitor) override;
-
-        void update(const PointerState &p_pointer) override;
 
     private:
         inline static float m_speed = 2.0f;

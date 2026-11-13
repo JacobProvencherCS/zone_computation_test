@@ -38,16 +38,6 @@ namespace Collarobotion
         return m_tempsArret;
     }
 
-    bool RobotSurRail::getResizingOrRotating() const
-    {
-        return m_isResizingOrRotating;
-    }
-
-    bool RobotSurRail::getMovingAll() const
-    {
-        return m_isMovingAll;
-    }
-
     const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color) const
     {
         return m_zones.at(p_color);
@@ -85,21 +75,6 @@ namespace Collarobotion
         m_tempsArret = p_tempsArret;
     }
 
-    void RobotSurRail::setResizingOrRotating(const bool p_isResizingOrRotating)
-    {
-        m_isResizingOrRotating = p_isResizingOrRotating;
-    }
-
-    void RobotSurRail::setMovingAll(const bool p_isMovingAll)
-    {
-        m_isMovingAll = p_isMovingAll;
-    }
-
-    void RobotSurRail::setGrabOffset(const Point &p_point)
-    {
-        m_grabOffset = p_point;
-    }
-
     void RobotSurRail::setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
     {
         m_zones[p_color] = p_zones;
@@ -133,46 +108,6 @@ namespace Collarobotion
     void RobotSurRail::accept(IEntityEditorVisitor &p_visitor)
     {
         p_visitor.visit(*this);
-    }
-
-    // TODO: contains some `view` code... fix that
-    void RobotSurRail::update(const PointerState &p_pointer)
-    {
-        const Point center = getPosition();
-        const auto &[p1, p2] = getExtremityPositions();
-
-        // (1) Grab: only on the press frame
-        if (p_pointer.justPressed)
-        {
-            if (isCollision(p1 - p_pointer.position, k_grabRadius) ||
-                isCollision(p2 - p_pointer.position, k_grabRadius))
-            {
-                setResizingOrRotating(true);
-            } else if (isCollision(center - p_pointer.position, k_grabRadius))
-            {
-                setMovingAll(true);
-                setGrabOffset(center - p_pointer.position);
-            }
-        }
-
-        // (2) Release: robust even if the release frame is missed
-        if (!p_pointer.isDown)
-        {
-            setResizingOrRotating(false);
-            setMovingAll(false);
-            return;
-        }
-
-        // (3) Move / resize
-        if (getResizingOrRotating())
-        {
-            const Point delta = p_pointer.position - center;
-            setLongueur(2 * std::hypot(delta.getX(), delta.getY()));
-            setOrientation(std::atan2(delta.getY(), delta.getX()));
-        } else if (getMovingAll())
-        {
-            setPosition(p_pointer.position + m_grabOffset);
-        }
     }
 
     void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)
