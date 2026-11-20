@@ -80,7 +80,7 @@ namespace Collarobotion
         m_zones[p_color] = p_zones;
     }
 
-    // TODO: have a ZoneCalculator outside of any class.
+    // TODO: could do a ZoneEditorVisitor (child of IEntityEditorVisitor)?
     std::vector<std::pair<float, float> > RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
                                                                              ZoneColor p_color,
                                                                              bool p_inclurePortee) const
