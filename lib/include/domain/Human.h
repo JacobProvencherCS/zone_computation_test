@@ -28,8 +28,8 @@ namespace Collarobotion
     private:
         inline static float m_speed = 2.0f; // TODO: change variable name to s_speed
 
-        bool m_isDragging = false;
-        Point m_offset{};
+        bool m_isDragging = false; // TODO: remove
+        Point m_offset{}; // TODO: remove
     };
 }
 
