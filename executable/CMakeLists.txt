@@ -8,7 +8,10 @@ set(
 )
 
 foreach (exe IN LISTS EXECUTABLES)
-    add_executable(${exe} src/${exe}.cpp)
+    add_executable(
+            ${exe}
+            src/${exe}.cpp
+    )
     target_link_libraries(${exe} PRIVATE application_lib)
 endforeach ()
 

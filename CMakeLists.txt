@@ -9,7 +9,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # INCLUDE LIBRARIES & EXECUTABLES
 add_subdirectory(lib)
 add_subdirectory(executable)
-add_subdirectory(elaboration/in/prototyping)
 
 
 
