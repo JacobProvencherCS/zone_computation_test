@@ -13,7 +13,7 @@ namespace Collarobotion
      * @class IEntityReadOnly
      * @brief classe representant un objet Entity mais pour lequel seul les valeurs peuvent etre lues en lecture seul.
      */
-    class IEntityReadOnly
+    class IEntityReadOnly // TODO: I'm thinking that this should be named "IEntity" (not IEntityReadOnly... ) 
     {
     public:
         virtual ~IEntityReadOnly() = default;
