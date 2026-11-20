@@ -15,7 +15,8 @@ namespace Collarobotion
         m_entity->setPosition(p_pointer.position + m_offset);
         return nullptr;
     }
-
+    
+    // TODO: remove this method...
     Point MovingEntityState::offsetFrom(const Point &p_target) const
     {
         return m_entity->getPosition() - p_target;
