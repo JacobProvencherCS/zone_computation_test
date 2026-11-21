@@ -26,7 +26,7 @@ namespace Collarobotion
     }
 
 
-    std::optional<std::pair<float, float> > getCircleSegmentInterval(
+    std::optional<std::pair<float, float> > intersect(
         const std::pair<Point, Point> &p_segment,
         const std::pair<Point, float> &p_circle
     )

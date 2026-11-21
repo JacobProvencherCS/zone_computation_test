@@ -19,7 +19,7 @@ namespace Collarobotion
     {
         while (!WindowShouldClose())
         {
-            m_controller.updateScene(MainWindow::getPointerState()); // issue is here: PointerState.entityId = 0 ...
+            m_controller.updateScene(MainWindow::getPointerState());
             m_scene.updateSecurityZones();
             m_window.draw(m_scene.getEntities());
         }

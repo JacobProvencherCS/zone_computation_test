@@ -31,7 +31,7 @@ namespace Collarobotion
     Vector2 screenToWorld(const Point &p_point);
     Vector2 screenToWorld(float sx, float sy);
 
-    std::optional<std::pair<float, float> > getCircleSegmentInterval(
+    std::optional<std::pair<float, float> > intersect(
         const std::pair<Point, Point> &p_segment,
         const std::pair<Point, float> &p_circle
     );

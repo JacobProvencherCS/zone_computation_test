@@ -38,8 +38,7 @@ namespace Collarobotion
         );
 
         for (const auto &human: p_humans)
-            if (const auto interval = getCircleSegmentInterval(p_robot.getExtremityPositions(),
-                                                               {human->getPosition(), radius}))
+            if (const auto interval = intersect(p_robot.getExtremityPositions(), {human->getPosition(), radius}))
                 result.push_back(*interval);
 
         return mergeIntervals(result);
