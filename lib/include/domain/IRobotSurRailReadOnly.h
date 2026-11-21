@@ -3,6 +3,7 @@
 
 
 #include "ZoneColor.h"
+#include "ZoneSecurite.h"
 #include "IEntityReadOnly.h"
 
 namespace Collarobotion
@@ -11,7 +12,7 @@ namespace Collarobotion
     {
     public:
         [[nodiscard]] virtual std::pair<Point, Point> getExtremityPositions() const = 0;
-        [[nodiscard]] virtual const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color) const = 0;
+        [[nodiscard]] virtual const std::vector<ZoneSecurite> &getZones(const ZoneColor &p_color) const = 0;
     };
 }
 

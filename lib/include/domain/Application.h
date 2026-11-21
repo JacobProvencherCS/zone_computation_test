@@ -1,6 +1,8 @@
 #ifndef ZONE_COMPUTATION_TEST_APPLICATION_H
 #define ZONE_COMPUTATION_TEST_APPLICATION_H
 
+// TODO: how to generate header doxygen comments (is there a place where I can setup a template?)
+
 #include "domain/Scene.h"
 #include "view/MainWindow.h"
 #include "domain/Controller.h"
@@ -8,7 +10,8 @@
 namespace Collarobotion
 {
     /**
-     * @brief classe qui constitue le point d'entree de l'application de Collarobotion
+     * @class Application
+     * @brief Class that represents the application main entry point
      */
     class Application
     {

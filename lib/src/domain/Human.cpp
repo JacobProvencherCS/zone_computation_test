@@ -11,12 +11,12 @@ namespace Collarobotion
 
     const float &Human::getSpeed()
     {
-        return m_speed;
+        return s_speed;
     }
 
     void Human::setSpeed(const float p_speed)
     {
-        m_speed = p_speed;
+        s_speed = p_speed;
     }
 
     void Human::accept(const IEntityReadOnlyVisitor &p_visitor) const

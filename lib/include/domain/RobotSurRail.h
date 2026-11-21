@@ -37,28 +37,22 @@ namespace Collarobotion
         [[nodiscard]] float getTempsArret() const;
 
         [[nodiscard]] std::pair<Point, Point> getExtremityPositions() const override;
-        [[nodiscard]] const std::vector<std::pair<float, float> > &getZones(const ZoneColor &p_color) const override;
+        [[nodiscard]] const std::vector<ZoneSecurite> &getZones(const ZoneColor &p_color) const override;
 
         void setLongueur(float p_longueur);
         void setOrientation(float p_orientation);
         void setPortee(float p_portee);
         void setTempsArret(float p_tempsArret);
-        void setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones);
+        void setZones(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones);
 
     private:
-        // TODO could be outsourced outside of `RobotSurRail` (e.g. ZoneCalculator)
-        std::vector<std::pair<float, float> > computeZoneIntervals(const std::vector<Human *> &p_humans,
-                                                                   ZoneColor p_color,
-                                                                   bool p_inclurePortee) const;
-
         float m_longueur;
         float m_orientation;
         float m_portee;
         float m_tempsArret;
 
-        // TODO should be std::unordered_map<ZoneColor, ZoneSecurite>
         // TODO or even cleaner, std::list<ZoneSecurite> #singleLinkedList
-        std::unordered_map<ZoneColor, std::vector<std::pair<float, float> > > m_zones;
+        std::unordered_map<ZoneColor, std::vector<ZoneSecurite> > m_zones;
     };
 }
 

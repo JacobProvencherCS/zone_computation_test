@@ -3,8 +3,11 @@
 
 namespace Collarobotion
 {
-    // Declaration de tous les types d'objets contenu dans un scene.
-    // Il s'agit des "feuilles" de l'arbre hiérarchique.
+    /**
+     * @enum EntityType
+     * @brief Simple enum to declare domain object types
+     * @note Useful for @c EntityFactory
+     */
     enum class EntityType
     {
         Human,

@@ -5,6 +5,7 @@
 #include "domain/IEntityEditorVisitor.h"
 #include "domain/Scene.h"
 #include "domain/Utils.h"
+#include "domain/ZoneCalculator.h"
 
 namespace Collarobotion
 {
@@ -38,7 +39,7 @@ namespace Collarobotion
         return m_tempsArret;
     }
 
-    const std::vector<std::pair<float, float> > &RobotSurRail::getZones(const ZoneColor &p_color) const
+    const std::vector<ZoneSecurite> &RobotSurRail::getZones(const ZoneColor &p_color) const
     {
         return m_zones.at(p_color);
     }
@@ -75,29 +76,9 @@ namespace Collarobotion
         m_tempsArret = p_tempsArret;
     }
 
-    void RobotSurRail::setZones(const ZoneColor &p_color, const std::vector<std::pair<float, float> > &p_zones)
+    void RobotSurRail::setZones(const ZoneColor &p_color, const std::vector<ZoneSecurite> &p_zones)
     {
         m_zones[p_color] = p_zones;
-    }
-
-    // TODO: could do a ZoneEditorVisitor (child of IEntityEditorVisitor)?
-    std::vector<std::pair<float, float> > RobotSurRail::computeZoneIntervals(const std::vector<Human *> &p_humans,
-                                                                             ZoneColor p_color,
-                                                                             bool p_inclurePortee) const
-    {
-        std::vector<std::pair<float, float> > intervals;
-        for (const auto &human: p_humans)
-        {
-            const float radius{
-                Human::getSpeed() * getTempsArret() * (p_color == Red ? 1.0f : k_facteurMultiplicatif)
-                +
-                getPortee() * static_cast<float>(p_inclurePortee)
-            };
-            if (const auto interval = getCircleSegmentInterval(getExtremityPositions(), {human->getPosition(), radius}))
-                intervals.push_back(*interval);
-        }
-
-        return mergeIntervals(intervals);
     }
 
     void RobotSurRail::accept(const IEntityReadOnlyVisitor &p_visitor) const
@@ -112,7 +93,8 @@ namespace Collarobotion
 
     void RobotSurRail::updateSecurityZones(const std::vector<Human *> &p_humans)
     {
+        const ZoneCalculator calculator;
         for (const ZoneColor &color: {Yellow, Red})
-            setZones(color, computeZoneIntervals(p_humans, color, true));
+            setZones(color, calculator(*this, p_humans, color));
     }
 }

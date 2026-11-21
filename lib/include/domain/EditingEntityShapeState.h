@@ -5,8 +5,10 @@
 
 namespace Collarobotion
 {
-    // Etat où on est en train de modifier la forme d'un objet complexe du domaine
-    // Returns to IdleState if mouse is not down anymore
+    /**
+     * @class EditingEntityShapeState
+     * @brief Class representing an InteractionState where we are modifying an entity's shape
+     */
     class EditingEntityShapeState : public virtual IInteractionState
     {
     public:

@@ -3,14 +3,17 @@
 
 
 #include "IEntityReadOnly.h"
+#include "IEntity.h"
+
 #include "view/PointerState.h"
 
 namespace Collarobotion
 {
     /**
-     * @brief classe parent de tous les objets du domaine du projet
+     * @class Entity
+     * @brief Parent class for all complex domain objects.
      */
-    class Entity : public virtual IEntityReadOnly
+    class Entity : public virtual IEntityReadOnly, public virtual IEntity
     {
     public:
         ~Entity() override = default;

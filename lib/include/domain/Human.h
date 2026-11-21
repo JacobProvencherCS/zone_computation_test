@@ -8,10 +8,8 @@ namespace Collarobotion
 {
     /**
      * @class Human
-     * @todo Transferer la methode `update` a l'exterieur du domaine
-     * @todo Transferer les attributs m_isDragging, m_offset et m_couleur a l'exterieur du domaine
-     * @brief classe representant un humain
-     *
+     * @brief Class representing a human
+     * @note The goal is to keep every domain class as lean as possible (respect the <b>Single Responsibility Principle</b> please)
      */
     class Human : public Entity, public virtual IHumanReadOnly
     {
@@ -26,10 +24,7 @@ namespace Collarobotion
         void accept(IEntityEditorVisitor &p_visitor) override;
 
     private:
-        inline static float m_speed = 2.0f; // TODO: change variable name to s_speed
-
-        bool m_isDragging = false; // TODO: remove
-        Point m_offset{}; // TODO: remove
+        inline static float s_speed = 2.0f;
     };
 }
 

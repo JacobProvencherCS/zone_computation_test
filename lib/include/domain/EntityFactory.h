@@ -8,11 +8,12 @@
 
 namespace Collarobotion
 {
-    // Classe implementant le Factory Design Pattern.
-    // Elle s'occupe d'effectuer la creation d'objet selon le type donné en argument
-    // Sera notamment utilisé par la methode Controller::addEntityAt(Point, std::uint32_t, EntityType)
-    // Avoir une Factory permet d'eviter trop de couplage pour la methode addEntityAt
-    // addEntityAt = addHumanAt + addRobotSurRailAt + addZoneTravailAt + addPieceRectangulaireAt + addPieceIrreguliereAt
+    /**
+     * @class EntityFactory
+     * @brief Class that has the only responsibility of instantiating the right class objet.
+     * @note Especially useful in <code>Controller::addEntityAt</code>
+     * @note Having a factory class allows for less coupling
+     */
     class EntityFactory
     {
     public:

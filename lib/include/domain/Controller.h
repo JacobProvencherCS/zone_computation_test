@@ -9,6 +9,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class Controller
+     * @brief Class that has the responsibility to be the interface between the view layer and domain layer.
+     */
     class Controller
     {
     public:

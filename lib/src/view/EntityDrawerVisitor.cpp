@@ -48,8 +48,11 @@ namespace Collarobotion
         const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
 
         for (ZoneColor color: {Yellow, Red})
-            for (const auto &[tLo, tHi]: p_robotSurRail.getZones(color))
+            for (const auto &zone: p_robotSurRail.getZones(color))
             {
+                const float tLo = zone.getTLo();
+                const float tHi = zone.getTHi();
+
                 const auto [p1x, p1y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tLo),
                                                       std::lerp(fst.getY(), snd.getY(), tLo));
                 const auto [p2x, p2y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tHi),

@@ -13,6 +13,7 @@ namespace Collarobotion
 
     void Entity::setPosition(const Point &p_point)
     {
+        // TODO: construction par assignation dans la classe Point (pour pouvoir call: m_position = p_point)
         setX(p_point.getX());
         setY(p_point.getY());
     }

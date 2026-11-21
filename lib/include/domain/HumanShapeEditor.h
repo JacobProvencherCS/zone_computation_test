@@ -6,10 +6,10 @@
 
 namespace Collarobotion
 {
-    // Classe qui permet d'extraire le logique de mise à jour des attributs d'un Human en fonction de PointerState
-    // Cela permet de garder les classes des objets du domaine exempt de toute autre responsabilite qui ne relevent pas de leur rôle
-    // C'est-a-dire: une classe representant un objet complexe du domaine ne devrait justement qu'etre ca, un objet. Mais les "regles"
-    // de modifications de celle-ci ne la regarde pas.
+    /**
+     * @class HumanShapeEditor
+     * @brief Class that allows the extraction for any operations made on Human type objects.
+     */
     class HumanShapeEditor : public IShapeEditor
     {
     public:

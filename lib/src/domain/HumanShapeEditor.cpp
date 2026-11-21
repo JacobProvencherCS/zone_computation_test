@@ -6,6 +6,8 @@
 
 namespace Collarobotion
 {
+    HumanShapeEditor::HumanShapeEditor(Human &p_human) : m_human(p_human) {}
+
     bool HumanShapeEditor::tryGrabShape(const Point &p_pointer)
     {
         const Point delta = p_pointer - m_human.getPosition();

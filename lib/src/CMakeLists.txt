@@ -26,6 +26,8 @@ set(
         domain/HumanShapeEditor.cpp
         domain/RobotSurRailShapeEditor.cpp
 
+        domain/ZoneCalculator.cpp
+
         view/EntityDrawerVisitor.cpp
         view/MainWindow.cpp
         view/Renderer.cpp
