@@ -38,10 +38,8 @@ namespace Collarobotion
     Vector2 screenToWorld(const Point &p_point);
     Vector2 screenToWorld(float sx, float sy);
 
-    std::optional<std::pair<float, float> > intersect(
-        const std::pair<Point, Point> &p_segment,
-        const std::pair<Point, float> &p_circle
-    );
+    std::optional<std::pair<float, float> > intersect(const std::pair<Point, Point> &p_segment,
+                                                      const std::pair<Point, float> &p_circle);
     std::vector<std::pair<float, float> > mergeIntervals(std::vector<std::pair<float, float> > p_zones);
 
     bool isCollision(const Point &p_delta, float p_grabRadius);

@@ -17,7 +17,8 @@ namespace Collarobotion
 {
     /**
      * @struct ZoneSettingsPayload
-     * @brief Une description trop cool.
+     * @brief Une structure de donnee qui contient les donnees necessaires pour calculer le rayon utilisé pour
+     * le calcul des zones de securite
      */
     struct ZoneSettingsPayload
     {
@@ -30,6 +31,7 @@ namespace Collarobotion
     /**
      * @class ZoneCalculator
      * @brief Computes security zones calculations.
+     * @note This class is bond to evolve overtime. That is one reason I decided to extract it from <code>RobotSurRail</code>
      */
     class ZoneCalculator
     {

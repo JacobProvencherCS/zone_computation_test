@@ -15,7 +15,7 @@ namespace Collarobotion
 {
     /**
      * @struct PointerState
-     * @brief Une description trop cool.
+     * @brief Un payload qui est polled par le <code>Controleur</code> pour communiqué l'etat de la FenetrePrincipale
      * @todo Should disappear when I'll use Qt :)
      */
     struct PointerState

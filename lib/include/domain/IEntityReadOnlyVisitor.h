@@ -15,7 +15,7 @@ namespace Collarobotion
     class IRobotSurRailReadOnly;
     /**
      * @class IEntityReadOnlyVisitor
-     * @brief classe visiteur de Entity afin de pouvoir extraire des operations metiers hors des classes d'objets complexes
+     * @brief Classe visiteur de Entity afin de pouvoir extraire des operations metiers hors des classes d'objets complexes
      */
     class IEntityReadOnlyVisitor
     {

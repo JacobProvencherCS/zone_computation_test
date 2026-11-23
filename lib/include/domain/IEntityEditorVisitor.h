@@ -15,7 +15,9 @@ namespace Collarobotion
 {
     /**
      * @class IEntityEditorVisitor
-     * @brief Une description trop bien.
+     * @brief Interface pour toutes classes dites <i>Visitor</i>
+     * @note Contrairement à <code>IEntityReadOnlyVisitor</code>, cette classe permet de faire des modifications des
+     * objets complexes du domaine (e.g. Human, RobotSurRail, ZoneTravail, Piece, etc.)
      */
     class IEntityEditorVisitor
     {

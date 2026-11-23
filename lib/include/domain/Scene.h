@@ -20,7 +20,7 @@ namespace Collarobotion
 {
     /**
      * @class Scene
-     * @brief Une description trop cool.
+     * @brief Classe qui a comme seule responsabilité d'etre le contenant pour les objets complexes du domaine.
      */
     class Scene
     {

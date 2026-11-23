@@ -15,7 +15,8 @@ namespace Collarobotion
 {
     /**
      * @class EntityDrawerVisitor
-     * @brief Une description trop cool.
+     * @brief Classe dans laquelle on fait l'implementation du code pour afficher les objets complexes du domaine
+     * dans la fenetre d'affichage.
      */
     class EntityDrawerVisitor : public IEntityReadOnlyVisitor
     {

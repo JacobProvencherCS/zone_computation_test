@@ -17,7 +17,9 @@ namespace Collarobotion
 
     /**
      * @class IEntityReadOnly
-     * @brief classe representant un objet Entity mais pour lequel seul les valeurs peuvent etre lues en lecture seul.
+     * @brief Classe representant un objet <code>Entity</code> mais pour lequel seul les valeurs peuvent etre lues en lecture seul.
+     * @note Tout enfant de cette classe devra implementer la methode <code>accept</code>. Un exemple de <code>ReadOnlyVisitor</code>
+     * est le <code>EntityDrawerVisitor</code>
      */
     class IEntityReadOnly
     {

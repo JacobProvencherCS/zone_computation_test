@@ -18,7 +18,7 @@ namespace Collarobotion
 {
     /**
      * @class Renderer
-     * @brief Une description trop cool.
+     * @brief L'equivalent d'un controleur sur l'orchestration de l'affichage des <code>Entity</code>
      */
     class Renderer
     {

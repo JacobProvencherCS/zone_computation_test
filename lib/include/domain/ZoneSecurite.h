@@ -16,7 +16,7 @@ namespace Collarobotion
 
     /**
      * @class ZoneSecurite
-     * @brief Une description trop cool.
+     * @brief Une classe ZoneSecurite. C'est surtout l'équivalent d'un std::pair<float, float>
      */
     class ZoneSecurite
     {

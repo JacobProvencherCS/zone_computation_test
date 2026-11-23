@@ -13,7 +13,7 @@ namespace Collarobotion
 {
     /**
      * @enum ZoneColor
-     * @brief Une description trop cool.
+     * @brief Enum pour associer une couleur a un entier.
      */
     enum ZoneColor { Red, Yellow, Green };
 }

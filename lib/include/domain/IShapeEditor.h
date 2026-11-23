@@ -14,7 +14,7 @@ namespace Collarobotion
 {
     /**
      * @class IShapeEditor
-     * @brief Une description trop cool.
+     * @brief Interface pour tout editeur qui modifiera les dimensions d'un objet complexe du domaine.
      */
     class IShapeEditor
     {

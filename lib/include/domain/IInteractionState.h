@@ -15,7 +15,7 @@ namespace Collarobotion
 {
     /**
      * @class IInteractionState
-     * @brief Une description trop cool.
+     * @brief Interface representant un etat (pour la state machine qui gère l'interaction avec PointerState)
      */
     class IInteractionState
     {

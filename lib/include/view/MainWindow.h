@@ -19,7 +19,8 @@ namespace Collarobotion
 {
     /**
      * @class MainWindow
-     * @brief Une description trop cool.
+     * @brief Classe qui represente une instance d'une fenetrePrincipale.
+     * @note Avec Qt, c'est ici que la <code>FenetrePrincipale</code> vivrait.
      */
     class MainWindow
     {

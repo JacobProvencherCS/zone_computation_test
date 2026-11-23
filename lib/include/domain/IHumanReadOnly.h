@@ -14,7 +14,7 @@ namespace Collarobotion
 {
     /**
      * @class IHumanReadOnly
-     * @brief Une description trop cool.
+     * @brief Interface pour pouvoir passer un objet <code>Human</code> en <i>read-only</i>.
      */
     class IHumanReadOnly : public virtual IEntityReadOnly {};
 }
