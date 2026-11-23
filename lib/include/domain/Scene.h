@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_SCENE_H
 #define ZONE_COMPUTATION_TEST_SCENE_H
 
@@ -13,7 +20,7 @@ namespace Collarobotion
 {
     /**
      * @class Scene
-     * @brief
+     * @brief Une description trop cool.
      */
     class Scene
     {

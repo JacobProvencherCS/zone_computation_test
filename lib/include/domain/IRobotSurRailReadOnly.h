@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_IROBOTSURRAILREADONLY_H
 #define ZONE_COMPUTATION_TEST_IROBOTSURRAILREADONLY_H
 
@@ -8,6 +15,12 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class IRobotSurRailReadOnly
+     * @todo Point should have a PointReadOnly version also...
+     * @todo ZoneSecurite should have a ZoneSecuriteReadOnly version also...
+     * @brief Une description trop cool.
+     */
     class IRobotSurRailReadOnly : public virtual IEntityReadOnly
     {
     public:

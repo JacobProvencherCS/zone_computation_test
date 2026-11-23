@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_SHAPEEDITORVISITOR_H
 #define ZONE_COMPUTATION_TEST_SHAPEEDITORVISITOR_H
 
@@ -7,10 +14,10 @@
 
 namespace Collarobotion
 {
-    // Une autre classe Visitor mais cette fois pour modifier la forme d'une entité
-    // Le Visitor Design Pattern permet notamment d'extraire les opérations effectuées sur
-    // des objets complexes du domaine afin de garder (autant que possible) le principe du
-    // Single Responsibility: un objet, une responsabilité.
+    /**
+     * @class ShapeEditorVisitor
+     * @brief Une autre classe Visitor mais cette fois pour modifier la forme d'une entité
+     */
     class ShapeEditorVisitor : public virtual IEntityEditorVisitor
     {
     public:

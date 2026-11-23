@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #include <raylib.h>
 
 #include "view/MainWindow.h"
@@ -5,6 +12,11 @@
 
 namespace Collarobotion
 {
+    /**
+     * @brief Une description trop cool.
+     * @param p_screenWidth
+     * @param p_screenHeight
+     */
     MainWindow::MainWindow(int p_screenWidth, int p_screenHeight) : m_screenWidth(p_screenWidth),
                                                                     m_screenHeight(p_screenHeight)
     {
@@ -12,22 +24,37 @@ namespace Collarobotion
         SetTargetFPS(60);
     }
 
+    /**
+     * @brief Une description trop cool.
+     */
     MainWindow::~MainWindow()
     {
         CloseWindow();
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_entities
+     */
     void MainWindow::draw(const std::vector<const IEntityReadOnly *> &p_entities) const
     {
         m_renderer.drawEntities(p_entities);
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @return
+     */
     Point MainWindow::getMouseWorld()
     {
         const auto [x, y] = screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
         return {x, y};
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @return
+     */
     PointerState MainWindow::getPointerState()
     {
         return {

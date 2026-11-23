@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_ZONECALCULATOR_H
 #define ZONE_COMPUTATION_TEST_ZONECALCULATOR_H
 
@@ -8,6 +15,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @struct ZoneSettingsPayload
+     * @brief Une description trop cool.
+     */
     struct ZoneSettingsPayload
     {
         float humanSpeed;

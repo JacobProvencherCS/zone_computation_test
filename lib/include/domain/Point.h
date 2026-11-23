@@ -1,7 +1,15 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_POINT_H
 #define ZONE_COMPUTATION_TEST_POINT_H
 
 #include <raylib.h>
+
 
 namespace Collarobotion
 {
@@ -12,7 +20,6 @@ namespace Collarobotion
     class Point
     {
     public:
-
         Point();
         Point(float p_x, float p_y);
 

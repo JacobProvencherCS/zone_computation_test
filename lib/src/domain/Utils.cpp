@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #include <algorithm>
 #include <cmath>
 
@@ -5,27 +12,55 @@
 
 namespace Collarobotion
 {
+    /**
+     * @brief Une description trop cool.
+     * @param p_point
+     * @return
+     */
     Vector2 worldToScreen(const Point &p_point)
     {
         return {k_offsetX + p_point.getX() * k_scale, k_offsetY - p_point.getY() * k_scale};
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_point
+     * @return
+     */
     Vector2 screenToWorld(const Point &p_point)
     {
         return {(p_point.getX() - k_offsetX) / k_scale, (k_offsetY - p_point.getY()) / k_scale};
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param wx
+     * @param wy
+     * @return
+     */
     Vector2 worldToScreen(const float wx, const float wy)
     {
         return {k_offsetX + wx * k_scale, k_offsetY - wy * k_scale};
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param sx
+     * @param sy
+     * @return
+     */
     Vector2 screenToWorld(const float sx, const float sy)
     {
         return {(sx - k_offsetX) / k_scale, (k_offsetY - sy) / k_scale};
     }
 
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_segment
+     * @param p_circle
+     * @return
+     */
     std::optional<std::pair<float, float> > intersect(
         const std::pair<Point, Point> &p_segment,
         const std::pair<Point, float> &p_circle
@@ -64,6 +99,11 @@ namespace Collarobotion
         return std::pair{std::max(0.f, tLo), std::min(tHi, 1.f)};
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_zones
+     * @return
+     */
     std::vector<std::pair<float, float> > mergeIntervals(std::vector<std::pair<float, float> > p_zones)
     {
         if (p_zones.empty()) return {};
@@ -87,6 +127,12 @@ namespace Collarobotion
         return merged;
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_delta
+     * @param p_grabRadius
+     * @return
+     */
     bool isCollision(const Point &p_delta, const float p_grabRadius)
     {
         return std::hypot(p_delta.getX(), p_delta.getY()) <= p_grabRadius;

@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_ZONESECURITY_H
 #define ZONE_COMPUTATION_TEST_ZONESECURITY_H
 
@@ -7,11 +14,14 @@ namespace Collarobotion
 {
     class RobotSurRail;
 
+    /**
+     * @class ZoneSecurite
+     * @brief Une description trop cool.
+     */
     class ZoneSecurite
     {
     public:
         ZoneSecurite(const float &p_tLo, const float &p_tHi, const ZoneColor &p_color = Green);
-        ~ZoneSecurite();
 
         [[nodiscard]] float getTLo() const;
         [[nodiscard]] float getTHi() const;

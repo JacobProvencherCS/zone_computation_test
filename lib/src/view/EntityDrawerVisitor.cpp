@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #include <cmath>
 
 #include "view/EntityDrawerVisitor.h"
@@ -8,6 +15,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @brief Une description trop cool.
+     * @param p_human
+     */
     void EntityDrawerVisitor::visit(const IHumanReadOnly &p_human) const
     {
         const Vector2 humansPosToScreen{worldToScreen(p_human.getPosition().getX(), p_human.getPosition().getY())};
@@ -19,6 +30,10 @@ namespace Collarobotion
                  k_humanColor);
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_robotSurRail
+     */
     void EntityDrawerVisitor::visit(const IRobotSurRailReadOnly &p_robotSurRail) const
     {
         const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
@@ -38,12 +53,16 @@ namespace Collarobotion
         DrawCircleV(p1, static_cast<float>(k_dotRadius), k_robotSurRailColor);
         DrawCircleV(p2, static_cast<float>(k_dotRadius), k_robotSurRailColor);
 
-        drawZones(p_robotSurRail);
+        _drawZones(p_robotSurRail);
 
         DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius), k_robotSurRailColor);
     }
 
-    void EntityDrawerVisitor::drawZones(const IRobotSurRailReadOnly &p_robotSurRail)
+    /**
+     * @brief Une description trop cool.
+     * @param p_robotSurRail
+     */
+    void EntityDrawerVisitor::_drawZones(const IRobotSurRailReadOnly &p_robotSurRail)
     {
         const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
 

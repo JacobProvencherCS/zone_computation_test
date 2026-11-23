@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_MAINWINDOW_H
 #define ZONE_COMPUTATION_TEST_MAINWINDOW_H
 
@@ -10,6 +17,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class MainWindow
+     * @brief Une description trop cool.
+     */
     class MainWindow
     {
     public:

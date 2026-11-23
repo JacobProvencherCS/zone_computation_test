@@ -1,6 +1,11 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #include <algorithm>
-
-
 #include <ranges>
 
 #include "domain/Scene.h"
@@ -13,10 +18,20 @@
 
 namespace Collarobotion
 {
+    /**
+     * @brief Une description trop cool.
+     */
     Scene::Scene() = default;
 
+    /**
+     * @brief Une description trop cool.
+     */
     Scene::~Scene() = default;
 
+    /**
+     * @brief Une description trop cool.
+     * @return
+     */
     std::vector<const IEntityReadOnly *> Scene::getEntities() const
     {
         std::vector<const IEntityReadOnly *> view;
@@ -29,11 +44,22 @@ namespace Collarobotion
         return view;
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_position
+     * @param p_entityId
+     * @param p_type
+     */
     void Scene::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type)
     {
         m_entities.emplace_back(p_entityId, EntityFactory::create(p_type, p_position));
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_entityId
+     * @return
+     */
     bool Scene::removeEntity(const std::uint32_t p_entityId)
     {
         for (auto it = m_entities.begin(); it != m_entities.end(); ++it)
@@ -45,6 +71,11 @@ namespace Collarobotion
         return false;
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @param p_pointer
+     * @return
+     */
     Entity *Scene::selectEntityAt(const Point &p_pointer) const
     {
         for (const auto &entityPtr: m_entities | std::views::values)
@@ -54,8 +85,11 @@ namespace Collarobotion
         return nullptr;
     }
 
-    // Methode qui verifie si la souris est en train d'essayer de grab un cote "grabbable" d'une entité
-    // Utilise donc le polymorphisme pour determiner la bonne shape.
+    /**
+     * @brief Methode qui verifie si la souris est en train d'essayer de grab un cote "grabbable" d'une entité
+     * @param p_pointer
+     * @return
+     */
     std::unique_ptr<IShapeEditor> Scene::tryGrabShape(const Point &p_pointer)
     {
         ShapeEditorVisitor visitor(p_pointer);
@@ -68,8 +102,11 @@ namespace Collarobotion
         return nullptr;
     }
 
-    // Methode qui retourne un pointeur de l'entité associée à l'ID p_entityId
-    // Si aucun pointeur y est associé, retourne nullptr
+    /**
+     * @brief Methode qui retourne un pointeur de l'entité associée à l'ID p_entityId
+     * @param p_entityId
+     * @return
+     */
     Entity *Scene::getEntity(const std::uint32_t p_entityId) const
     {
         if (std::unordered_map<std::uint32_t, Entity *> entityIdToEntityPtrMap = getEntityIdMap();
@@ -79,6 +116,10 @@ namespace Collarobotion
         return nullptr;
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @return
+     */
     std::unordered_map<std::uint32_t, Entity *> Scene::getEntityIdMap() const
     {
         std::unordered_map<std::uint32_t, Entity *> result;
@@ -89,6 +130,11 @@ namespace Collarobotion
         return result;
     }
 
+    /**
+     * @brief Une description trop cool.
+     * @tparam T
+     * @return
+     */
     template<typename T>
     std::vector<T *> Scene::collect() const
     {
@@ -100,6 +146,9 @@ namespace Collarobotion
         return view;
     }
 
+    /**
+     * @brief Une description trop cool.
+     */
     void Scene::updateSecurityZones() const
     {
         const std::vector<Human *> humans = collect<Human>();

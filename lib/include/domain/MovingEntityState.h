@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_MOVINGENTITYSTATE_H
 #define ZONE_COMPUTATION_TEST_MOVINGENTITYSTATE_H
 
@@ -7,8 +14,10 @@
 
 namespace Collarobotion
 {
-    // Etat où on est en train de deplacer la position globale d'un objet complexe du domaine
-    // Returns to IdleState if mouse is not down anymore
+    /**
+     * @class MovingEntityState
+     * @brief Etat où on est en train de deplacer la position globale d'un objet complexe du domaine
+     */
     class MovingEntityState : public IInteractionState
     {
     public:

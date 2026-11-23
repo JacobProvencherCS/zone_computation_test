@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_ENTITYDRAWERVISITOR_H
 #define ZONE_COMPUTATION_TEST_ENTITYDRAWERVISITOR_H
 
@@ -6,6 +13,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class EntityDrawerVisitor
+     * @brief Une description trop cool.
+     */
     class EntityDrawerVisitor : public IEntityReadOnlyVisitor
     {
     public:
@@ -13,7 +24,7 @@ namespace Collarobotion
         void visit(const IRobotSurRailReadOnly &p_robotSurRail) const override;
 
     private:
-        static void drawZones(const IRobotSurRailReadOnly &p_robotSurRail);
+        static void _drawZones(const IRobotSurRailReadOnly &p_robotSurRail);
     };
 }
 

@@ -1,3 +1,10 @@
+/**
+* @file Application.h
+ * @date 2026-11-21
+ * @author jacpr
+ * @brief
+ */
+
 #ifndef ZONE_COMPUTATION_TEST_IENTITYEDITORVISITOR_H
 #define ZONE_COMPUTATION_TEST_IENTITYEDITORVISITOR_H
 
@@ -6,6 +13,10 @@
 
 namespace Collarobotion
 {
+    /**
+     * @class IEntityEditorVisitor
+     * @brief Une description trop bien.
+     */
     class IEntityEditorVisitor
     {
     public:
