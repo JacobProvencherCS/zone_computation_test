@@ -1,0 +1,32 @@
+\doxysection{Renderer.\+h}
+\hypertarget{_renderer_8h_source}{}\label{_renderer_8h_source}\index{lib/include/view/Renderer.h@{lib/include/view/Renderer.h}}
+\doxymbox{\hyperlink{_renderer_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_RENDERER\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_RENDERER\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_8h}{domain/Entity.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_drawer_visitor_8h}{EntityDrawerVisitor.h}}"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_renderer_a58ab8723c31be85b5d2f844748eeef18}{Renderer}}}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_renderer_a58ab8723c31be85b5d2f844748eeef18}{Renderer}}();}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_renderer_aa47939a0d038d1fc975983b536c4e8e9}{drawEntities}}(\textcolor{keyword}{const}\ std::vector<const\ IEntityReadOnly\ *>\ \&p\_entities)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_entity_drawer_visitor}{EntityDrawerVisitor}}\ m\_drawerVisitor;}
+\DoxyCodeLine{00031\ \ \ \ \ \};}
+\DoxyCodeLine{00032\ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_RENDERER\_H}}
+
+\end{DoxyCode}

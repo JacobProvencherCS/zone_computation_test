@@ -1,0 +1,43 @@
+\doxysection{Point.\+h}
+\hypertarget{_point_8h_source}{}\label{_point_8h_source}\index{lib/include/domain/Point.h@{lib/include/domain/Point.h}}
+\doxymbox{\hyperlink{_point_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_POINT\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_POINT\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}();}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}(\textcolor{keywordtype}{float}\ p\_x,\ \textcolor{keywordtype}{float}\ p\_y);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{explicit}\ \textcolor{keyword}{operator}\ Vector2()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_point_aafb883302ad30e2a136e6c2b006979a8}{getX}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_point_a5e93936f3018550e8d8d2b2b94d9a18c}{getY}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a6d849fb9600504ca12aba05c6668d398}{setX}}(\textcolor{keywordtype}{float}\ p\_x);}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a474a4dbfc80e2c4ba0671ec548f1953c}{setY}}(\textcolor{keywordtype}{float}\ p\_y);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_point_a1bc30a81e46cc92672910c330cdde4c6}{operator+=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&p\_rhs);}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_point_a20403f7b2412b775760736fd663fea07}{operator-\/=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&p\_rhs);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keyword}{friend}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a0f80d5ca057d889de6deb5ec1df8fd16}{operator+}}(\doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ p\_lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&p\_rhs);}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keyword}{friend}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a35084e0fa371d946724404ca1a527017}{operator-\/}}(\doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ p\_lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point_a62683a80260b45eac139cb19c6857f6a}{Point}}\ \&p\_rhs);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_x\{\};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_y\{\};}
+\DoxyCodeLine{00043\ \ \ \ \ \};}
+\DoxyCodeLine{00044\ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_POINT\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,216 @@
+\doxysection{Collarobotion::Entity Class Reference}
+\hypertarget{class_collarobotion_1_1_entity}{}\label{class_collarobotion_1_1_entity}\index{Collarobotion::Entity@{Collarobotion::Entity}}
+
+
+Parent class for all complex domain objects.  
+
+
+
+
+{\ttfamily \+\#include $<$Entity.\+h$>$}
+
+Inheritance diagram for Collarobotion::Entity:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_collarobotion_1_1_entity}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity_a615494da9fd315a256f53eb2352d8fcb}{\texorpdfstring{$\sim$}{\string~}\+Entity}} () override=default
+\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity_a780c50e6dbc6bd4029b59c8e49969e4f}{Entity}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity_a4a5a228f6897682365b3322bf9a67751}{Entity}} (float x, float y)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \& \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a76a657afc12c99228be3fe938394c6b6}{get\+Position}} () const override
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_ad72a26b39f99aebeb6d52b15fd47428d}{set\+Position}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a1476f13d3ccd61391c7f408e3ae4b4b1}{set\+Position}} (float p\+\_\+x, float p\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a3401a10d6e61328196f52411f007451c}{setX}} (float p\+\_\+x)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a0a630d474d435a22f9f971c1bf490588}{setY}} (float p\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a39c07f409c99a702db203ebb1b05c52c}{accept}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}} \&p\+\_\+visitor) const override=0
+\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a8e74707d946ca2fd5d9428fb4c0ee167}{accept}} (\doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntity\+Editor\+Visitor}} \&p\+\_\+visitor) override=0
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only}{Collarobotion::\+\+IEntity\+Read\+Only}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_ad4c4d4aa8f71245eb3fc2f5cffc25997}{\texorpdfstring{$\sim$}{\string~}\+IEntity\+Read\+Only}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity}{Collarobotion::\+\+IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_ae0321cd24c8385e83204f217049a13f9}{\texorpdfstring{$\sim$}{\string~}\+IEntity}} ()=default
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Parent class for all complex domain objects. 
+
+\label{class_collarobotion_1_1_entity_doc-constructors}
+\Hypertarget{class_collarobotion_1_1_entity_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_collarobotion_1_1_entity_a615494da9fd315a256f53eb2352d8fcb}\index{Collarobotion::Entity@{Collarobotion::Entity}!````~Entity@{\texorpdfstring{$\sim$}{\string~}Entity}}
+\index{````~Entity@{\texorpdfstring{$\sim$}{\string~}Entity}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Entity()}{\string~Entity()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a615494da9fd315a256f53eb2352d8fcb} 
+Collarobotion::\+\+Entity::\+\texorpdfstring{$\sim$}{\string~}\+Entity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+\Hypertarget{class_collarobotion_1_1_entity_a780c50e6dbc6bd4029b59c8e49969e4f}\index{Collarobotion::Entity@{Collarobotion::Entity}!Entity@{Entity}}
+\index{Entity@{Entity}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{Entity()}{Entity()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a780c50e6dbc6bd4029b59c8e49969e4f} 
+Collarobotion::\+\+Entity::\+\+Entity (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+point}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+point} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_collarobotion_1_1_entity_a4a5a228f6897682365b3322bf9a67751}\index{Collarobotion::Entity@{Collarobotion::Entity}!Entity@{Entity}}
+\index{Entity@{Entity}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{Entity()}{Entity()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a4a5a228f6897682365b3322bf9a67751} 
+Collarobotion::\+\+Entity::\+\+Entity (\begin{DoxyParamCaption}\item[{float}]{x}{, }\item[{float}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & \\
+\hline
+{\em y} & \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_collarobotion_1_1_entity_doc-func-members}
+\Hypertarget{class_collarobotion_1_1_entity_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_collarobotion_1_1_entity_a39c07f409c99a702db203ebb1b05c52c}\index{Collarobotion::Entity@{Collarobotion::Entity}!accept@{accept}}
+\index{accept@{accept}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{accept()}{accept()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a39c07f409c99a702db203ebb1b05c52c} 
+void Collarobotion::\+\+Entity::\+accept (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}} \&}]{p\+\_\+visitor}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [pure virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_a172c926bc1eff5270b8de6a761489d50}{Collarobotion::\+\+IEntity\+Read\+Only}}.
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_human_a11186e9227efd495c180d273f96d75fb}{Collarobotion::\+\+Human}}, and \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a9616089b8d96ce4d7edcf5d05f515397}{Collarobotion::\+\+Robot\+Sur\+Rail}}.
+
+\Hypertarget{class_collarobotion_1_1_entity_a8e74707d946ca2fd5d9428fb4c0ee167}\index{Collarobotion::Entity@{Collarobotion::Entity}!accept@{accept}}
+\index{accept@{accept}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{accept()}{accept()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a8e74707d946ca2fd5d9428fb4c0ee167} 
+void Collarobotion::\+\+Entity::\+accept (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntity\+Editor\+Visitor}} \&}]{p\+\_\+visitor}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [pure virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_ab2a66958b7b1f16d3304f9ffcf99aa4a}{Collarobotion::\+\+IEntity}}.
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_human_ac796e640e8928fc7b6be45ebb4289976}{Collarobotion::\+\+Human}}, and \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a96c25ba99d72c85ac0173bb7ea655aa8}{Collarobotion::\+\+Robot\+Sur\+Rail}}.
+
+\Hypertarget{class_collarobotion_1_1_entity_a76a657afc12c99228be3fe938394c6b6}\index{Collarobotion::Entity@{Collarobotion::Entity}!getPosition@{getPosition}}
+\index{getPosition@{getPosition}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{getPosition()}{getPosition()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a76a657afc12c99228be3fe938394c6b6} 
+const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \& Collarobotion::\+\+Entity::\+get\+Position (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Une description trop cool. 
+
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_a24b6cc8c2de5b780c53146aac5526da1}{Collarobotion::\+\+IEntity\+Read\+Only}}.
+
+\Hypertarget{class_collarobotion_1_1_entity_ad72a26b39f99aebeb6d52b15fd47428d}\index{Collarobotion::Entity@{Collarobotion::Entity}!setPosition@{setPosition}}
+\index{setPosition@{setPosition}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{setPosition()}{setPosition()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_ad72a26b39f99aebeb6d52b15fd47428d} 
+void Collarobotion::\+\+Entity::\+set\+Position (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+point}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+\begin{DoxyRefDesc}{Todo}
+\item[\doxymbox{\hyperlink{todo__todo000003}{Todo}}]Construction par assignation dans la classe \doxylink{class_collarobotion_1_1_point}{Point} (pour pouvoir call: m\+\_\+position = p\+\_\+point) \end{DoxyRefDesc}
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+point} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_collarobotion_1_1_entity_a1476f13d3ccd61391c7f408e3ae4b4b1}\index{Collarobotion::Entity@{Collarobotion::Entity}!setPosition@{setPosition}}
+\index{setPosition@{setPosition}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{setPosition()}{setPosition()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a1476f13d3ccd61391c7f408e3ae4b4b1} 
+void Collarobotion::\+\+Entity::\+set\+Position (\begin{DoxyParamCaption}\item[{float}]{p\+\_\+x}{, }\item[{float}]{p\+\_\+y}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+x} & \\
+\hline
+{\em p\+\_\+y} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_collarobotion_1_1_entity_a3401a10d6e61328196f52411f007451c}\index{Collarobotion::Entity@{Collarobotion::Entity}!setX@{setX}}
+\index{setX@{setX}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{setX()}{setX()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a3401a10d6e61328196f52411f007451c} 
+void Collarobotion::\+\+Entity::\+setX (\begin{DoxyParamCaption}\item[{float}]{p\+\_\+x}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+x} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_collarobotion_1_1_entity_a0a630d474d435a22f9f971c1bf490588}\index{Collarobotion::Entity@{Collarobotion::Entity}!setY@{setY}}
+\index{setY@{setY}!Collarobotion::Entity@{Collarobotion::Entity}}
+\doxysubsubsection{\texorpdfstring{setY()}{setY()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_entity_a0a630d474d435a22f9f971c1bf490588} 
+void Collarobotion::\+\+Entity::\+setY (\begin{DoxyParamCaption}\item[{float}]{p\+\_\+y}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+y} & \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+lib/\+include/\+domain/\doxymbox{\hyperlink{_entity_8h}{Entity.\+h}}\item 
+lib/\+src/\+domain/\doxymbox{\hyperlink{_entity_8cpp}{Entity.\+cpp}}\end{DoxyCompactItemize}

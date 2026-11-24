@@ -1,0 +1,49 @@
+\doxysection{Utils.\+h}
+\hypertarget{_utils_8h_source}{}\label{_utils_8h_source}\index{lib/include/domain/Utils.h@{lib/include/domain/Utils.h}}
+\doxymbox{\hyperlink{_utils_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_UTILS\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_UTILS\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <optional>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <raylib.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_point_8h}{Point.h}}"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{namespace_collarobotion_af15a3f0272d3720103dc72bc77746147}{k\_facteurMultiplicatif}}\ =\ 2.0f;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ TODO\ \`{}view`\ constants...}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\_screenwidth}}\ =\ 1920;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\_screenheight}}\ =\ 1080;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{namespace_collarobotion_a3267bc08534332bd6f26f6a33a72e041}{k\_offsetX}}\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(\doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\_screenwidth}})\ /\ 2.0f\ -\/\ 150.0f;}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{namespace_collarobotion_a5fa2de1edc2b56aebfe9c815cd947269}{k\_offsetY}}\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{float}\textcolor{keyword}{>}(\doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\_screenheight}})\ /\ 2.0f\ +\ 50.0f;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{namespace_collarobotion_ac4d6ad2c14381b00ab4a3b1bd98a8186}{k\_scale}}\ =\ 80.0f;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{namespace_collarobotion_afdc073841cb5188001a99a4f516fbf8d}{k\_grabRadius}}\{1.0f\};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespace_collarobotion_a904f4bf7e9cfae4466887e23474d8c71}{k\_dotRadius}}\{6\};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{inline}\ Color\ \doxymbox{\hyperlink{namespace_collarobotion_a5c8b18792d22f9e84726d1da1e5024f3}{k\_humanColor}}\{BLUE\};}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{inline}\ Color\ \doxymbox{\hyperlink{namespace_collarobotion_a0ad28e2601e2afcbec6423a289b5608f}{k\_robotSurRailColor}}\{BLACK\};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ Vector2\ \doxymbox{\hyperlink{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475}{worldToScreen}}(\textcolor{keyword}{const}\ Point\ \&p\_point);}
+\DoxyCodeLine{00036\ \ \ \ \ Vector2\ \doxymbox{\hyperlink{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475}{worldToScreen}}(\textcolor{keywordtype}{float}\ wx,\ \textcolor{keywordtype}{float}\ wy);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ Vector2\ \doxymbox{\hyperlink{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1}{screenToWorld}}(\textcolor{keyword}{const}\ Point\ \&p\_point);}
+\DoxyCodeLine{00039\ \ \ \ \ Vector2\ \doxymbox{\hyperlink{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1}{screenToWorld}}(\textcolor{keywordtype}{float}\ sx,\ \textcolor{keywordtype}{float}\ sy);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ std::optional<std::pair<float,\ float>\ >\ \doxymbox{\hyperlink{namespace_collarobotion_a99cfb8e93cd1ba19702a23453c7d8b1f}{intersect}}(\textcolor{keyword}{const}\ std::pair<Point,\ Point>\ \&p\_segment,}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::pair<Point,\ float>\ \&p\_circle);}
+\DoxyCodeLine{00043\ \ \ \ \ std::vector<std::pair<float,\ float>\ >\ \doxymbox{\hyperlink{namespace_collarobotion_af7a4f53c94f442e835c09170a2d31bf8}{mergeIntervals}}(std::vector<std::pair<float,\ float>\ >\ p\_zones);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespace_collarobotion_ac7c4c922927f56a762805c9d39511e1c}{isCollision}}(\textcolor{keyword}{const}\ Point\ \&p\_delta,\ \textcolor{keywordtype}{float}\ p\_grabRadius);}
+\DoxyCodeLine{00046\ \}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_UTILS\_H}}
+
+\end{DoxyCode}

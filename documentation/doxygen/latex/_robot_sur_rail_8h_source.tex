@@ -1,0 +1,61 @@
+\doxysection{Robot\+Sur\+Rail.\+h}
+\hypertarget{_robot_sur_rail_8h_source}{}\label{_robot_sur_rail_8h_source}\index{lib/include/domain/RobotSurRail.h@{lib/include/domain/RobotSurRail.h}}
+\doxymbox{\hyperlink{_robot_sur_rail_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_RAIL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_RAIL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_8h}{Entity.h}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_human_8h}{Human.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_robot_sur_rail_read_only_8h}{IRobotSurRailReadOnly.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_zone_securite_8h}{ZoneSecurite.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_ab6502cc2072b38f89c7901489d648d3d}{RobotSurRail}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a780c50e6dbc6bd4029b59c8e49969e4f}{Entity}},\ \textcolor{keyword}{public}\ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only}{IRobotSurRailReadOnly}}}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_ab6502cc2072b38f89c7901489d648d3d}{RobotSurRail}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_pos,}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ p\_longueur\ =\ 5.0f,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ p\_orientation\ =\ 0.f,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ p\_portee\ =\ 1.0f,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ p\_tempsArret\ =\ 1.0f);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a2a7a62a4fd94da77823715c4ce7f2a15}{updateSecurityZones}}(\textcolor{keyword}{const}\ std::vector<Human\ *>\ \&p\_humans);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a9616089b8d96ce4d7edcf5d05f515397}{accept}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntityReadOnlyVisitor}}\ \&p\_visitor)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a9616089b8d96ce4d7edcf5d05f515397}{accept}}(\doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntityEditorVisitor}}\ \&p\_visitor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a19aea1a4920d66e55a4bc2937e965f6c}{getLongueur}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a1f8ab59dafbe2bf03d517060f3b40a92}{getOrientation}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_ae951f005766748391f3061a6b429087d}{getPortee}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a815ae5af2f3ff4b9e8d4e09b05571eed}{getTempsArret}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ [[nodiscard]]\ std::pair<Point,\ Point>\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_aceec3f7511160b8c212b13d9cc5a5e88}{getExtremityPositions}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{const}\ std::vector<ZoneSecurite>\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a4ddd97ff2591e51d016525c41303293a}{getZones}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ \&p\_color)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_aab61aedc30e88813052a85a53ff474be}{setLongueur}}(\textcolor{keywordtype}{float}\ p\_longueur);}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a5c3fcb12a770d92517e09d0809f24dfb}{setOrientation}}(\textcolor{keywordtype}{float}\ p\_orientation);}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_af05fee5c613f3c292c56432f5be814b8}{setPortee}}(\textcolor{keywordtype}{float}\ p\_portee);}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a3099df81b68cf59e5fbd8ef7e20bb52e}{setTempsArret}}(\textcolor{keywordtype}{float}\ p\_tempsArret);}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a76f336cf961da4f34f940f7d41dad459}{setZones}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ \&p\_color,\ \textcolor{keyword}{const}\ std::vector<ZoneSecurite>\ \&p\_zones);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_longueur;}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_orientation;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_portee;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_tempsArret;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ TODO\ or\ even\ cleaner,\ std::list<ZoneSecurite>\ \#singleLinkedList}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ std::unordered\_map<ZoneColor,\ std::vector<ZoneSecurite>\ >\ m\_zones;}
+\DoxyCodeLine{00056\ \ \ \ \ \};}
+\DoxyCodeLine{00057\ \}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_RAIL\_H}}
+
+\end{DoxyCode}

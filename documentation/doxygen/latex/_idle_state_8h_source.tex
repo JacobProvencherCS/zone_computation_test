@@ -1,0 +1,25 @@
+\doxysection{Idle\+State.\+h}
+\hypertarget{_idle_state_8h_source}{}\label{_idle_state_8h_source}\index{lib/include/domain/IdleState.h@{lib/include/domain/IdleState.h}}
+\doxymbox{\hyperlink{_idle_state_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_IDLESTATE\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_IDLESTATE\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_interaction_state_8h}{domain/IInteractionState.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_idle_state}{IdleState}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_interaction_state}{IInteractionState}}}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ std::unique\_ptr<IInteractionState>\ \doxymbox{\hyperlink{class_collarobotion_1_1_idle_state_ac75d4832a2b216e9733001f60e6b40ce}{handle}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_collarobotion_1_1_pointer_state}{PointerState}}\ \&p\_pointer,\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}\ *p\_scene)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ \ \ \ \ \};}
+\DoxyCodeLine{00025\ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_IDLESTATE\_H}}
+
+\end{DoxyCode}

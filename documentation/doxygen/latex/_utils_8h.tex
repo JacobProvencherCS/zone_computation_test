@@ -1,0 +1,51 @@
+\doxysection{lib/\+include/\+domain/\+\+Utils.h File Reference}
+\hypertarget{_utils_8h}{}\label{_utils_8h}\index{lib/include/domain/Utils.h@{lib/include/domain/Utils.h}}
+{\ttfamily \+\#include $<$optional$>$}\newline
+{\ttfamily \+\#include $<$raylib.\+h$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include "{}Point.\+h"{}}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475}{Collarobotion::\+world\+To\+Screen}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a9ab924f0cce48697189dd803e54c7780}{Collarobotion::\+world\+To\+Screen}} (const float wx, const float wy)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1}{Collarobotion::\+screen\+To\+World}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a77eaef0342ea03809ead806efabd06f8}{Collarobotion::\+screen\+To\+World}} (const float sx, const float sy)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+std::\+optional$<$ std::\+pair$<$ float, float $>$ $>$ \doxymbox{\hyperlink{namespace_collarobotion_a99cfb8e93cd1ba19702a23453c7d8b1f}{Collarobotion::\+intersect}} (const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} $>$ \&p\+\_\+segment, const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, float $>$ \&p\+\_\+circle)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$ \doxymbox{\hyperlink{namespace_collarobotion_af7a4f53c94f442e835c09170a2d31bf8}{Collarobotion::\+merge\+Intervals}} (std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$ p\+\_\+zones)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{namespace_collarobotion_ac7c4c922927f56a762805c9d39511e1c}{Collarobotion::\+is\+Collision}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+delta, const float p\+\_\+grab\+Radius)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_af15a3f0272d3720103dc72bc77746147}{Collarobotion::\+k\+\_\+facteur\+Multiplicatif}} = 2.\+0f
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{Collarobotion::\+k\+\_\+screenwidth}} = 1920
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{Collarobotion::\+k\+\_\+screenheight}} = 1080
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_a3267bc08534332bd6f26f6a33a72e041}{Collarobotion::\+k\+\_\+offsetX}} = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\+\_\+screenwidth}}) /\+ 2.\+0f -\/ 150.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_a5fa2de1edc2b56aebfe9c815cd947269}{Collarobotion::\+k\+\_\+offsetY}} = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\+\_\+screenheight}}) /\+ 2.\+0f + 50.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_ac4d6ad2c14381b00ab4a3b1bd98a8186}{Collarobotion::\+k\+\_\+scale}} = 80.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_afdc073841cb5188001a99a4f516fbf8d}{Collarobotion::\+k\+\_\+grab\+Radius}} \{1.\+0f\}
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a904f4bf7e9cfae4466887e23474d8c71}{Collarobotion::\+k\+\_\+dot\+Radius}} \{6\}
+\item 
+Color \doxymbox{\hyperlink{namespace_collarobotion_a5c8b18792d22f9e84726d1da1e5024f3}{Collarobotion::\+k\+\_\+human\+Color}} \{BLUE\}
+\item 
+Color \doxymbox{\hyperlink{namespace_collarobotion_a0ad28e2601e2afcbec6423a289b5608f}{Collarobotion::\+k\+\_\+robot\+Sur\+Rail\+Color}} \{BLACK\}
+\end{DoxyCompactItemize}

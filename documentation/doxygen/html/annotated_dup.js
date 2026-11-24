@@ -1,0 +1,35 @@
+var annotated_dup =
+[
+    [ "Collarobotion", "namespace_collarobotion.html", [
+      [ "Application", "class_collarobotion_1_1_application.html", "class_collarobotion_1_1_application" ],
+      [ "Controller", "class_collarobotion_1_1_controller.html", "class_collarobotion_1_1_controller" ],
+      [ "EditingEntityShapeState", "class_collarobotion_1_1_editing_entity_shape_state.html", "class_collarobotion_1_1_editing_entity_shape_state" ],
+      [ "Entity", "class_collarobotion_1_1_entity.html", "class_collarobotion_1_1_entity" ],
+      [ "EntityDrawerVisitor", "class_collarobotion_1_1_entity_drawer_visitor.html", "class_collarobotion_1_1_entity_drawer_visitor" ],
+      [ "EntityFactory", "class_collarobotion_1_1_entity_factory.html", null ],
+      [ "Human", "class_collarobotion_1_1_human.html", "class_collarobotion_1_1_human" ],
+      [ "HumanShapeEditor", "class_collarobotion_1_1_human_shape_editor.html", "class_collarobotion_1_1_human_shape_editor" ],
+      [ "IdleState", "class_collarobotion_1_1_idle_state.html", "class_collarobotion_1_1_idle_state" ],
+      [ "IEntity", "class_collarobotion_1_1_i_entity.html", "class_collarobotion_1_1_i_entity" ],
+      [ "IEntityEditorVisitor", "class_collarobotion_1_1_i_entity_editor_visitor.html", "class_collarobotion_1_1_i_entity_editor_visitor" ],
+      [ "IEntityReadOnly", "class_collarobotion_1_1_i_entity_read_only.html", "class_collarobotion_1_1_i_entity_read_only" ],
+      [ "IEntityReadOnlyVisitor", "class_collarobotion_1_1_i_entity_read_only_visitor.html", "class_collarobotion_1_1_i_entity_read_only_visitor" ],
+      [ "IHumanReadOnly", "class_collarobotion_1_1_i_human_read_only.html", null ],
+      [ "IInteractionState", "class_collarobotion_1_1_i_interaction_state.html", "class_collarobotion_1_1_i_interaction_state" ],
+      [ "InteractionHandler", "class_collarobotion_1_1_interaction_handler.html", "class_collarobotion_1_1_interaction_handler" ],
+      [ "IRobotSurRailReadOnly", "class_collarobotion_1_1_i_robot_sur_rail_read_only.html", "class_collarobotion_1_1_i_robot_sur_rail_read_only" ],
+      [ "IShapeEditor", "class_collarobotion_1_1_i_shape_editor.html", "class_collarobotion_1_1_i_shape_editor" ],
+      [ "MainWindow", "class_collarobotion_1_1_main_window.html", "class_collarobotion_1_1_main_window" ],
+      [ "MovingEntityState", "class_collarobotion_1_1_moving_entity_state.html", "class_collarobotion_1_1_moving_entity_state" ],
+      [ "Point", "class_collarobotion_1_1_point.html", "class_collarobotion_1_1_point" ],
+      [ "PointerState", "struct_collarobotion_1_1_pointer_state.html", "struct_collarobotion_1_1_pointer_state" ],
+      [ "Renderer", "class_collarobotion_1_1_renderer.html", "class_collarobotion_1_1_renderer" ],
+      [ "RobotSurRail", "class_collarobotion_1_1_robot_sur_rail.html", "class_collarobotion_1_1_robot_sur_rail" ],
+      [ "RobotSurRailShapeEditor", "class_collarobotion_1_1_robot_sur_rail_shape_editor.html", "class_collarobotion_1_1_robot_sur_rail_shape_editor" ],
+      [ "Scene", "class_collarobotion_1_1_scene.html", "class_collarobotion_1_1_scene" ],
+      [ "ShapeEditorVisitor", "class_collarobotion_1_1_shape_editor_visitor.html", "class_collarobotion_1_1_shape_editor_visitor" ],
+      [ "ZoneCalculator", "class_collarobotion_1_1_zone_calculator.html", "class_collarobotion_1_1_zone_calculator" ],
+      [ "ZoneSecurite", "class_collarobotion_1_1_zone_securite.html", "class_collarobotion_1_1_zone_securite" ],
+      [ "ZoneSettingsPayload", "struct_collarobotion_1_1_zone_settings_payload.html", "struct_collarobotion_1_1_zone_settings_payload" ]
+    ] ]
+];

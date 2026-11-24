@@ -1,0 +1,29 @@
+\doxysection{Entity\+Drawer\+Visitor.\+h}
+\hypertarget{_entity_drawer_visitor_8h_source}{}\label{_entity_drawer_visitor_8h_source}\index{lib/include/view/EntityDrawerVisitor.h@{lib/include/view/EntityDrawerVisitor.h}}
+\doxymbox{\hyperlink{_entity_drawer_visitor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_ENTITYDRAWERVISITOR\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_ENTITYDRAWERVISITOR\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_entity_read_only_visitor_8h}{domain/IEntityReadOnlyVisitor.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_entity_drawer_visitor}{EntityDrawerVisitor}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntityReadOnlyVisitor}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity_drawer_visitor_abd496aac87f52bab8bc2568c9387dc56}{visit}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_human_read_only}{IHumanReadOnly}}\ \&p\_human)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity_drawer_visitor_abd496aac87f52bab8bc2568c9387dc56}{visit}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only}{IRobotSurRailReadOnly}}\ \&p\_robotSurRail)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_drawZones(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only}{IRobotSurRailReadOnly}}\ \&p\_robotSurRail);}
+\DoxyCodeLine{00029\ \ \ \ \ \};}
+\DoxyCodeLine{00030\ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_ENTITYDRAWERVISITOR\_H}}
+
+\end{DoxyCode}

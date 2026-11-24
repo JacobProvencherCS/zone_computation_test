@@ -1,0 +1,70 @@
+\doxysection{Collarobotion::IShape\+Editor Class Reference}
+\hypertarget{class_collarobotion_1_1_i_shape_editor}{}\label{class_collarobotion_1_1_i_shape_editor}\index{Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}}
+
+
+Interface pour tout editeur qui modifiera les dimensions d\textquotesingle{}un objet complexe du domaine.  
+
+
+
+
+{\ttfamily \+\#include $<$IShape\+Editor.\+h$>$}
+
+Inheritance diagram for Collarobotion::IShape\+Editor:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_collarobotion_1_1_i_shape_editor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor_affdd5422684da64492a7a88d3c60c590}{\texorpdfstring{$\sim$}{\string~}\+IShape\+Editor}} ()=default
+\item 
+virtual bool \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor_a56dff1fe210283350cc482ec0cfe3aa4}{try\+Grab\+Shape}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+pointer)=0
+\item 
+virtual void \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor_acdc5217b91c7c2c104102b8fcd9e74a1}{grab}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+pointer)=0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface pour tout editeur qui modifiera les dimensions d\textquotesingle{}un objet complexe du domaine. 
+
+\label{class_collarobotion_1_1_i_shape_editor_doc-constructors}
+\Hypertarget{class_collarobotion_1_1_i_shape_editor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_collarobotion_1_1_i_shape_editor_affdd5422684da64492a7a88d3c60c590}\index{Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}!````~IShapeEditor@{\texorpdfstring{$\sim$}{\string~}IShapeEditor}}
+\index{````~IShapeEditor@{\texorpdfstring{$\sim$}{\string~}IShapeEditor}!Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}IShapeEditor()}{\string~IShapeEditor()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_shape_editor_affdd5422684da64492a7a88d3c60c590} 
+virtual Collarobotion::\+\+IShape\+Editor::\+\texorpdfstring{$\sim$}{\string~}\+IShape\+Editor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{class_collarobotion_1_1_i_shape_editor_doc-func-members}
+\Hypertarget{class_collarobotion_1_1_i_shape_editor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_collarobotion_1_1_i_shape_editor_acdc5217b91c7c2c104102b8fcd9e74a1}\index{Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}!grab@{grab}}
+\index{grab@{grab}!Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}}
+\doxysubsubsection{\texorpdfstring{grab()}{grab()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_shape_editor_acdc5217b91c7c2c104102b8fcd9e74a1} 
+virtual void Collarobotion::\+\+IShape\+Editor::\+grab (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+pointer}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_human_shape_editor_ab23e942b5fcd557d8fbbd3b1a8a58dc5}{Collarobotion::\+\+Human\+Shape\+Editor}}, and \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_shape_editor_aad1fc52650622d4fff6d5dc12ba935e7}{Collarobotion::\+\+Robot\+Sur\+Rail\+Shape\+Editor}}.
+
+\Hypertarget{class_collarobotion_1_1_i_shape_editor_a56dff1fe210283350cc482ec0cfe3aa4}\index{Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}!tryGrabShape@{tryGrabShape}}
+\index{tryGrabShape@{tryGrabShape}!Collarobotion::IShapeEditor@{Collarobotion::IShapeEditor}}
+\doxysubsubsection{\texorpdfstring{tryGrabShape()}{tryGrabShape()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_shape_editor_a56dff1fe210283350cc482ec0cfe3aa4} 
+virtual bool Collarobotion::\+\+IShape\+Editor::\+try\+Grab\+Shape (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+pointer}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_human_shape_editor_a0d1abc08089464254f4cd3ee0e50fc22}{Collarobotion::\+\+Human\+Shape\+Editor}}, and \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_shape_editor_ae034eb2fbb5827f8b7ba94229e4fdee3}{Collarobotion::\+\+Robot\+Sur\+Rail\+Shape\+Editor}}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+lib/\+include/\+domain/\doxymbox{\hyperlink{_i_shape_editor_8h}{IShape\+Editor.\+h}}\end{DoxyCompactItemize}

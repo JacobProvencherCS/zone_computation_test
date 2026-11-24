@@ -1,0 +1,27 @@
+\doxysection{IRobot\+Sur\+Rail\+Read\+Only.\+h}
+\hypertarget{_i_robot_sur_rail_read_only_8h_source}{}\label{_i_robot_sur_rail_read_only_8h_source}\index{lib/include/domain/IRobotSurRailReadOnly.h@{lib/include/domain/IRobotSurRailReadOnly.h}}
+\doxymbox{\hyperlink{_i_robot_sur_rail_read_only_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_IROBOTSURRAILREADONLY\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_IROBOTSURRAILREADONLY\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_zone_color_8h}{ZoneColor.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_zone_securite_8h}{ZoneSecurite.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_entity_read_only_8h}{IEntityReadOnly.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only}{IRobotSurRailReadOnly}}\ :\ \textcolor{keyword}{public}\ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only}{IEntityReadOnly}}}
+\DoxyCodeLine{00025\ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{virtual}\ std::pair<Point,\ Point>\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only_a72ee8dd68da221140bd45df660417e67}{getExtremityPositions}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::vector<ZoneSecurite>\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only_a8f50b50d32dbd629398289c9e5dd1c79}{getZones}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ \&p\_color)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00029\ \ \ \ \ \};}
+\DoxyCodeLine{00030\ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_IROBOTSURRAILREADONLY\_H}}
+
+\end{DoxyCode}

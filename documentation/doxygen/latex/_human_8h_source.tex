@@ -1,0 +1,35 @@
+\doxysection{Human.\+h}
+\hypertarget{_human_8h_source}{}\label{_human_8h_source}\index{lib/include/domain/Human.h@{lib/include/domain/Human.h}}
+\doxymbox{\hyperlink{_human_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_HUMAN\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_HUMAN\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_8h}{Entity.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_human_read_only_8h}{IHumanReadOnly.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_human_aea02f6ef5f6411f9bdef453c9a07305f}{Human}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a780c50e6dbc6bd4029b59c8e49969e4f}{Entity}},\ \textcolor{keyword}{public}\ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_human_read_only}{IHumanReadOnly}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_human_aea02f6ef5f6411f9bdef453c9a07305f}{Human}}(\textcolor{keywordtype}{float}\ p\_x,\ \textcolor{keywordtype}{float}\ p\_y);}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_collarobotion_1_1_human_aea02f6ef5f6411f9bdef453c9a07305f}{Human}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_point);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&\doxymbox{\hyperlink{class_collarobotion_1_1_human_a5815b451fc8bc433e8e7f0568d9f2c50}{getSpeed}}();}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_human_ab54a340a27a7769fff3908a0fb160631}{setSpeed}}(\textcolor{keywordtype}{float}\ p\_speed);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_human_a11186e9227efd495c180d273f96d75fb}{accept}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntityReadOnlyVisitor}}\ \&p\_visitor)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_human_a11186e9227efd495c180d273f96d75fb}{accept}}(\doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntityEditorVisitor}}\ \&p\_visitor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keyword}{inline}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ s\_speed\ =\ 2.0f;}
+\DoxyCodeLine{00035\ \ \ \ \ \};}
+\DoxyCodeLine{00036\ \}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_HUMAN\_H}}
+
+\end{DoxyCode}

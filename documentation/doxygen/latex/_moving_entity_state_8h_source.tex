@@ -1,0 +1,31 @@
+\doxysection{Moving\+Entity\+State.\+h}
+\hypertarget{_moving_entity_state_8h_source}{}\label{_moving_entity_state_8h_source}\index{lib/include/domain/MovingEntityState.h@{lib/include/domain/MovingEntityState.h}}
+\doxymbox{\hyperlink{_moving_entity_state_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_MOVINGENTITYSTATE\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_MOVINGENTITYSTATE\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_interaction_state_8h}{domain/IInteractionState.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00016\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_moving_entity_state_a9f622e12d8ba943ec0a8a73f9d1198db}{MovingEntityState}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_interaction_state}{IInteractionState}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_moving_entity_state_a9f622e12d8ba943ec0a8a73f9d1198db}{MovingEntityState}}(\doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}}\ *p\_entity,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_targetPos);}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ std::unique\_ptr<IInteractionState>\ \doxymbox{\hyperlink{class_collarobotion_1_1_moving_entity_state_a4d602c878af5b6ce821dad7ae050a5be}{handle}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_collarobotion_1_1_pointer_state}{PointerState}}\ \&p\_pointer,\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}\ *scene)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}}\ *m\_entity;}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ m\_offset;}
+\DoxyCodeLine{00030\ \ \ \ \ \};}
+\DoxyCodeLine{00031\ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_MOVINGENTITYSTATE\_H}}
+
+\end{DoxyCode}

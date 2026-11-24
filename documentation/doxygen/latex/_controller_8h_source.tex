@@ -1,0 +1,41 @@
+\doxysection{Controller.\+h}
+\hypertarget{_controller_8h_source}{}\label{_controller_8h_source}\index{lib/include/domain/Controller.h@{lib/include/domain/Controller.h}}
+\doxymbox{\hyperlink{_controller_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_CONTROLLER\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_CONTROLLER\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_point_8h}{domain/Point.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_type_8h}{domain/EntityType.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_pointer_state_8h}{view/PointerState.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_interaction_handler_8h}{domain/InteractionHandler.h}}"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_controller_aaf7fb5dd12057b2d961192e295b4519d}{Controller}}}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_aaf7fb5dd12057b2d961192e295b4519d}{Controller}}(\doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}\ *p\_scene);}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_ae8685dbc7f87929dcc4d1b930e0230bd}{\string~Controller}}();}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_a1eb3672cca7a16cbb512e2b10e7c8b47}{updateScene}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_collarobotion_1_1_pointer_state}{PointerState}}\ \&p\_pointer);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_a8611efc2ae850d7c0e78e40cf9e3314c}{addEntityAt}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_position,\ std::uint32\_t\ p\_entityId,\ \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{EntityType}}\ p\_type)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_a24ec0c06e3f5b5e81d5adbf49e3a78b9}{removeEntity}}(std::uint32\_t\ p\_entityId)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_acd355bc02cf0ceef6d0988d62d9ea7d2}{selectEntity}}(std::uint32\_t\ p\_entityId)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_a76d78f7aabf3cd9c407531f5b4498530}{moveEntity}}(std::uint32\_t\ p\_entityId,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_to)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_controller_a80c3f3b9deccf3f996bb692965196926}{editEntity}}(std::uint32\_t\ p\_entityId,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_to)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}\ *m\_scene;}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_interaction_handler}{InteractionHandler}}\ m\_interactionHandler\{m\_scene\};}
+\DoxyCodeLine{00040\ \ \ \ \ \};}
+\DoxyCodeLine{00041\ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_CONTROLLER\_H}}
+
+\end{DoxyCode}

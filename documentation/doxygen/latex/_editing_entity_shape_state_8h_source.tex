@@ -1,0 +1,28 @@
+\doxysection{Editing\+Entity\+Shape\+State.\+h}
+\hypertarget{_editing_entity_shape_state_8h_source}{}\label{_editing_entity_shape_state_8h_source}\index{lib/include/domain/EditingEntityShapeState.h@{lib/include/domain/EditingEntityShapeState.h}}
+\doxymbox{\hyperlink{_editing_entity_shape_state_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_EDITINGENTITYSHAPESTATE\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_EDITINGENTITYSHAPESTATE\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_interaction_state_8h}{domain/IInteractionState.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_editing_entity_shape_state_a88d413f69159f09254725b1d38121246}{EditingEntityShapeState}}\ :\ \textcolor{keyword}{public}\ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_interaction_state}{IInteractionState}}}
+\DoxyCodeLine{00020\ \ \ \ \ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_collarobotion_1_1_editing_entity_shape_state_a88d413f69159f09254725b1d38121246}{EditingEntityShapeState}}(std::unique\_ptr<IShapeEditor>\ p\_shapeEdit);}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ std::unique\_ptr<IInteractionState>\ \doxymbox{\hyperlink{class_collarobotion_1_1_editing_entity_shape_state_a68fe6bc1f0b638c8ef50839032ddc6a1}{handle}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_collarobotion_1_1_pointer_state}{PointerState}}\ \&p\_pointer,\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}\ *p\_scene)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ std::unique\_ptr<IShapeEditor>\ m\_shapeEdit;}
+\DoxyCodeLine{00027\ \ \ \ \ \};}
+\DoxyCodeLine{00028\ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_EDITINGENTITYSHAPESTATE\_H}}
+
+\end{DoxyCode}

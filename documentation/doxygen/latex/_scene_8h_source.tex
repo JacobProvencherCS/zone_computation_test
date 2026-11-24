@@ -1,0 +1,51 @@
+\doxysection{Scene.\+h}
+\hypertarget{_scene_8h_source}{}\label{_scene_8h_source}\index{lib/include/domain/Scene.h@{lib/include/domain/Scene.h}}
+\doxymbox{\hyperlink{_scene_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_SCENE\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_SCENE\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_type_8h}{EntityType.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_entity_8h}{Entity.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_shape_editor_8h}{IShapeEditor.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_scene_ac7ece9cd127afb347941edc0e28ac124}{Scene}}}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ac7ece9cd127afb347941edc0e28ac124}{Scene}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ab994ee55d4bd57fd453532aaddb7cb67}{\string~Scene}}();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ [[nodiscard]]\ std::vector<const\ IEntityReadOnly\ *>\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ad0019cb81296b26612f77768557c239b}{getEntities}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a40ec412558ecfd1bf1232aed22bd0f7f}{updateSecurityZones}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_aae90447ba3564992f36bf2c3ab436008}{addEntityAt}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_position,\ std::uint32\_t\ p\_entityId,\ \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{EntityType}}\ p\_type);}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ac970db642c4490c1767b593fa1af7892}{removeEntity}}(std::uint32\_t\ p\_entityId);}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}}\ *\doxymbox{\hyperlink{class_collarobotion_1_1_scene_a386f711825f6260e211c39ac56d6f6f2}{selectEntityAt}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_pointer)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}}\ *\doxymbox{\hyperlink{class_collarobotion_1_1_scene_ad2a1ac55bf8cb7fb765153f6c3c06039}{getEntity}}(std::uint32\_t\ p\_entityId)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ std::unique\_ptr<IShapeEditor>\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a372522879aaf8847aceafb8cbb3ebb66}{tryGrabShape}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_pointer);}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ [[nodiscard]]\ std::unordered\_map<std::uint32\_t,\ Entity\ *>\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_aa3d77dfd5a7bb919f1d0c3f19114c8c0}{getEntityIdMap}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ std::vector<T\ *>\ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a201685dd53fdaf31ee0a11b0e77e9072}{collect}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ TODO:\ should\ be\ a\ different\ data\ structure}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ std::vector<std::pair<std::uint32\_t,\ std::unique\_ptr<Entity>\ >\ >\ m\_entities;}
+\DoxyCodeLine{00050\ \ \ \ \ \};}
+\DoxyCodeLine{00051\ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_SCENE\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,75 @@
+\doxysection{Collarobotion::IEntity\+Read\+Only Class Reference}
+\hypertarget{class_collarobotion_1_1_i_entity_read_only}{}\label{class_collarobotion_1_1_i_entity_read_only}\index{Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}}
+
+
+Classe representant un objet {\ttfamily \doxylink{class_collarobotion_1_1_entity}{Entity}} mais pour lequel seul les valeurs peuvent etre lues en lecture seul.  
+
+
+
+
+{\ttfamily \+\#include $<$IEntity\+Read\+Only.\+h$>$}
+
+Inheritance diagram for Collarobotion::IEntity\+Read\+Only:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=1.802575cm]{class_collarobotion_1_1_i_entity_read_only}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_ad4c4d4aa8f71245eb3fc2f5cffc25997}{\texorpdfstring{$\sim$}{\string~}\+IEntity\+Read\+Only}} ()=default
+\item 
+virtual void \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_a172c926bc1eff5270b8de6a761489d50}{accept}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}} \&p\+\_\+visitor) const =0
+\item 
+virtual const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \& \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_a24b6cc8c2de5b780c53146aac5526da1}{get\+Position}} () const =0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe representant un objet {\ttfamily \doxylink{class_collarobotion_1_1_entity}{Entity}} mais pour lequel seul les valeurs peuvent etre lues en lecture seul. 
+
+\begin{DoxyNote}{Note}
+Tout enfant de cette classe devra implementer la methode {\ttfamily accept}. Un exemple de {\ttfamily Read\+Only\+Visitor} est le {\ttfamily \doxylink{class_collarobotion_1_1_entity_drawer_visitor}{Entity\+Drawer\+Visitor}} 
+\end{DoxyNote}
+
+
+\label{class_collarobotion_1_1_i_entity_read_only_doc-constructors}
+\Hypertarget{class_collarobotion_1_1_i_entity_read_only_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_collarobotion_1_1_i_entity_read_only_ad4c4d4aa8f71245eb3fc2f5cffc25997}\index{Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}!````~IEntityReadOnly@{\texorpdfstring{$\sim$}{\string~}IEntityReadOnly}}
+\index{````~IEntityReadOnly@{\texorpdfstring{$\sim$}{\string~}IEntityReadOnly}!Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}IEntityReadOnly()}{\string~IEntityReadOnly()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_read_only_ad4c4d4aa8f71245eb3fc2f5cffc25997} 
+virtual Collarobotion::\+\+IEntity\+Read\+Only::\+\texorpdfstring{$\sim$}{\string~}\+IEntity\+Read\+Only (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{class_collarobotion_1_1_i_entity_read_only_doc-func-members}
+\Hypertarget{class_collarobotion_1_1_i_entity_read_only_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_collarobotion_1_1_i_entity_read_only_a172c926bc1eff5270b8de6a761489d50}\index{Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}!accept@{accept}}
+\index{accept@{accept}!Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}}
+\doxysubsubsection{\texorpdfstring{accept()}{accept()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_read_only_a172c926bc1eff5270b8de6a761489d50} 
+virtual void Collarobotion::\+\+IEntity\+Read\+Only::\+accept (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}} \&}]{p\+\_\+visitor}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a39c07f409c99a702db203ebb1b05c52c}{Collarobotion::\+\+Entity}}, \doxymbox{\hyperlink{class_collarobotion_1_1_human_a11186e9227efd495c180d273f96d75fb}{Collarobotion::\+\+Human}}, and \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_a9616089b8d96ce4d7edcf5d05f515397}{Collarobotion::\+\+Robot\+Sur\+Rail}}.
+
+\Hypertarget{class_collarobotion_1_1_i_entity_read_only_a24b6cc8c2de5b780c53146aac5526da1}\index{Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}!getPosition@{getPosition}}
+\index{getPosition@{getPosition}!Collarobotion::IEntityReadOnly@{Collarobotion::IEntityReadOnly}}
+\doxysubsubsection{\texorpdfstring{getPosition()}{getPosition()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_read_only_a24b6cc8c2de5b780c53146aac5526da1} 
+virtual const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \& Collarobotion::\+\+IEntity\+Read\+Only::\+get\+Position (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}, {\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_entity_a76a657afc12c99228be3fe938394c6b6}{Collarobotion::\+\+Entity}}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+lib/\+include/\+domain/\doxymbox{\hyperlink{_i_entity_read_only_8h}{IEntity\+Read\+Only.\+h}}\end{DoxyCompactItemize}

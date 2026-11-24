@@ -1,0 +1,221 @@
+\doxysection{Collarobotion::Scene Class Reference}
+\hypertarget{class_collarobotion_1_1_scene}{}\label{class_collarobotion_1_1_scene}\index{Collarobotion::Scene@{Collarobotion::Scene}}
+
+
+Classe qui a comme seule responsabilité d\textquotesingle{}etre le contenant pour les objets complexes du domaine.  
+
+
+
+
+{\ttfamily \+\#include $<$Scene.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_scene_ac7ece9cd127afb347941edc0e28ac124}{Scene}} ()
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_scene_ab994ee55d4bd57fd453532aaddb7cb67}{\texorpdfstring{$\sim$}{\string~}\+Scene}} ()
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+std::\+vector$<$ const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only}{IEntity\+Read\+Only}} \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ad0019cb81296b26612f77768557c239b}{get\+Entities}} () const
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a40ec412558ecfd1bf1232aed22bd0f7f}{update\+Security\+Zones}} () const
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_collarobotion_1_1_scene_aae90447ba3564992f36bf2c3ab436008}{add\+Entity\+At}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+position, std::\+uint32\+\_\+t p\+\_\+entity\+Id, \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{Entity\+Type}} p\+\_\+type)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ac970db642c4490c1767b593fa1af7892}{remove\+Entity}} (std::\+uint32\+\_\+t p\+\_\+entity\+Id)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a386f711825f6260e211c39ac56d6f6f2}{select\+Entity\+At}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+pointer) const
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_collarobotion_1_1_scene_ad2a1ac55bf8cb7fb765153f6c3c06039}{get\+Entity}} (std::\+uint32\+\_\+t p\+\_\+entity\+Id) const
+\begin{DoxyCompactList}\small\item\em Methode qui retourne un pointeur de l\textquotesingle{}entité associée à l\textquotesingle{}ID p\+\_\+entity\+Id. \end{DoxyCompactList}\item 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor}{IShape\+Editor}} $>$ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a372522879aaf8847aceafb8cbb3ebb66}{try\+Grab\+Shape}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+pointer)
+\begin{DoxyCompactList}\small\item\em Methode qui verifie si la souris est en train d\textquotesingle{}essayer de grab un cote "{}grabbable"{} d\textquotesingle{}une entité \end{DoxyCompactList}\item 
+std::\+unordered\+\_\+map$<$ std::\+uint32\+\_\+t, \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_aa3d77dfd5a7bb919f1d0c3f19114c8c0}{get\+Entity\+Id\+Map}} () const
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\std::\+vector$<$ T \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_collarobotion_1_1_scene_a201685dd53fdaf31ee0a11b0e77e9072}{collect}} () const
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe qui a comme seule responsabilité d\textquotesingle{}etre le contenant pour les objets complexes du domaine. 
+
+\label{class_collarobotion_1_1_scene_doc-constructors}
+\Hypertarget{class_collarobotion_1_1_scene_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_collarobotion_1_1_scene_ac7ece9cd127afb347941edc0e28ac124}\index{Collarobotion::Scene@{Collarobotion::Scene}!Scene@{Scene}}
+\index{Scene@{Scene}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{Scene()}{Scene()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_ac7ece9cd127afb347941edc0e28ac124} 
+Collarobotion::\+\+Scene::\+\+Scene (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Une description trop cool. 
+
+\Hypertarget{class_collarobotion_1_1_scene_ab994ee55d4bd57fd453532aaddb7cb67}\index{Collarobotion::Scene@{Collarobotion::Scene}!````~Scene@{\texorpdfstring{$\sim$}{\string~}Scene}}
+\index{````~Scene@{\texorpdfstring{$\sim$}{\string~}Scene}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Scene()}{\string~Scene()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_ab994ee55d4bd57fd453532aaddb7cb67} 
+Collarobotion::\+\+Scene::\+\texorpdfstring{$\sim$}{\string~}\+Scene (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Une description trop cool. 
+
+
+
+\label{class_collarobotion_1_1_scene_doc-func-members}
+\Hypertarget{class_collarobotion_1_1_scene_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_collarobotion_1_1_scene_aae90447ba3564992f36bf2c3ab436008}\index{Collarobotion::Scene@{Collarobotion::Scene}!addEntityAt@{addEntityAt}}
+\index{addEntityAt@{addEntityAt}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{addEntityAt()}{addEntityAt()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_aae90447ba3564992f36bf2c3ab436008} 
+void Collarobotion::\+\+Scene::\+add\+Entity\+At (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+position}{, }\item[{std::\+uint32\+\_\+t}]{p\+\_\+entity\+Id}{, }\item[{\doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{Entity\+Type}}}]{p\+\_\+type}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+position} & \\
+\hline
+{\em p\+\_\+entity\+Id} & \\
+\hline
+{\em p\+\_\+type} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_collarobotion_1_1_scene_a201685dd53fdaf31ee0a11b0e77e9072}\index{Collarobotion::Scene@{Collarobotion::Scene}!collect@{collect}}
+\index{collect@{collect}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{collect()}{collect()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_a201685dd53fdaf31ee0a11b0e77e9072} 
+template$<$typename T$>$ \\
+std::\+vector$<$ T \texorpdfstring{$\ast$}{*} $>$ Collarobotion::\+\+Scene::\+collect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_ad0019cb81296b26612f77768557c239b}\index{Collarobotion::Scene@{Collarobotion::Scene}!getEntities@{getEntities}}
+\index{getEntities@{getEntities}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{getEntities()}{getEntities()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_ad0019cb81296b26612f77768557c239b} 
+std::\+vector$<$ const \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only}{IEntity\+Read\+Only}} \texorpdfstring{$\ast$}{*} $>$ Collarobotion::\+\+Scene::\+get\+Entities (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}}
+
+
+
+Une description trop cool. 
+
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_ad2a1ac55bf8cb7fb765153f6c3c06039}\index{Collarobotion::Scene@{Collarobotion::Scene}!getEntity@{getEntity}}
+\index{getEntity@{getEntity}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{getEntity()}{getEntity()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_ad2a1ac55bf8cb7fb765153f6c3c06039} 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} Collarobotion::\+\+Scene::\+get\+Entity (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{p\+\_\+entity\+Id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}}
+
+
+
+Methode qui retourne un pointeur de l\textquotesingle{}entité associée à l\textquotesingle{}ID p\+\_\+entity\+Id. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+entity\+Id} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_aa3d77dfd5a7bb919f1d0c3f19114c8c0}\index{Collarobotion::Scene@{Collarobotion::Scene}!getEntityIdMap@{getEntityIdMap}}
+\index{getEntityIdMap@{getEntityIdMap}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{getEntityIdMap()}{getEntityIdMap()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_aa3d77dfd5a7bb919f1d0c3f19114c8c0} 
+std::\+unordered\+\_\+map$<$ std::\+uint32\+\_\+t, \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} $>$ Collarobotion::\+\+Scene::\+get\+Entity\+Id\+Map (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}}
+
+
+
+Une description trop cool. 
+
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_ac970db642c4490c1767b593fa1af7892}\index{Collarobotion::Scene@{Collarobotion::Scene}!removeEntity@{removeEntity}}
+\index{removeEntity@{removeEntity}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{removeEntity()}{removeEntity()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_ac970db642c4490c1767b593fa1af7892} 
+bool Collarobotion::\+\+Scene::\+remove\+Entity (\begin{DoxyParamCaption}\item[{std::\+uint32\+\_\+t}]{p\+\_\+entity\+Id}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+entity\+Id} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_a386f711825f6260e211c39ac56d6f6f2}\index{Collarobotion::Scene@{Collarobotion::Scene}!selectEntityAt@{selectEntityAt}}
+\index{selectEntityAt@{selectEntityAt}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{selectEntityAt()}{selectEntityAt()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_a386f711825f6260e211c39ac56d6f6f2} 
+\doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}} \texorpdfstring{$\ast$}{*} Collarobotion::\+\+Scene::\+select\+Entity\+At (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+pointer}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [nodiscard]}}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+pointer} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_a372522879aaf8847aceafb8cbb3ebb66}\index{Collarobotion::Scene@{Collarobotion::Scene}!tryGrabShape@{tryGrabShape}}
+\index{tryGrabShape@{tryGrabShape}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{tryGrabShape()}{tryGrabShape()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_a372522879aaf8847aceafb8cbb3ebb66} 
+std::\+unique\+\_\+ptr$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor}{IShape\+Editor}} $>$ Collarobotion::\+\+Scene::\+try\+Grab\+Shape (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+pointer}{}\end{DoxyParamCaption})}
+
+
+
+Methode qui verifie si la souris est en train d\textquotesingle{}essayer de grab un cote "{}grabbable"{} d\textquotesingle{}une entité 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+pointer} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_collarobotion_1_1_scene_a40ec412558ecfd1bf1232aed22bd0f7f}\index{Collarobotion::Scene@{Collarobotion::Scene}!updateSecurityZones@{updateSecurityZones}}
+\index{updateSecurityZones@{updateSecurityZones}!Collarobotion::Scene@{Collarobotion::Scene}}
+\doxysubsubsection{\texorpdfstring{updateSecurityZones()}{updateSecurityZones()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_scene_a40ec412558ecfd1bf1232aed22bd0f7f} 
+void Collarobotion::\+\+Scene::\+update\+Security\+Zones (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Une description trop cool. 
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+lib/\+include/\+domain/\doxymbox{\hyperlink{_scene_8h}{Scene.\+h}}\item 
+lib/\+src/\+domain/\doxymbox{\hyperlink{_scene_8cpp}{Scene.\+cpp}}\end{DoxyCompactItemize}

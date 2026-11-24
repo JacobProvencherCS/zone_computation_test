@@ -1,0 +1,450 @@
+\doxysection{Collarobotion Namespace Reference}
+\hypertarget{namespace_collarobotion}{}\label{namespace_collarobotion}\index{Collarobotion@{Collarobotion}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_application}{Application}}
+\begin{DoxyCompactList}\small\item\em Class that represents the application main entry point. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_controller}{Controller}}
+\begin{DoxyCompactList}\small\item\em Class that has the responsibility to be the interface between the view layer and domain layer. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_editing_entity_shape_state}{Editing\+Entity\+Shape\+State}}
+\begin{DoxyCompactList}\small\item\em Class representing an Interaction\+State where we are modifying an entity\textquotesingle{}s shape. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_entity}{Entity}}
+\begin{DoxyCompactList}\small\item\em Parent class for all complex domain objects. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_entity_drawer_visitor}{Entity\+Drawer\+Visitor}}
+\begin{DoxyCompactList}\small\item\em Classe dans laquelle on fait l\textquotesingle{}implementation du code pour afficher les objets complexes du domaine dans la fenetre d\textquotesingle{}affichage. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_entity_factory}{Entity\+Factory}}
+\begin{DoxyCompactList}\small\item\em Class that has the only responsibility of instantiating the right class objet. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_human}{Human}}
+\begin{DoxyCompactList}\small\item\em Class representing a human. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_human_shape_editor}{Human\+Shape\+Editor}}
+\begin{DoxyCompactList}\small\item\em Class that allows the extraction for any operations made on \doxylink{class_collarobotion_1_1_human}{Human} type objects. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_idle_state}{Idle\+State}}
+\begin{DoxyCompactList}\small\item\em Class that represents system\textquotesingle{}s idle state. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity}{IEntity}}
+\begin{DoxyCompactList}\small\item\em Interface to allow modifying visitors on domain objects. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntity\+Editor\+Visitor}}
+\begin{DoxyCompactList}\small\item\em Interface pour toutes classes dites {\itshape Visitor}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only}{IEntity\+Read\+Only}}
+\begin{DoxyCompactList}\small\item\em Classe representant un objet {\ttfamily \doxylink{class_collarobotion_1_1_entity}{Entity}} mais pour lequel seul les valeurs peuvent etre lues en lecture seul. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}}
+\begin{DoxyCompactList}\small\item\em Classe visiteur de \doxylink{class_collarobotion_1_1_entity}{Entity} afin de pouvoir extraire des operations metiers hors des classes d\textquotesingle{}objets complexes. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_human_read_only}{IHuman\+Read\+Only}}
+\begin{DoxyCompactList}\small\item\em Interface pour pouvoir passer un objet {\ttfamily \doxylink{class_collarobotion_1_1_human}{Human}} en {\itshape read-\/only}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_interaction_state}{IInteraction\+State}}
+\begin{DoxyCompactList}\small\item\em Interface representant un etat (pour la state machine qui gère l\textquotesingle{}interaction avec \doxylink{struct_collarobotion_1_1_pointer_state}{Pointer\+State}). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_interaction_handler}{Interaction\+Handler}}
+\begin{DoxyCompactList}\small\item\em classe qui gere et orchestre la manipulation et les actions effetuctées sur la \doxylink{class_collarobotion_1_1_scene}{Scene} \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_robot_sur_rail_read_only}{IRobot\+Sur\+Rail\+Read\+Only}}
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_i_shape_editor}{IShape\+Editor}}
+\begin{DoxyCompactList}\small\item\em Interface pour tout editeur qui modifiera les dimensions d\textquotesingle{}un objet complexe du domaine. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_main_window}{Main\+Window}}
+\begin{DoxyCompactList}\small\item\em Classe qui represente une instance d\textquotesingle{}une fenetre\+Principale. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_moving_entity_state}{Moving\+Entity\+State}}
+\begin{DoxyCompactList}\small\item\em Etat où on est en train de deplacer la position globale d\textquotesingle{}un objet complexe du domaine. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}
+\begin{DoxyCompactList}\small\item\em Simple classe representent un point dans l\textquotesingle{}espace. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{struct_collarobotion_1_1_pointer_state}{Pointer\+State}}
+\begin{DoxyCompactList}\small\item\em Un payload qui est polled par le {\ttfamily Controleur} pour communiqué l\textquotesingle{}etat de la Fenetre\+Principale. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_renderer}{Renderer}}
+\begin{DoxyCompactList}\small\item\em L\textquotesingle{}equivalent d\textquotesingle{}un controleur sur l\textquotesingle{}orchestration de l\textquotesingle{}affichage des {\ttfamily \doxylink{class_collarobotion_1_1_entity}{Entity}}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail}}
+\begin{DoxyCompactList}\small\item\em Classe representant un \doxylink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail} dans le cadre du projet \doxylink{namespace_collarobotion}{Collarobotion}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail_shape_editor}{Robot\+Sur\+Rail\+Shape\+Editor}}
+\begin{DoxyCompactList}\small\item\em Classe qui contient toute logique de mise à jour des attributs d\textquotesingle{}un \doxylink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail} en fonction de \doxylink{struct_collarobotion_1_1_pointer_state}{Pointer\+State}. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_scene}{Scene}}
+\begin{DoxyCompactList}\small\item\em Classe qui a comme seule responsabilité d\textquotesingle{}etre le contenant pour les objets complexes du domaine. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor}{Shape\+Editor\+Visitor}}
+\begin{DoxyCompactList}\small\item\em Une autre classe Visitor mais cette fois pour modifier la forme d\textquotesingle{}une entité \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_zone_calculator}{Zone\+Calculator}}
+\begin{DoxyCompactList}\small\item\em Computes security zones calculations. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite}{Zone\+Securite}}
+\begin{DoxyCompactList}\small\item\em Une classe \doxylink{class_collarobotion_1_1_zone_securite}{Zone\+Securite}. C\textquotesingle{}est surtout l\textquotesingle{}équivalent d\textquotesingle{}un std::\+pair$<$float, float$>$. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{struct_collarobotion_1_1_zone_settings_payload}{Zone\+Settings\+Payload}}
+\begin{DoxyCompactList}\small\item\em Une structure de donnee qui contient les donnees necessaires pour calculer le rayon utilisé pour le calcul des zones de securite. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{Entity\+Type}} \{ \newline
+\doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89cac1bb19b27818343c1926119b958741b5}{Human}}
+, \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca3b8fd24c15e99b602f9d0ad7c3c1c2e2}{Robot\+Sur\+Rail}}
+, \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf9e22618f017e07b84226c79a30dd36b}{Zone\+Travail}}
+, \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca78be50b3d2079aa03c81a28f9da7031a}{Piece\+Rectangulaire}}
+, \newline
+\doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf0c8fb3580adce673b4b6d3e5292a5f4}{Piece\+Irreguliere}}
+ \}
+\begin{DoxyCompactList}\small\item\em Simple enum to declare domain object types. \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{Zone\+Color}} \{ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bafb60130266932f59da02c7e3491bd1fe}{Red}}
+, \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6ba9a04197da950fa722158d6bbeaadf14a}{Yellow}}
+, \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bab46f5c95ec57052b7304d58974c19993}{Green}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enum pour associer une couleur a un entier. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475}{world\+To\+Screen}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a9ab924f0cce48697189dd803e54c7780}{world\+To\+Screen}} (const float wx, const float wy)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1}{screen\+To\+World}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+point)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+Vector2 \doxymbox{\hyperlink{namespace_collarobotion_a77eaef0342ea03809ead806efabd06f8}{screen\+To\+World}} (const float sx, const float sy)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+std::\+optional$<$ std::\+pair$<$ float, float $>$ $>$ \doxymbox{\hyperlink{namespace_collarobotion_a99cfb8e93cd1ba19702a23453c7d8b1f}{intersect}} (const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} $>$ \&p\+\_\+segment, const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, float $>$ \&p\+\_\+circle)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$ \doxymbox{\hyperlink{namespace_collarobotion_af7a4f53c94f442e835c09170a2d31bf8}{merge\+Intervals}} (std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$ p\+\_\+zones)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{namespace_collarobotion_ac7c4c922927f56a762805c9d39511e1c}{is\+Collision}} (const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+delta, const float p\+\_\+grab\+Radius)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \doxymbox{\hyperlink{namespace_collarobotion_a0b31effd2649e0e3a853ab9535e38c1e}{operator+}} (\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} p\+\_\+lhs, const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+rhs)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \doxymbox{\hyperlink{namespace_collarobotion_ace006dc1952ad3856192e432fa9c7852}{operator-\/}} (\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} p\+\_\+lhs, const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&p\+\_\+rhs)
+\begin{DoxyCompactList}\small\item\em Une description trop cool. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_af15a3f0272d3720103dc72bc77746147}{k\+\_\+facteur\+Multiplicatif}} = 2.\+0f
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\+\_\+screenwidth}} = 1920
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\+\_\+screenheight}} = 1080
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_a3267bc08534332bd6f26f6a33a72e041}{k\+\_\+offsetX}} = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\+\_\+screenwidth}}) /\+ 2.\+0f -\/ 150.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_a5fa2de1edc2b56aebfe9c815cd947269}{k\+\_\+offsetY}} = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\+\_\+screenheight}}) /\+ 2.\+0f + 50.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_ac4d6ad2c14381b00ab4a3b1bd98a8186}{k\+\_\+scale}} = 80.\+0f
+\item 
+float \doxymbox{\hyperlink{namespace_collarobotion_afdc073841cb5188001a99a4f516fbf8d}{k\+\_\+grab\+Radius}} \{1.\+0f\}
+\item 
+int \doxymbox{\hyperlink{namespace_collarobotion_a904f4bf7e9cfae4466887e23474d8c71}{k\+\_\+dot\+Radius}} \{6\}
+\item 
+Color \doxymbox{\hyperlink{namespace_collarobotion_a5c8b18792d22f9e84726d1da1e5024f3}{k\+\_\+human\+Color}} \{BLUE\}
+\item 
+Color \doxymbox{\hyperlink{namespace_collarobotion_a0ad28e2601e2afcbec6423a289b5608f}{k\+\_\+robot\+Sur\+Rail\+Color}} \{BLACK\}
+\end{DoxyCompactItemize}
+
+
+\label{namespace_collarobotion_doc-enum-members}
+\Hypertarget{namespace_collarobotion_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}\index{Collarobotion@{Collarobotion}!EntityType@{EntityType}}
+\index{EntityType@{EntityType}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{EntityType}{EntityType}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c} 
+enum class \doxymbox{\hyperlink{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89c}{Collarobotion::\+\+Entity\+Type}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Simple enum to declare domain object types. 
+
+\begin{DoxyNote}{Note}
+Useful for {\ttfamily \doxylink{class_collarobotion_1_1_entity_factory}{Entity\+Factory}} 
+\end{DoxyNote}
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Human@{Human}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!Human@{Human}}
+}\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89cac1bb19b27818343c1926119b958741b5}\label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89cac1bb19b27818343c1926119b958741b5} 
+Human&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RobotSurRail@{RobotSurRail}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!RobotSurRail@{RobotSurRail}}
+}\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca3b8fd24c15e99b602f9d0ad7c3c1c2e2}\label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca3b8fd24c15e99b602f9d0ad7c3c1c2e2} 
+Robot\+Sur\+Rail&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ZoneTravail@{ZoneTravail}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!ZoneTravail@{ZoneTravail}}
+}\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf9e22618f017e07b84226c79a30dd36b}\label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf9e22618f017e07b84226c79a30dd36b} 
+Zone\+Travail&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PieceRectangulaire@{PieceRectangulaire}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!PieceRectangulaire@{PieceRectangulaire}}
+}\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca78be50b3d2079aa03c81a28f9da7031a}\label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89ca78be50b3d2079aa03c81a28f9da7031a} 
+Piece\+Rectangulaire&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PieceIrreguliere@{PieceIrreguliere}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!PieceIrreguliere@{PieceIrreguliere}}
+}\Hypertarget{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf0c8fb3580adce673b4b6d3e5292a5f4}\label{namespace_collarobotion_acabae0b122718ac8b8ee4e49a8d7c89caf0c8fb3580adce673b4b6d3e5292a5f4} 
+Piece\+Irreguliere&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}\index{Collarobotion@{Collarobotion}!ZoneColor@{ZoneColor}}
+\index{ZoneColor@{ZoneColor}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{ZoneColor}{ZoneColor}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b} 
+enum \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{Collarobotion::\+\+Zone\+Color}}}
+
+
+
+Enum pour associer une couleur a un entier. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Red@{Red}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!Red@{Red}}
+}\Hypertarget{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bafb60130266932f59da02c7e3491bd1fe}\label{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bafb60130266932f59da02c7e3491bd1fe} 
+Red&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Yellow@{Yellow}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!Yellow@{Yellow}}
+}\Hypertarget{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6ba9a04197da950fa722158d6bbeaadf14a}\label{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6ba9a04197da950fa722158d6bbeaadf14a} 
+Yellow&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Green@{Green}!Collarobotion@{Collarobotion}}
+\index{Collarobotion@{Collarobotion}!Green@{Green}}
+}\Hypertarget{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bab46f5c95ec57052b7304d58974c19993}\label{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bab46f5c95ec57052b7304d58974c19993} 
+Green&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{namespace_collarobotion_doc-func-members}
+\Hypertarget{namespace_collarobotion_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespace_collarobotion_a99cfb8e93cd1ba19702a23453c7d8b1f}\index{Collarobotion@{Collarobotion}!intersect@{intersect}}
+\index{intersect@{intersect}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{intersect()}{intersect()}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a99cfb8e93cd1ba19702a23453c7d8b1f} 
+std::\+optional$<$ std::\+pair$<$ float, float $>$ $>$ Collarobotion::\+intersect (\begin{DoxyParamCaption}\item[{const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} $>$ \&}]{p\+\_\+segment}{, }\item[{const std::\+pair$<$ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}, float $>$ \&}]{p\+\_\+circle}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+segment} & \\
+\hline
+{\em p\+\_\+circle} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_ac7c4c922927f56a762805c9d39511e1c}\index{Collarobotion@{Collarobotion}!isCollision@{isCollision}}
+\index{isCollision@{isCollision}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{isCollision()}{isCollision()}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_ac7c4c922927f56a762805c9d39511e1c} 
+bool Collarobotion::\+is\+Collision (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+delta}{, }\item[{const float}]{p\+\_\+grab\+Radius}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+delta} & \\
+\hline
+{\em p\+\_\+grab\+Radius} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_af7a4f53c94f442e835c09170a2d31bf8}\index{Collarobotion@{Collarobotion}!mergeIntervals@{mergeIntervals}}
+\index{mergeIntervals@{mergeIntervals}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{mergeIntervals()}{mergeIntervals()}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_af7a4f53c94f442e835c09170a2d31bf8} 
+std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$ Collarobotion::\+merge\+Intervals (\begin{DoxyParamCaption}\item[{std::\+vector$<$ std::\+pair$<$ float, float $>$ $>$}]{p\+\_\+zones}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+zones} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_a0b31effd2649e0e3a853ab9535e38c1e}\index{Collarobotion@{Collarobotion}!operator+@{operator+}}
+\index{operator+@{operator+}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a0b31effd2649e0e3a853ab9535e38c1e} 
+\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} Collarobotion::\+operator+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}}]{p\+\_\+lhs}{, }\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+rhs}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+lhs} & \\
+\hline
+{\em p\+\_\+rhs} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_ace006dc1952ad3856192e432fa9c7852}\index{Collarobotion@{Collarobotion}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_ace006dc1952ad3856192e432fa9c7852} 
+\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} Collarobotion::\+operator-\/ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}}]{p\+\_\+lhs}{, }\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+rhs}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+lhs} & \\
+\hline
+{\em p\+\_\+rhs} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_a77eaef0342ea03809ead806efabd06f8}\index{Collarobotion@{Collarobotion}!screenToWorld@{screenToWorld}}
+\index{screenToWorld@{screenToWorld}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{screenToWorld()}{screenToWorld()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a77eaef0342ea03809ead806efabd06f8} 
+Vector2 Collarobotion::\+screen\+To\+World (\begin{DoxyParamCaption}\item[{const float}]{sx}{, }\item[{const float}]{sy}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sx} & \\
+\hline
+{\em sy} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1}\index{Collarobotion@{Collarobotion}!screenToWorld@{screenToWorld}}
+\index{screenToWorld@{screenToWorld}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{screenToWorld()}{screenToWorld()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_ae6295b5715372b5daf7b2456618445a1} 
+Vector2 Collarobotion::\+screen\+To\+World (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+point}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+point} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_a9ab924f0cce48697189dd803e54c7780}\index{Collarobotion@{Collarobotion}!worldToScreen@{worldToScreen}}
+\index{worldToScreen@{worldToScreen}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{worldToScreen()}{worldToScreen()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a9ab924f0cce48697189dd803e54c7780} 
+Vector2 Collarobotion::\+world\+To\+Screen (\begin{DoxyParamCaption}\item[{const float}]{wx}{, }\item[{const float}]{wy}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em wx} & \\
+\hline
+{\em wy} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475}\index{Collarobotion@{Collarobotion}!worldToScreen@{worldToScreen}}
+\index{worldToScreen@{worldToScreen}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{worldToScreen()}{worldToScreen()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a7e34e2ca8ff383029eec8588a235c475} 
+Vector2 Collarobotion::\+world\+To\+Screen (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}} \&}]{p\+\_\+point}{}\end{DoxyParamCaption})}
+
+
+
+Une description trop cool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+point} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+
+
+\label{namespace_collarobotion_doc-var-members}
+\Hypertarget{namespace_collarobotion_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespace_collarobotion_a904f4bf7e9cfae4466887e23474d8c71}\index{Collarobotion@{Collarobotion}!k\_dotRadius@{k\_dotRadius}}
+\index{k\_dotRadius@{k\_dotRadius}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_dotRadius}{k\_dotRadius}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a904f4bf7e9cfae4466887e23474d8c71} 
+int Collarobotion::\+k\+\_\+dot\+Radius \{6\}\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_af15a3f0272d3720103dc72bc77746147}\index{Collarobotion@{Collarobotion}!k\_facteurMultiplicatif@{k\_facteurMultiplicatif}}
+\index{k\_facteurMultiplicatif@{k\_facteurMultiplicatif}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_facteurMultiplicatif}{k\_facteurMultiplicatif}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_af15a3f0272d3720103dc72bc77746147} 
+float Collarobotion::\+k\+\_\+facteur\+Multiplicatif = 2.\+0f\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_afdc073841cb5188001a99a4f516fbf8d}\index{Collarobotion@{Collarobotion}!k\_grabRadius@{k\_grabRadius}}
+\index{k\_grabRadius@{k\_grabRadius}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_grabRadius}{k\_grabRadius}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_afdc073841cb5188001a99a4f516fbf8d} 
+float Collarobotion::\+k\+\_\+grab\+Radius \{1.\+0f\}\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a5c8b18792d22f9e84726d1da1e5024f3}\index{Collarobotion@{Collarobotion}!k\_humanColor@{k\_humanColor}}
+\index{k\_humanColor@{k\_humanColor}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_humanColor}{k\_humanColor}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a5c8b18792d22f9e84726d1da1e5024f3} 
+Color Collarobotion::\+k\+\_\+human\+Color \{BLUE\}\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a3267bc08534332bd6f26f6a33a72e041}\index{Collarobotion@{Collarobotion}!k\_offsetX@{k\_offsetX}}
+\index{k\_offsetX@{k\_offsetX}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_offsetX}{k\_offsetX}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a3267bc08534332bd6f26f6a33a72e041} 
+float Collarobotion::\+k\+\_\+offsetX = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}{k\+\_\+screenwidth}}) /\+ 2.\+0f -\/ 150.\+0f\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a5fa2de1edc2b56aebfe9c815cd947269}\index{Collarobotion@{Collarobotion}!k\_offsetY@{k\_offsetY}}
+\index{k\_offsetY@{k\_offsetY}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_offsetY}{k\_offsetY}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a5fa2de1edc2b56aebfe9c815cd947269} 
+float Collarobotion::\+k\+\_\+offsetY = static\+\_\+cast$<$float$>$(\doxymbox{\hyperlink{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}{k\+\_\+screenheight}}) /\+ 2.\+0f + 50.\+0f\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a0ad28e2601e2afcbec6423a289b5608f}\index{Collarobotion@{Collarobotion}!k\_robotSurRailColor@{k\_robotSurRailColor}}
+\index{k\_robotSurRailColor@{k\_robotSurRailColor}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_robotSurRailColor}{k\_robotSurRailColor}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a0ad28e2601e2afcbec6423a289b5608f} 
+Color Collarobotion::\+k\+\_\+robot\+Sur\+Rail\+Color \{BLACK\}\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_ac4d6ad2c14381b00ab4a3b1bd98a8186}\index{Collarobotion@{Collarobotion}!k\_scale@{k\_scale}}
+\index{k\_scale@{k\_scale}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_scale}{k\_scale}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_ac4d6ad2c14381b00ab4a3b1bd98a8186} 
+float Collarobotion::\+k\+\_\+scale = 80.\+0f\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a999d4646072217950542523ad6eca1f7}\index{Collarobotion@{Collarobotion}!k\_screenheight@{k\_screenheight}}
+\index{k\_screenheight@{k\_screenheight}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_screenheight}{k\_screenheight}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a999d4646072217950542523ad6eca1f7} 
+int Collarobotion::\+k\+\_\+screenheight = 1080\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2}\index{Collarobotion@{Collarobotion}!k\_screenwidth@{k\_screenwidth}}
+\index{k\_screenwidth@{k\_screenwidth}!Collarobotion@{Collarobotion}}
+\doxysubsubsection{\texorpdfstring{k\_screenwidth}{k\_screenwidth}}
+{\footnotesize\ttfamily \label{namespace_collarobotion_a4c43df79e03e8c125690915c751fcac2} 
+int Collarobotion::\+k\+\_\+screenwidth = 1920\hspace{0.3cm}{\ttfamily [inline]}}
+

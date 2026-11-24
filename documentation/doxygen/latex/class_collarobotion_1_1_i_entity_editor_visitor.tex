@@ -1,0 +1,75 @@
+\doxysection{Collarobotion::IEntity\+Editor\+Visitor Class Reference}
+\hypertarget{class_collarobotion_1_1_i_entity_editor_visitor}{}\label{class_collarobotion_1_1_i_entity_editor_visitor}\index{Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}}
+
+
+Interface pour toutes classes dites {\itshape Visitor}.  
+
+
+
+
+{\ttfamily \+\#include $<$IEntity\+Editor\+Visitor.\+h$>$}
+
+Inheritance diagram for Collarobotion::IEntity\+Editor\+Visitor:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_collarobotion_1_1_i_entity_editor_visitor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor_ad7c3f281e16ded448b9419711b13527b}{\texorpdfstring{$\sim$}{\string~}\+IEntity\+Editor\+Visitor}} ()=default
+\item 
+virtual void \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor_aed553449c109ced5bcfae95615606075}{visit}} (\doxymbox{\hyperlink{class_collarobotion_1_1_human}{Human}} \&p\+\_\+human)=0
+\item 
+virtual void \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor_aedac61a514526d12ced583b652083e6b}{visit}} (\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail}} \&p\+\_\+robot\+Sur\+Rail)=0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface pour toutes classes dites {\itshape Visitor}. 
+
+\begin{DoxyNote}{Note}
+Contrairement à {\ttfamily \doxylink{class_collarobotion_1_1_i_entity_read_only_visitor}{IEntity\+Read\+Only\+Visitor}}, cette classe permet de faire des modifications des objets complexes du domaine (e.\+g. \doxylink{class_collarobotion_1_1_human}{Human}, \doxylink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail}, Zone\+Travail, Piece, etc.) 
+\end{DoxyNote}
+
+
+\label{class_collarobotion_1_1_i_entity_editor_visitor_doc-constructors}
+\Hypertarget{class_collarobotion_1_1_i_entity_editor_visitor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_collarobotion_1_1_i_entity_editor_visitor_ad7c3f281e16ded448b9419711b13527b}\index{Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}!````~IEntityEditorVisitor@{\texorpdfstring{$\sim$}{\string~}IEntityEditorVisitor}}
+\index{````~IEntityEditorVisitor@{\texorpdfstring{$\sim$}{\string~}IEntityEditorVisitor}!Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}IEntityEditorVisitor()}{\string~IEntityEditorVisitor()}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_editor_visitor_ad7c3f281e16ded448b9419711b13527b} 
+virtual Collarobotion::\+\+IEntity\+Editor\+Visitor::\+\texorpdfstring{$\sim$}{\string~}\+IEntity\+Editor\+Visitor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{class_collarobotion_1_1_i_entity_editor_visitor_doc-func-members}
+\Hypertarget{class_collarobotion_1_1_i_entity_editor_visitor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_collarobotion_1_1_i_entity_editor_visitor_aed553449c109ced5bcfae95615606075}\index{Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}!visit@{visit}}
+\index{visit@{visit}!Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}}
+\doxysubsubsection{\texorpdfstring{visit()}{visit()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_editor_visitor_aed553449c109ced5bcfae95615606075} 
+virtual void Collarobotion::\+\+IEntity\+Editor\+Visitor::\+visit (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_collarobotion_1_1_human}{Human}} \&}]{p\+\_\+human}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_a8ac52cf1130199d5c640c6f020881abe}{Collarobotion::\+\+Shape\+Editor\+Visitor}}.
+
+\Hypertarget{class_collarobotion_1_1_i_entity_editor_visitor_aedac61a514526d12ced583b652083e6b}\index{Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}!visit@{visit}}
+\index{visit@{visit}!Collarobotion::IEntityEditorVisitor@{Collarobotion::IEntityEditorVisitor}}
+\doxysubsubsection{\texorpdfstring{visit()}{visit()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_collarobotion_1_1_i_entity_editor_visitor_aedac61a514526d12ced583b652083e6b} 
+virtual void Collarobotion::\+\+IEntity\+Editor\+Visitor::\+visit (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail}{Robot\+Sur\+Rail}} \&}]{p\+\_\+robot\+Sur\+Rail}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_ae085e3df754c180f8097bec0e2fa1406}{Collarobotion::\+\+Shape\+Editor\+Visitor}}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+lib/\+include/\+domain/\doxymbox{\hyperlink{_i_entity_editor_visitor_8h}{IEntity\+Editor\+Visitor.\+h}}\end{DoxyCompactItemize}

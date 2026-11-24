@@ -1,0 +1,33 @@
+\doxysection{Shape\+Editor\+Visitor.\+h}
+\hypertarget{_shape_editor_visitor_8h_source}{}\label{_shape_editor_visitor_8h_source}\index{lib/include/domain/ShapeEditorVisitor.h@{lib/include/domain/ShapeEditorVisitor.h}}
+\doxymbox{\hyperlink{_shape_editor_visitor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_SHAPEEDITORVISITOR\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_SHAPEEDITORVISITOR\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_shape_editor_8h}{domain/IShapeEditor.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_i_entity_editor_visitor_8h}{domain/IEntityEditorVisitor.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_point_8h}{domain/Point.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00016\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_ac821d23df8fc9a7a2db8a3bb32394c50}{ShapeEditorVisitor}}\ :\ \textcolor{keyword}{public}\ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_collarobotion_1_1_i_entity_editor_visitor}{IEntityEditorVisitor}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_ac821d23df8fc9a7a2db8a3bb32394c50}{ShapeEditorVisitor}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ \&p\_pointer);}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_a8ac52cf1130199d5c640c6f020881abe}{visit}}(\doxymbox{\hyperlink{class_collarobotion_1_1_human}{Human}}\ \&p\_human)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_a8ac52cf1130199d5c640c6f020881abe}{visit}}(\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail}{RobotSurRail}}\ \&p\_robotSurRail)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ std::unique\_ptr<IShapeEditor>\ \doxymbox{\hyperlink{class_collarobotion_1_1_shape_editor_visitor_aac3de5f791355a6c742e6310787b6f13}{getResult}}();}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_point}{Point}}\ m\_pointer;}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ std::unique\_ptr<IShapeEditor>\ m\_result;}
+\DoxyCodeLine{00032\ \ \ \ \ \};}
+\DoxyCodeLine{00033\ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_SHAPEEDITORVISITOR\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,38 @@
+\doxysection{Zone\+Securite.\+h}
+\hypertarget{_zone_securite_8h_source}{}\label{_zone_securite_8h_source}\index{lib/include/domain/ZoneSecurite.h@{lib/include/domain/ZoneSecurite.h}}
+\doxymbox{\hyperlink{_zone_securite_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ZONE\_COMPUTATION\_TEST\_ZONESECURITY\_H}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ZONE\_COMPUTATION\_TEST\_ZONESECURITY\_H}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_zone_color_8h}{ZoneColor.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespace_collarobotion}{Collarobotion}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_robot_sur_rail}{RobotSurRail}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a5efe415f1a3167e5dccee29b359e33b6}{ZoneSecurite}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a5efe415f1a3167e5dccee29b359e33b6}{ZoneSecurite}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&p\_tLo,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&p\_tHi,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ \&p\_color\ =\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bab46f5c95ec57052b7304d58974c19993}{Green}});}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a07a4ac454f34ad7f50753cdf231af6c9}{getTLo}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_aaff99c0630612f9afcdb6305d227f837}{getTHi}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ [[nodiscard]]\ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a3c3c3c5b03e69f27fea0db6f6358f51f}{getZoneColor}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a69f877f5c5477dad6eb5fe676cc824df}{setTLo}}(\textcolor{keywordtype}{float}\ p\_tLo);}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_collarobotion_1_1_zone_securite_a40a96260d2b6f39bc1b2904e090f9eb0}{setTHi}}(\textcolor{keywordtype}{float}\ p\_tHi);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_tLo\{\};}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ m\_tHi\{\};}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6b}{ZoneColor}}\ m\_color\{\doxymbox{\hyperlink{namespace_collarobotion_a7be26b07a894747a4b9e5b3ae1717c6bab46f5c95ec57052b7304d58974c19993}{Green}}\};}
+\DoxyCodeLine{00037\ \ \ \ \ \};}
+\DoxyCodeLine{00038\ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//ZONE\_COMPUTATION\_TEST\_ZONESECURITY\_H}}
+
+\end{DoxyCode}
