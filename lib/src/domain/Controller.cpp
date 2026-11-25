@@ -49,7 +49,10 @@ namespace Collarobotion
         m_scene->removeEntity(p_entityId);
     }
 
-    void Controller::selectEntity(std::uint32_t p_entityId) const {}
+    IEntityReadOnly *Controller::selectEntity(std::uint32_t p_entityId) const
+    {
+        return nullptr; // not implemented
+    }
+
     void Controller::moveEntity(std::uint32_t p_entityId, const Point &p_to) const {}
-    void Controller::editEntity(std::uint32_t p_entityId, const Point &p_to) const {}
 }

@@ -30,9 +30,8 @@ namespace Collarobotion
 
         void addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const;
         void removeEntity(std::uint32_t p_entityId) const;
-        void selectEntity(std::uint32_t p_entityId) const;
         void moveEntity(std::uint32_t p_entityId, const Point &p_to) const;
-        void editEntity(std::uint32_t p_entityId, const Point &p_to) const;
+        [[nodiscard]] IEntityReadOnly *selectEntity(std::uint32_t p_entityId) const;
 
     private:
         Scene *m_scene;
