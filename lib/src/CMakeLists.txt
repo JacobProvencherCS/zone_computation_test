@@ -27,6 +27,7 @@ set(
         domain/RobotSurRailShapeEditor.cpp
 
         domain/ZoneCalculator.cpp
+        domain/ContratException.cpp
 
         view/EntityDrawerVisitor.cpp
         view/MainWindow.cpp
