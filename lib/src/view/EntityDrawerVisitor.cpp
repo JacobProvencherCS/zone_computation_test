@@ -21,11 +21,11 @@ namespace Collarobotion
      */
     void EntityDrawerVisitor::visit(const IHumanReadOnly &p_human) const
     {
-        const Vector2 humansPosToScreen{worldToScreen(p_human.getPosition().getX(), p_human.getPosition().getY())};
-        DrawCircleV(humansPosToScreen, static_cast<float>(k_dotRadius), k_humanColor);
+        const Vector2 humanPosInPixel{worldUnitToPixel(p_human.getPosition().getX(), p_human.getPosition().getY())};
+        DrawCircleV(humanPosInPixel, k_dotRadius, k_humanColor);
         DrawText("human",
-                 static_cast<int>(humansPosToScreen.x) + 10,
-                 static_cast<int>(humansPosToScreen.y) - 10,
+                 static_cast<int>(humanPosInPixel.x) + 10,
+                 static_cast<int>(humanPosInPixel.y) - 10,
                  18,
                  k_humanColor);
     }
@@ -37,8 +37,8 @@ namespace Collarobotion
     void EntityDrawerVisitor::visit(const IRobotSurRailReadOnly &p_robotSurRail) const
     {
         const auto &[fst, snd] = p_robotSurRail.getExtremityPositions();
-        const Vector2 p1{worldToScreen(fst.getX(), fst.getY())};
-        const Vector2 p2{worldToScreen(snd.getX(), snd.getY())};
+        const Vector2 p1{worldUnitToPixel(fst.getX(), fst.getY())};
+        const Vector2 p2{worldUnitToPixel(snd.getX(), snd.getY())};
 
         const float dx = p2.x - p1.x;
         const float dy = p2.y - p1.y;
@@ -50,12 +50,12 @@ namespace Collarobotion
 
         DrawRectanglePro(rect, origin, angle - 90.0f, GREEN); // default zone color is green
 
-        DrawCircleV(p1, static_cast<float>(k_dotRadius), k_robotSurRailColor);
-        DrawCircleV(p2, static_cast<float>(k_dotRadius), k_robotSurRailColor);
+        DrawCircleV(p1, k_dotRadius, k_robotSurRailColor);
+        DrawCircleV(p2, k_dotRadius, k_robotSurRailColor);
 
         _drawZones(p_robotSurRail);
 
-        DrawCircleV(worldToScreen(p_robotSurRail.getPosition()), static_cast<float>(k_dotRadius), k_robotSurRailColor);
+        DrawCircleV(worldUnitToPixel(p_robotSurRail.getPosition()), k_dotRadius, k_robotSurRailColor);
     }
 
     /**
@@ -72,9 +72,9 @@ namespace Collarobotion
                 const float tLo = zone.getTLo();
                 const float tHi = zone.getTHi();
 
-                const auto [p1x, p1y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tLo),
+                const auto [p1x, p1y] = worldUnitToPixel(std::lerp(fst.getX(), snd.getX(), tLo),
                                                       std::lerp(fst.getY(), snd.getY(), tLo));
-                const auto [p2x, p2y] = worldToScreen(std::lerp(fst.getX(), snd.getX(), tHi),
+                const auto [p2x, p2y] = worldUnitToPixel(std::lerp(fst.getX(), snd.getX(), tHi),
                                                       std::lerp(fst.getY(), snd.getY(), tHi));
 
                 const float dx = p2x - p1x;

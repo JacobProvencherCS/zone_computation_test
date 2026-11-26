@@ -47,7 +47,7 @@ namespace Collarobotion
      */
     Point MainWindow::getMouseWorld()
     {
-        const auto [x, y] = screenToWorld(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
+        const auto [x, y] = pixelToWorldUnit(static_cast<float>(GetMouseX()), static_cast<float>(GetMouseY()));
         return {x, y};
     }
 

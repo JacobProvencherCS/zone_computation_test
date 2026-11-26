@@ -17,19 +17,12 @@ namespace Collarobotion
      * @param p_point
      * @return
      */
-    Vector2 worldToScreen(const Point &p_point)
+    Vector2 worldUnitToPixel(const Point &p_point)
     {
-        return {k_offsetX + p_point.getX() * k_scale, k_offsetY - p_point.getY() * k_scale};
-    }
-
-    /**
-     * @brief Une description trop cool.
-     * @param p_point
-     * @return
-     */
-    Vector2 screenToWorld(const Point &p_point)
-    {
-        return {(p_point.getX() - k_offsetX) / k_scale, (k_offsetY - p_point.getY()) / k_scale};
+        return {
+            p_point.getX() * k_scale,
+            p_point.getY() * k_scale
+        };
     }
 
     /**
@@ -38,9 +31,25 @@ namespace Collarobotion
      * @param wy
      * @return
      */
-    Vector2 worldToScreen(const float wx, const float wy)
+    Vector2 worldUnitToPixel(const float wx, const float wy)
     {
-        return {k_offsetX + wx * k_scale, k_offsetY - wy * k_scale};
+        return {
+            wx * k_scale,
+            wy * k_scale
+        };
+    }
+
+    /**
+     * @brief Une description trop cool.
+     * @param p_point
+     * @return
+     */
+    Vector2 pixelToWorldUnit(const Point &p_point)
+    {
+        return {
+            p_point.getX() / k_scale,
+            p_point.getY() / k_scale
+        };
     }
 
     /**
@@ -49,11 +58,13 @@ namespace Collarobotion
      * @param sy
      * @return
      */
-    Vector2 screenToWorld(const float sx, const float sy)
+    Vector2 pixelToWorldUnit(const float sx, const float sy)
     {
-        return {(sx - k_offsetX) / k_scale, (k_offsetY - sy) / k_scale};
+        return {
+            sx / k_scale,
+            sy / k_scale
+        };
     }
-
 
     /**
      * @brief Une description trop cool.

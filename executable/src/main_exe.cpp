@@ -10,11 +10,11 @@ int main()
 {
     Collarobotion::Application app(Collarobotion::k_screenwidth, Collarobotion::k_screenheight);
 
-    Collarobotion::Point railPos1{0, 3};
-    Collarobotion::Point railPos2{1, 4};
+    Collarobotion::Point railPos1{12, 6};
+    Collarobotion::Point railPos2{10, 5};
 
-    Collarobotion::Point humanPos1{1.0f, 1.0f};
-    Collarobotion::Point humanPos2{0.f, 0.f};
+    Collarobotion::Point humanPos1{9, 7};
+    Collarobotion::Point humanPos2{8, 4};
 
     auto rail1 = std::make_unique<Collarobotion::RobotSurRail>(railPos1);
     auto rail2 = std::make_unique<Collarobotion::RobotSurRail>(railPos2);

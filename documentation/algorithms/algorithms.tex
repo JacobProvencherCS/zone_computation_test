@@ -1,16 +1,408 @@
 \documentclass[12pt]{article}
 
-\usepackage{
-	tcolorbox,
-	lipsum
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{float}                 % Pour [H]
+\usepackage[section]{placeins}     % Les flottants ne traversent pas les sections
+\usepackage[most]{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{pgfgantt}
+\usepackage{xcolor}
+\usepackage{stackengine}
+\usepackage{booktabs}
+\usepackage{svg}
+\usepackage{booktabs}
+\usepackage{shellesc}
+
+\setcounter{tocdepth}{2}
+
+% --- Espacement des paragraphes ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+
+% --- Macros ---
+\newcommand{\tarret}{t_{\text{arrêt}}}
+
+% --- Encadrés réutilisables ---
+\newtcolorbox{encadre}{%
+	colframe=black!60, colback=yellow!15, arc=3mm, boxrule=1pt
+}
+
+
+\newtcolorbox{encadregris}{%
+	colframe=black!60, colback=gray!15, arc=3mm, boxrule=1pt
+}
+
+\newtcolorbox{cadrefigure}{%
+	colframe=black!60, colback=gray!2, arc=3mm, boxrule=1pt,
+	left=10pt, right=10pt, top=15pt, bottom=10pt
+}
+
+% French labels
+\algrenewcommand\algorithmicrequire{\textbf{Entrée :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+
+% Unnumbered, italic description line
+\algnewcommand{\Doc}[1]{\Statex {#1}}
+
+\tcbset{
+	zone/.style={
+		arc=3mm, boxrule=1pt, halign=center,
+		colback=#1!0, colframe=#1!50!black
+	}
 }
 
 \begin{document}
 	
-	% Page titre?
+	\section{Pseudocode}
+	% ==================== 1. CONTEXTE ====================
+	\subsection{Définitions}
 	
-	\section{Énoncé de vision}
-	\lipsum{1}
+	Un \textbf{humain} est décrit par sa position $P_h$ dans l'espace ainsi que par sa vitesse $v_h$. Dans le cadre du projet, on suppose que l'humain peut partir du repos et atteindre sa vitesse instantanément. Un \textbf{rail} est quant à lui défini par deux points $P_1$ et $P_2$ qui correspondent respectivement à la position de ses extrémités.\footnote{Afin d'éviter un calcul supplémentaire et trivial pour les besoins de l'explication, on considère qu'avoir soit les deux points extrémités, soit avoir la position de son centre, sa longueur et son orientation est équivalent.} Le \textbf{robot} sur ce même rail est défini par son temps d'arrêt $\tarret$ et par sa portée, qu'on considéra nulle dans le cadre de ce livrable mais qui sera configurable par l'utilisateur.
+	
+	% ==================== 2. ZONES ====================
+	\subsection{Zones de sécurité}
+	
+	\subsubsection{Zone rouge}
+	
+	La \textbf{zone rouge} correspond à la zone où l'humain aurait le temps de se rendre au robot avant que celui-ci ne se soit complètement immobilisé. Le rayon de cette zone se calcule avec
+	
+	\begin{encadre}
+		\begin{equation}\label{eq:rR}
+			r_R = v_h \cdot \tarret,
+		\end{equation}
+		où
+		\begin{tabular}[t]{@{}l@{\ :\ }l@{}}
+			$v_h$     & vitesse de l'humain [m/s], \\
+			$\tarret$ & temps d'arrêt du robot [s].
+		\end{tabular}
+	\end{encadre}
+	
+	Ayant décrit un humain, un rail et la zone rouge, on peut modéliser la situation comme illustré à la figure~\ref{fig:intersection_simple}. Toute portion du rail se retrouvant dans le cercle rouge est une zone rouge. Autrement dit, le segment $[t_{lo}t_{hi}]$ est une zone rouge.
+	
+	% ---------- Figure 1 ----------
+	\begin{figure}[h]
+		\centering
+		\begin{cadrefigure}
+			\centering
+			\begin{tikzpicture}[scale=0.35]
+				% Grille et axes
+				\draw[thin, gray!20] (0,0) grid (15,14);
+				\draw[->, thick, gray!70] (0,0) -- (15.5,0) node[right] {$x$};
+				\draw[->, thick, gray!70] (0,0) -- (0,14.5) node[above] {$y$};
+				
+				% Points
+				\coordinate (C) at (9,5);       % Centre Ph(9,5)
+				\coordinate (A) at (2,1);       % Extrémité P1(2,1)
+				\coordinate (B) at (13,12);     % Extrémité P2(13,12)
+				\coordinate (P1) at (6,5);      % Intersection R1(6,5)
+				\coordinate (P2) at (9,8);      % Intersection R2(9,8)
+				
+				% Cercle rouge (rayon = 3)
+				\draw[thick, red, fill=red!10] (C) circle (3cm);
+				
+				% Segments (noir à l'extérieur, rouge à l'intérieur)
+				\draw[thick, black] (A) -- (P1);
+				\draw[thick, red]   (P1) -- (P2);
+				\draw[thick, black] (P2) -- (B);
+				
+				% Centre
+				\filldraw[black] (C) circle (2.5pt) node[below right] {$P_h(9,5)$};
+				
+				% Extrémités
+				\filldraw[black] (A) circle (2.5pt) node[above left]  {$P_1(2,1)$};
+				\filldraw[black] (B) circle (2.5pt) node[below right] {$P_2(13,12)$};
+				
+				% Intersections
+				\filldraw[red!80!black] (P1) circle (3pt) node[above left]  {$t_{lo}$};
+				\filldraw[red!80!black] (P2) circle (3pt) node[above left]  {$t_{hi}$};
+			\end{tikzpicture}
+			
+			\vspace{0.8em}
+			
+			\begin{tabular}{r l}
+				$P_h$      & : Position d'un humain \\
+				$t_{lo}, t_{hi}$ & : Valeur des paramètres désignant la portion en rouge.  \\
+			\end{tabular}
+			
+			\vspace{0.2em}
+		\end{cadrefigure}
+		\caption{Schéma représentant le segment d'une zone rouge selon une position d'humain quelconque.}
+		\label{fig:intersection_simple}
+	\end{figure}
+	
+	\subsubsection{Zone jaune}
+	
+	La \textbf{zone jaune} représente une portion du rail où le robot peut être opérationnel, mais à vitesse réduite. Cette zone est définie par un facteur multiplicatif du temps d'arrêt du robot, dont la valeur par défaut est 2{,}0. Ainsi, en multipliant $\tarret$ par le facteur multiplicatif $k$, on obtient
+	
+	\begin{encadre}
+		\begin{equation}\label{eq:rJ}
+			r_J = v_h \cdot \tarret \cdot k,
+		\end{equation}
+		où
+		\begin{tabular}[t]{@{}l@{\ :\ }l@{}}
+			$k$ & facteur multiplicatif [sans unité].
+		\end{tabular}
+	\end{encadre}
+	
+	% ---------- Figure 2 ----------
+	\begin{figure}[H]
+		\centering
+		\begin{cadrefigure}
+			\centering
+			\begin{tikzpicture}[scale=0.35]
+				% Grille et axes
+				\draw[thin, gray!20] (0,0) grid (17,14);
+				\draw[->, thick, gray!70] (0,0) -- (17.5,0) node[right] {$x$};
+				\draw[->, thick, gray!70] (0,0) -- (0,14.5) node[above] {$y$};
+				
+				% Points principaux
+				\coordinate (C) at (9,5);       % Centre Ph(9,5)
+				\coordinate (A) at (2,1);       % Extrémité P1(2,1)
+				\coordinate (B) at (13,12);     % Extrémité P2(13,12)
+				
+				% Intersections cercle rouge (r = 3)
+				\coordinate (P1) at (6,5);      % R1(6,5)
+				\coordinate (P2) at (9,8);      % R2(9,8)
+				
+				% Intersections cercle jaune (r = 6) sur la droite y = x - 1
+				\coordinate (Q1) at ({7.5 - 1.5*sqrt(7)}, {6.5 - 1.5*sqrt(7)}); % J1
+				\coordinate (Q2) at ({7.5 + 1.5*sqrt(7)}, {6.5 + 1.5*sqrt(7)}); % J2
+				
+				% Cercles
+				\draw[thick, yellow!90!black, fill=yellow!10] (C) circle (6cm);
+				\draw[thick, red, fill=red!10]             (C) circle (3cm);
+				
+				% Rayons et annotations
+				\draw[fill, red, ->] (C) -- ++(45:3cm) 
+				node[midway, sloped, above, font=\small] {$r_R$};
+				
+				\draw[fill, yellow!80!black, ->] (C) -- ++(20:6cm) 
+				node[midway, sloped, above, font=\small] {$r_J$};
+				
+				% Segments selon les zones
+				\draw[thick, green]                 (A)  -- (Q1);  % Zone verte
+				\draw[very thick, yellow!90!orange] (Q1) -- (P1);  % Zone jaune
+				\draw[ultra thick, red]             (P1) -- (P2);  % Zone rouge
+				\draw[very thick, yellow!90!orange] (P2) -- (Q2);  % Zone jaune
+				\draw[thick, green]                 (Q2) -- (B);   % Zone verte
+				
+				% Centre
+				\filldraw[blue] (C) circle (5pt) node[below right] {$P_h(9,5)$};
+				
+				% Extrémités
+				\filldraw[black] (A) circle (2.5pt) node[above left]  {$P_1(2,1)$};
+				\filldraw[black] (B) circle (2.5pt) node[below right] {$P_2(13,12)$};
+				
+				% Intersections cercle rouge
+				\filldraw[red!80!black] (P1) circle (3pt) node[above left] {$t_{lo}$};
+				\filldraw[red!80!black] (P2) circle (3pt) node[above left] {$t_{hi}$};
+				
+				% Intersections cercle jaune
+				\filldraw[orange!90!black] (Q1) circle (3pt) node[above left]  {$T_{lo}$};
+				\filldraw[orange!90!black] (Q2) circle (3pt) node[below right] {$T_{hi}$};
+			\end{tikzpicture}
+			
+			\vspace{0.8em}
+			\begin{tabular}{r l}
+				$r_R$ & $= v_h \cdot \tarret$ \\
+				$r_J$ & $= v_h \cdot \tarret \cdot k$ \\
+			\end{tabular}
+			\vspace{0.2em}
+		\end{cadrefigure}
+		\caption{Schéma représentant le segment d'une zone jaune selon une position d'humain quelconque.}
+		\label{fig:cercles_intersection}
+	\end{figure}
+	
+	Dans la figure~\ref{fig:cercles_intersection}, les segments $[T_{lo}t_{lo}]$ et $[t_{hi}T_{hi}]$ sont des zones jaunes. 
+	
+	\subsubsection{Zone verte}
+	
+	Finalement, les zones vertes sont toute portion du rail qui ne sont ni rouges ni jaunes, c'est-à-dire ici les segments $[P_{1}T_{lo}]$ et $[T_{hi}P_2]$ dans la figure~\ref{fig:cercles_intersection}.
+	
+	% ==================== 3. ÉNONCÉ ====================
+	\subsection{Énoncé du problème}
+	
+	Le problème se réduit donc à
+	
+	\begin{encadregris}[H]
+		\itshape
+		Étant donné une droite définie par deux points et un cercle défini par la position de son centre ainsi que son rayon, écrire une fonction qui calcule et retourne la portion de la ligne se trouvant à l'intérieur du cercle.
+	\end{encadregris}
+	
+	\subsection{Résolution du problème}
+	
+	On sait que l'équation cartésienne d'un cercle de centre $P_h$ et de rayon $r$ est donné par
+	
+	\begin{equation}
+		(x - P_{h_x})^2 + (y - P_{h_y})^2 = r^2. \label{eq:cercle_cartesien}
+	\end{equation}
+	
+	
+	Par ailleurs, la droite formée par les points $P_1$ et $P_2$ peut être représenter à l'aide d'une paramétrisation comme suit :
+	
+	
+	\begin{equation}
+		\vec{P}(t) = \vec{P_1} + (\vec{P_2} - \vec{P_1})t, \label{eq:parametrisation_p}
+	\end{equation}
+	avec $t \in [0; 1]$ si on souhaite que $\vec{P}(t)$ soit un point contenu sur la ligne $[P_1P_2]$.
+	
+	
+	Sous forme de composantes, on a
+	
+	
+	\begin{equation}
+		x(t) = P_{1_x} + (P_{2_x} - P_{1_x})t \label{eq:x(t)}
+	\end{equation}
+	et
+	\begin{equation}
+		y(t) = P_{1_y} + (P_{2_y} - P_{1_y})t \label{eq:y(t)}
+	\end{equation}
+	
+	En injectant \eqref{eq:x(t)} et \eqref{eq:y(t)} dans \eqref{eq:cercle_cartesien}, on obtient
+	
+	\begin{equation}
+		[ P_{1_x} + (P_{2_x} - P_{1_x})t - P_{h_x}]^2 + [ P_{1_y} + (P_{2_y} - P_{1_y})t - P_{h_y}]^2 = r^2. \label{eq:sub_param_in_circle}
+	\end{equation}
+	
+	À des fins de lisibilité, posons maintenant
+	\begin{subequations}
+		\begin{align}
+			D_x &= P_{2_x} - P_{1_x} \label{eq:Dx} \\
+			D_y &= P_{2_y} - P_{1_y} \label{eq:Dy} \\
+			F_x &= P_{1_x} - P_{h_x} \label{eq:Fx} \\
+			F_y &= P_{1_y} - P_{h_y} \label{eq:Fy}.
+		\end{align}
+	\end{subequations}
+	
+	Après manipulation algébrique, l'équation \eqref{eq:sub_param_in_circle} devient 
+	
+	\begin{equation}
+		(D_x^2 + D_y^2)t^2 + 2(F_xD_x+F_yD_y)t + F_x^2+F_y^2-r^2 = 0. \label{eq:equation_second_degre_expand}
+	\end{equation}
+	
+	Pour avoir une forme encore plus compacte, posons
+	\begin{subequations}
+		\begin{align}
+			A &= D_x^2 + D_y^2 \label{eq:A} \\
+			B &= 2(F_xD_x+F_yD_y) \label{eq:B} \\
+			C &= F_x^2+F_y^2-r^2 \label{eq:C}.
+		\end{align}
+	\end{subequations}
+	
+	On constate alors clairement la formule d'une équation de second degré,
+	
+	\begin{equation}
+		At^2 + Bt + C = 0, \label{eq:equation_second_degre_compact}
+	\end{equation}
+	
+	pour laquelle les racines $t_1$ et $t_2$ sont données par
+	
+	\begin{equation}
+		t = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}. \label{eq:t1_t2}
+	\end{equation}
+	
+	Ainsi, si \(t \in [0; 1]\), alors le point \((x(t), y(t))\) est un point d'intersection entre la ligne et le cercle de rayon $r$. Le pseudocode ci-dessous traduit les explications précédentes en langage informatique.
+	
+	
+	% ==================== 4. PSEUDOCODE ====================
+	\begin{algorithm}[H]
+		\caption{Calcul d'une zone de sécurité pour \textbf{un} humain et \textbf{une} rail}\label{alg:CalculZonesSecurite}
+		\begin{algorithmic}[0]\\
+			
+			\Doc{Calcule la portion de \texttt{rail} qui doit être de couleur \texttt{couleur}
+				en utilisant la position de \texttt{humain} pour effectuer le calcul.}\\
+			\Require $\texttt{humain}$ : humain avec une position
+			\Require $\texttt{rail}$ : segment défini par $position1$ et $position2$
+			\Require $\texttt{couleur}$ : zone à calculer (rouge, jaune ou verte)
+			\Require $\texttt{avecPortee}$ : booléen indiquant si la portée est incluse
+			\Ensure Intervalle indiquant le début et la fin de la portion de \texttt{rail} à afficher en \texttt{couleur} ($\emptyset$ si aucun)\\
+			
+			\Function{CalculZoneSecurite}{$\texttt{humain}$, $\texttt{rail}$, $\texttt{couleur}$, $\texttt{avecPortee}$}
+			
+			\State $P_h \gets humain.position$
+			\State $P_1 \gets rail.position1$
+			\State $P_2 \gets rail.position2$
+			
+			\State $facteurMultiplicatif \gets \begin{cases} 1 & \text{si } couleur = ROUGE \\ k & \text{sinon} \end{cases}$
+			
+			\State $rayon \gets v_h\tarret\cdot facteurMultiplicatif + portee\cdot avecPortee$\\
+			
+			\State $D_x \gets P_{2_x} - P_{1_x}$
+			\State $D_y \gets P_{2_y} - P_{1_y}$
+			\State $F_x \gets P_{1_x} - P_{h_x}$
+			\State $F_y \gets P_{1_y} - P_{h_y}$
+			\State $A \gets D_x^2 + D_y^2$
+			\State $B \gets 2(F_xD_x+F_yD_y)$
+			\State $C \gets F_x^2+F_y^2-r^2$\\
+			
+			\State $\Delta \gets B^2 - 4AC$
+			
+			\If{$\Delta < 0$} 
+			\State \Return $\emptyset$ \Comment{le cercle ne touche pas à la ligne}
+			\EndIf\\
+			
+			\State $t_{lo,hi} \gets \dfrac{-B \pm \sqrt{\Delta}}{2A}$\\
+			
+			
+			\State \Return $\{\max(t_{lo}, 0), \min(t_{hi}, 1)\}$\\ 
+			
+			\Comment{On restreint l'intervalle entre 0 et 1 pour s'assurer de retourner un intervalle contenu sur la ligne.}
+			
+			\EndFunction
+			
+		\end{algorithmic}
+	\end{algorithm}
+	
+	Cette algorithme, qui permet de calculer la portion d'un rail à afficher d'une couleur spécifié, pourra être utilisé dans les quatre cas suivant:
+	
+	\begin{table}[H]
+		\centering
+		\caption{Cas de calcul de \texttt{CalculZonesSecurite}}\label{tab:casCalcul}
+		\begin{tabular}{@{}cllcc@{}}
+			\toprule
+			\textbf{N\textsuperscript{o}} & \textbf{Zone} & \textbf{Portée du robot} & \texttt{couleur} & \texttt{avecPortee} \\
+			\midrule
+			1 & Rouge & Considérée     & \texttt{\colorbox{red!30}{rouge}} & \texttt{vrai} \\
+			2 & Jaune & Considérée     & \texttt{\colorbox{yellow!30}{jaune}} & \texttt{vrai} \\
+			3 & Rouge & Non considérée & \texttt{\colorbox{red!30}{rouge}} & \texttt{faux} \\
+			4 & Jaune & Non considérée & \texttt{\colorbox{yellow!30}{jaune}} & \texttt{faux} \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	À noter que les zones vertes n'ont pas à être calculées étant donné qu'elles constituent toute portion du rail qui n'est ni rouge, ni jaune. Ainsi, une rail est a priori affichée en \colorbox{green!30}{vert}. Ensuite, on ajoute les zones \colorbox{yellow!30}{jaunes}. Et finalement, on ajoute les zones \colorbox{red!30}{rouges}.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tcolorbox}[zone=black]
+			\includegraphics[width=\linewidth]{ressources/png/green.png}
+		\end{tcolorbox}
+		\caption{Zone verte}\label{fig:zoneVerte}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tcolorbox}[zone=black]
+			\includegraphics[width=\linewidth]{ressources/png/yellow.png}
+		\end{tcolorbox}
+		\caption{Zone jaune}\label{fig:zoneJaune}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tcolorbox}[zone=black]
+			\includegraphics[width=\linewidth]{ressources/png/red.png}
+		\end{tcolorbox}
+		\caption{Zone rouge}\label{fig:zoneRouge}
+	\end{figure}
+	
+	Pour ce livrable, on ne considérait que le cas avec un humain. Advenant le cas avec plusieurs humains, il faudrait concevoir un algorithme qui calcule l'union des intervalles calculés par l'algorithme décrit ci-avant.
 	
 	
 \end{document}

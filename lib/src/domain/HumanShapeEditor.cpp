@@ -28,7 +28,7 @@ namespace Collarobotion
     {
         const Point delta = p_pointer - m_human.getPosition();
         const float dist = std::hypot(delta.getX(), delta.getY());
-        return std::abs(dist - static_cast<float>(k_dotRadius)) <= k_grabRadius;
+        return std::abs(dist - k_dotRadius) <= k_grabRadius;
     }
 
     /**
