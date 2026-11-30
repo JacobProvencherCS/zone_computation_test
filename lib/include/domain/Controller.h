@@ -36,6 +36,7 @@ namespace Collarobotion
     private:
         Scene *m_scene;
         InteractionHandler m_interactionHandler{m_scene};
+        void verifieInvariant() const;
     };
 }
 

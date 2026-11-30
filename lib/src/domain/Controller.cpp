@@ -6,6 +6,7 @@
  */
 
 #include "domain/Controller.h"
+#include "domain/ContratException.h"
 
 namespace Collarobotion
 {
@@ -37,6 +38,9 @@ namespace Collarobotion
      */
     void Controller::addEntityAt(const Point &p_position, std::uint32_t p_entityId, EntityType p_type) const
     {
+        constexpr bool uneDummyCondition = true;
+        PRECONDITION(uneDummyCondition);
+
         m_scene->addEntityAt(p_position, p_entityId, p_type);
     }
 
@@ -55,4 +59,10 @@ namespace Collarobotion
     }
 
     void Controller::moveEntity(std::uint32_t p_entityId, const Point &p_to) const {}
+
+    void Controller::verifieInvariant() const
+    {
+        constexpr bool condition_qui_doit_toujours_etre_respecte = true;
+        INVARIANT(condition_qui_doit_toujours_etre_respecte);
+    }
 }
